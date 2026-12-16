@@ -1,0 +1,401 @@
+/* Public portfolio content */
+const PROJECTS = [
+  {
+    "id": "arthregen",
+    "title": "ArthRegen",
+    "category": "Identity",
+    "discipline": "Brand identity · Art direction",
+    "context": "Brand system",
+    "cover": "image",
+    "image": "assets/arthregen-tote.jpg",
+    "alt": "ArthRegen identity applied to a tote",
+    "summary": "A visual identity for a regenerative medicine brand.",
+    "description": "A visual identity for a regenerative medicine brand.",
+    "why": "The identity needed to communicate precision and the human idea of restored movement in a visual language that could work across print and digital.",
+    "how": "The geometric mark anchors a restrained blue-to-teal palette. Typography, gradients and applications extend the identity into a consistent bilingual design language.",
+    "role": "Brand identity design",
+    "gallery": [
+      [
+        "arthregen-logo.svg",
+        "ArthRegen logo"
+      ],
+      [
+        "arth-stationery.jpg",
+        "Stationery applications"
+      ],
+      [
+        "arth-collateral.jpg",
+        "Brand collateral"
+      ],
+      [
+        "arth-hero.jpg",
+        "Website art direction"
+      ]
+    ],
+    "guidelines": true,
+    "deliverables": [
+      "Logo and identity system",
+      "Color and typography guidelines",
+      "Print applications",
+      "Digital identity application"
+    ],
+    "decisions": [
+      [
+        "Logo usage",
+        "Keep the geometric mark in its original proportions and give the circle room to breathe. This preserves the relationship between the forms at different sizes."
+      ],
+      [
+        "Color restraint",
+        "Use neutral surfaces for reading, navy for hierarchy and blue-to-teal gradients for larger brand moments."
+      ],
+      [
+        "Bilingual type",
+        "Pair Inter with Pretendard for Latin and Korean text. Reserve IBM Plex Mono for technical details."
+      ]
+    ]
+  },
+  {
+    "id": "arthregen-digital",
+    "title": "ArthRegen Digital",
+    "category": "Digital",
+    "discipline": "Web design · Digital identity",
+    "context": "Brand application",
+    "cover": "image",
+    "image": "assets/arth-hero.jpg",
+    "alt": "ArthRegen motion-led website imagery",
+    "summary": "A digital expression of the ArthRegen identity.",
+    "description": "A digital expression of the ArthRegen identity.",
+    "why": "A research-led brand needs a clear way to introduce its work to different audiences.",
+    "how": "Motion imagery introduces the identity, while a structured page system organizes research and company information. A bilingual type hierarchy supports both Korean and English.",
+    "role": "Digital design and art direction",
+    "gallery": [
+      [
+        "arth-hero-2.jpg",
+        "Secondary website imagery"
+      ],
+      [
+        "arth-stationery.jpg",
+        "Identity in print"
+      ]
+    ],
+    "link": "https://www.arthregen.co.kr/",
+    "linkLabel": "Visit ArthRegen",
+    "group": "arthregen",
+    "deliverables": [
+      "Website art direction",
+      "Bilingual page hierarchy",
+      "Motion-led imagery"
+    ],
+    "decisions": [
+      [
+        "Motion imagery",
+        "Use movement-led imagery to introduce the brand’s focus on restoring motion."
+      ],
+      [
+        "Page hierarchy",
+        "Organize research and company information in a consistent bilingual structure."
+      ]
+    ]
+  },
+  {
+    "id": "alice",
+    "title": "Alice’s Adventures in Wonderland",
+    "category": "Digital",
+    "discipline": "Illustration · Interactive storytelling",
+    "context": "Independent project",
+    "cover": "image",
+    "image": "assets/github-alice-in-wonderland.jpg",
+    "alt": "Alice’s Adventures in Wonderland website screenshot",
+    "summary": "An illustrated web reading experience with a single color cue in each chapter.",
+    "description": "An illustrated web reading experience with a single color cue in each chapter.",
+    "why": "The story’s strange shifts in scale suggested a reading experience where the illustration itself guides the reader.",
+    "how": "Monochrome scenes use one colored object as the link to the next chapter. Twelve plates, a cover and an ending form a continuous path through the story.",
+    "role": "Illustration, interaction design and development",
+    "gallery": [
+      [
+        "alice-chapter.jpg",
+        "Chapter plate"
+      ],
+      [
+        "alice-alternate.jpg",
+        "Illustration study"
+      ]
+    ],
+    "screenshot": true,
+    "demo": "demos/github/alice-in-wonderland/index.html",
+    "demoLabel": "Open project",
+    "github": "https://github.com/softserif/alice-in-wonderland",
+    "deliverables": [
+      "Twelve illustrated chapters",
+      "Interactive chapter navigation",
+      "Cover and ending"
+    ],
+    "decisions": [
+      [
+        "Color as navigation",
+        "A single colored object points to the next chapter, making the illustration itself interactive."
+      ],
+      [
+        "Visual rhythm",
+        "Monochrome scenes leave room for the color cue to stand out across the sequence."
+      ]
+    ],
+    "shotRatio": "720 / 432"
+  },
+  {
+    "id": "alice-illustrated",
+    "title": "Alice Storybook",
+    "category": "Editorial",
+    "discipline": "Editorial · Interactive storytelling",
+    "context": "Independent project",
+    "cover": "image",
+    "image": "assets/github-alice-in-wonderland-storybook.jpg",
+    "alt": "Alice Storybook website screenshot",
+    "summary": "A vintage illustrated edition of Alice’s Adventures in Wonderland.",
+    "description": "A vintage illustrated edition of Alice’s Adventures in Wonderland.",
+    "why": "The storybook edition explores how the warmth and ornament of printed books can shape a digital reading experience.",
+    "how": "Cream paper, ink-like illustration and botanical frames establish the visual language. A red object on each plate becomes the next-chapter link, with a contents page for revisiting chapters.",
+    "role": "Illustration and digital design",
+    "gallery": [
+      [
+        "alice-alternate-2.jpg",
+        "Illustrated chapter study"
+      ],
+      [
+        "alice-cover.jpg",
+        "Cover study"
+      ]
+    ],
+    "screenshot": true,
+    "demo": "demos/github/alice-in-wonderland-storybook/index.html",
+    "demoLabel": "Open project",
+    "github": "https://github.com/softserif/alice-in-wonderland-storybook",
+    "deliverables": [
+      "Illustrated plates",
+      "Contents navigation",
+      "Digital storybook"
+    ],
+    "decisions": [
+      [
+        "Printed character",
+        "Cream paper and ink-like botanical frames establish the storybook atmosphere."
+      ],
+      [
+        "Red cues",
+        "A red object on each plate invites the reader to continue."
+      ]
+    ],
+    "shotRatio": "720 / 432"
+  },
+  {
+    "id": "tideglass",
+    "title": "Tideglass Market",
+    "category": "Character",
+    "discipline": "Character design · Worldbuilding",
+    "context": "Game concept",
+    "cover": "image",
+    "image": "assets/tideglass-map.jpg",
+    "alt": "Tideglass Market environment concept",
+    "summary": "A coastal game-world concept and character cast.",
+    "description": "A coastal game-world concept and character cast.",
+    "why": "The concept explores how a lively coastal market could support a readable competitive arena and a distinctive cast.",
+    "how": "Environment studies establish routes, bridges and a central plaza. Character sheets develop individual silhouettes, color palettes and equipment. The work remains a concept in development.",
+    "role": "Character and visual development",
+    "gallery": [
+      [
+        "tideglass-riff.jpg",
+        "Riff character study"
+      ],
+      [
+        "tideglass-sola.jpg",
+        "Sola character study"
+      ],
+      [
+        "tideglass-tavi.jpg",
+        "Tavi character study"
+      ],
+      [
+        "tideglass-nix.jpg",
+        "Nix character study"
+      ],
+      [
+        "tideglass-map-2.jpg",
+        "Environment study"
+      ],
+      [
+        "tideglass-select.jpg",
+        "Character selection study"
+      ]
+    ],
+    "deliverables": [
+      "Environment concept studies",
+      "Character sheets",
+      "Character selection study"
+    ],
+    "decisions": [
+      [
+        "Readable routes",
+        "The central plaza, bridges and flanking paths establish a clear spatial structure."
+      ],
+      [
+        "Distinct silhouettes",
+        "Character studies use separate palettes and equipment to distinguish the cast."
+      ]
+    ]
+  },
+  {
+    "id": "ascii-bloom",
+    "title": "ASCII Bloom",
+    "category": "Digital",
+    "discipline": "Creative coding · Interaction",
+    "context": "Independent project",
+    "cover": "image",
+    "image": "assets/github-ascii-bloom.jpg",
+    "alt": "ASCII Bloom website screenshot",
+    "summary": "A bouquet drawn in characters that grows and responds to touch.",
+    "description": "A bouquet drawn in characters that grows and responds to touch.",
+    "why": "The experiment asks how a grid of tiny characters can feel organic and responsive.",
+    "how": "Canvas renders seven flower types as text. Pointer movement, dragging and taps change the bloom, while a day and night cycle changes the atmosphere.",
+    "role": "Concept, design and development",
+    "gallery": [],
+    "screenshot": true,
+    "demo": "demos/github/ascii-bloom/index.html",
+    "demoLabel": "Open project",
+    "github": "https://github.com/softserif/ascii-bloom",
+    "link": "https://softserif.github.io/ascii-bloom/",
+    "linkLabel": "Visit published site",
+    "group": "softserif",
+    "deliverables": [
+      "Canvas flower rendering",
+      "Pointer interactions",
+      "Day and night modes"
+    ],
+    "decisions": [
+      [
+        "Text as image",
+        "Canvas-drawn characters build the flower forms from small marks."
+      ],
+      [
+        "Responsive bloom",
+        "Pointer gestures and day/night modes give the scene different behaviors."
+      ]
+    ],
+    "shotRatio": "720 / 432"
+  },
+  {
+    "id": "cozy-night",
+    "title": "Cozy Night",
+    "category": "Digital",
+    "discipline": "Pixel art · Interactive environment",
+    "context": "Independent project",
+    "cover": "image",
+    "image": "assets/github-cozy-night.jpg",
+    "alt": "Cozy Night website screenshot",
+    "summary": "An animated pixel-art room with a fireplace and snowy window.",
+    "description": "An animated pixel-art room with a fireplace and snowy window.",
+    "why": "The scene explores how small interactions can make a still illustration feel inhabited.",
+    "how": "A pixel-art room combines animated weather and fire with tappable objects, sound controls and a focus mode. Visitors can discover details at their own pace.",
+    "role": "Visual direction and interaction design",
+    "gallery": [],
+    "screenshot": true,
+    "demo": "demos/github/cozy-night/index.html",
+    "demoLabel": "Open project",
+    "github": "https://github.com/softserif/cozy-night",
+    "shotRatio": "629 / 398",
+    "link": "https://softserif.github.io/cozy-night/",
+    "linkLabel": "Visit published site",
+    "group": "softserif",
+    "deliverables": [
+      "Animated pixel environment",
+      "Interactive objects",
+      "Weather and focus controls"
+    ],
+    "decisions": [
+      [
+        "Environmental details",
+        "The fireplace, mugs and window become interactive points in the pixel scene."
+      ],
+      [
+        "Atmosphere controls",
+        "Weather, sound and focus modes allow visitors to adjust the experience."
+      ]
+    ]
+  },
+  {
+    "id": "little-koi-pond",
+    "title": "Little Koi Pond",
+    "category": "Digital",
+    "discipline": "ASCII art · Interaction",
+    "context": "Independent project",
+    "cover": "image",
+    "image": "assets/github-little-koi-pond.jpg",
+    "alt": "Little Koi Pond website screenshot",
+    "summary": "A quiet, interactive pond rendered in characters.",
+    "description": "A quiet, interactive pond rendered in characters.",
+    "why": "The pond explores a gentle, open-ended interaction with digital creatures.",
+    "how": "Visitors can feed koi, float lanterns, bloom lotus flowers and name fish. The local version uses prepared responses for conversations with koi.",
+    "role": "Concept, design and development",
+    "gallery": [],
+    "screenshot": true,
+    "demo": "demos/github/little-koi-pond/index.html",
+    "demoLabel": "Open project",
+    "github": "https://github.com/softserif/little-koi-pond",
+    "link": "https://softserif.github.io/little-koi-pond/",
+    "linkLabel": "Visit published site",
+    "group": "softserif",
+    "deliverables": [
+      "ASCII pond scene",
+      "Koi and lotus interactions",
+      "Lantern mode"
+    ],
+    "decisions": [
+      [
+        "ASCII water",
+        "Character-based forms create the pond, fish and lotus flowers."
+      ],
+      [
+        "Gentle interaction",
+        "Feeding, naming and lanterns give visitors several ways to explore."
+      ]
+    ],
+    "shotRatio": "720 / 432"
+  },
+  {
+    "id": "softserif",
+    "title": "Softserif",
+    "category": "Digital",
+    "discipline": "ASCII & pixel art · Web experiences",
+    "context": "Independent project",
+    "cover": "image",
+    "image": "assets/github-softserif.github.io.jpg",
+    "alt": "Softserif website screenshot",
+    "summary": "A collection of three playful ASCII and pixel-art web experiences.",
+    "description": "A collection of three playful ASCII and pixel-art web experiences.",
+    "why": "Softserif brings small, atmospheric creative coding experiments together in one place, inviting visitors to explore at their own pace.",
+    "how": "A shared pixel-inspired entry point connects ASCII Bloom, Cozy Night and Little Koi Pond. Each project uses its own visual world and interactions.",
+    "role": "Web design and development",
+    "gallery": [],
+    "screenshot": true,
+    "demo": "demos/github/softserif.github.io/index.html",
+    "demoLabel": "Open project",
+    "github": "https://github.com/softserif/softserif.github.io",
+    "link": "https://softserif.github.io/",
+    "linkLabel": "Visit published site",
+    "collection": true,
+    "deliverables": [
+      "Pixel-inspired project hub",
+      "Three interactive experiences",
+      "Web project links"
+    ],
+    "decisions": [
+      [
+        "Shared entry point",
+        "A pixel-inspired hub connects three independent visual experiences."
+      ],
+      [
+        "Individual worlds",
+        "Each project retains its own setting, interaction patterns and atmosphere."
+      ]
+    ]
+  }
+];

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#feffea">
+  <meta name="description" content="Christina Wang’s portfolio of visual identity, editorial design and digital experiences.">
+  <title>Design Lab — Christina Wang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wdth,wght@100,400..700&amp;family=Manrope:wght@400..800&amp;display=swap">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="type-room.css?v=14">
+  <link rel="stylesheet" href="editorial.css?v=14">
+  <script src="projects.js?v=15" defer></script>
+  <script src="site.js?v=15" defer></script>
+  
+<link rel="stylesheet" href="guidelines.css?v=14"><link rel="stylesheet" href="recruiter.css?v=15"><script src="studio-interactions.js?v=15" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Christina Wang, home"><span class="brand-mark">CW<span>.</span></span><span class="brand-label">Design portfolio</span></a>
+      <nav aria-label="Main navigation"><a href="work.html">Work</a><a href="resume.html">Resume</a><a href="journey.html">Journey</a><a href="contact.html">Contact</a></nav>
+    </div>
+  </header>
+
+<main id="main" class="page-wrap lab-page"><div class="work-intro"><p class="eyebrow">Christina Wang / Experiments</p><h1>Design <em>lab</em><span class="name-dot">.</span></h1><p>Interactive tools for composition and typography.</p></div>    <section id="playground" class="playground" aria-labelledby="play-heading">
+      <div class="play-heading">
+        <div><p class="eyebrow">Interactive studio</p><h2 id="play-heading"><em>Playground</em><span class="name-dot">.</span></h2></div>
+        <p>Arrange the work into your own composition. Drag a tile or use the arrow keys to move it. Select a tile to open its project below.</p>
+      </div>
+      <div class="play-board" id="play-board" aria-label="Interactive composition board">
+        <div class="board-mark" aria-hidden="true">CW / Studio table</div>
+        <div class="board-tiles" id="board-tiles"></div>
+      </div>
+      <div class="board-toolbar">
+        <div class="board-selection"><span class="eyebrow">Selected work</span><a id="board-project" class="text-link" href="project.html?id=arthregen">ArthRegen</a></div>
+        <div class="board-actions"><button id="board-shuffle" type="button">Shuffle</button><button id="board-reset" type="button">Reset</button></div>
+      </div>
+      <p id="board-status" class="visually-hidden" aria-live="polite"></p>
+      <section class="type-lab" aria-labelledby="type-heading">
+        <div class="type-lab-heading"><div><p class="eyebrow">Typography experiment</p><h3 id="type-heading">Type room</h3></div><p>Set your own words and explore the type system.</p></div>
+        <div class="type-workspace">
+          <div class="type-canvas" id="type-canvas" data-ink="paper" data-face="manrope" data-italic="false">
+            <span class="type-specimen" id="type-specimen">CW</span>
+            <span class="specimen-label" aria-hidden="true">Live specimen</span>
+          </div>
+          <div class="type-controls">
+            <label for="type-text">Text</label><input id="type-text" type="text" value="CW" maxlength="24" autocomplete="off">
+            <div class="type-control-row"><label for="type-weight">Weight</label><output id="weight-value" for="type-weight">500</output></div>
+            <input id="type-weight" type="range" min="400" max="800" step="50" value="500">
+            <div class="type-control-row"><label for="type-track">Tracking</label><output id="track-value" for="type-track">-6</output></div>
+            <input id="type-track" type="range" min="-12" max="12" step="1" value="-6">
+            <fieldset><legend>Typeface</legend><div class="type-options" data-type-options="face">
+              <button type="button" data-option="manrope" aria-pressed="true">Manrope</button><button type="button" data-option="fredoka" aria-pressed="false">Fredoka</button><button type="button" data-option="helvetica" aria-pressed="false">Avenir / Helvetica</button>
+            </div></fieldset>
+            <div class="type-options"><button id="type-italic" type="button" aria-pressed="false">Tilt</button></div>
+            <fieldset><legend>Color</legend><div class="type-options" data-type-options="ink">
+              <button type="button" data-option="paper" aria-pressed="true">Paper</button><button type="button" data-option="dark" aria-pressed="false">Ink</button><button type="button" data-option="canary" aria-pressed="false">Canary</button>
+            </div></fieldset>
+            <div class="type-options"><button id="type-animate" type="button" aria-pressed="false">Animate</button><button id="type-reset" type="button">Reset</button></div>
+          </div>
+        </div>
+      </section>
+    </section>
+</main><footer class="site-footer"><div><span>© Christina Wang</span><nav aria-label="More pages"><a href="lab.html">Design lab</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></footer></body></html>

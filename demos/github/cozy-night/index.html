@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Cozy Night Pixel Art</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Galmuri;src:url(pixel.woff2) format('woff2');font-display:swap}
+#ov{position:fixed;pointer-events:none;overflow:hidden}
+.tg{position:absolute;transform:translateX(-50%);white-space:nowrap;background:#140c1ac7;padding:2px 6px;font:12px/16px Galmuri,monospace;-webkit-font-smoothing:none}
+#hp{width:min(305px,88vw);top:50%;bottom:auto;transform:translate(-50%,-50%);max-height:80vh;overflow:auto;line-height:17px;font:11px/17px Galmuri,monospace}
+#hp button{font:11px Galmuri,monospace}
+#hp>div b{color:#ffb3c1!important}
+#hp b{font-weight:400;color:#ffe08a}
+
+html,body{margin:0;height:100%;background:#0d0912;overflow:hidden}
+body{display:flex;align-items:center;justify-content:center}
+canvas{image-rendering:pixelated;cursor:pointer;max-width:100vw;max-height:100vh}
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:96vw}
+button{background:#1d1424cc;color:#f3d9b8;border:1px solid #5a4256;border-radius:20px;padding:7px 12px;font:12px Galmuri,monospace;cursor:pointer}
+.pn{position:fixed;left:50%;transform:translateX(-50%);bottom:56px;background:#1d1424ee;border:1px solid #5a4256;border-radius:14px;padding:12px;color:#f3d9b8;font:12px Galmuri,monospace;display:none;gap:8px;flex-direction:column;width:250px}
+.pn.on{display:flex}.pn label{display:flex;justify-content:space-between;gap:10px}input[type=text]{background:#0d0912;color:#f3d9b8;border:1px solid #5a4256;border-radius:8px;padding:7px;font:12px Galmuri,monospace}
+canvas{touch-action:none}
+</style></head><body>
+<canvas id="c" aria-label="Animated pixel art: a couple cuddled under a knit blanket by a fireplace on a snowy night"></canvas>
+<div id="ov"></div>
+<button id="hb" style="position:fixed;top:12px;right:12px;background:none;border:0;border-radius:0;padding:0;color:#ffd93d;text-shadow:1px 1px 0 #140c1a,-1px -1px 0 #140c1a,1px -1px 0 #140c1a,-1px 1px 0 #140c1a,0 0 8px #140c1a">how to play</button>
+<div class="bar"><button id="wb">weather: snow</button><button id="sb">sound</button><button id="nb">love note</button><button id="fb">focus</button></div>
+<div class="pn on" id="hp"><b>how to play</b>
+<div><b>fireplace</b> · tap to toss in a log and revive it<br><b>mugs</b> · tap for heart steam<br><b>couple</b> · tap for hearts<br><b>cat</b> · tap the dark spot on the left<br><b>lantern / string lights</b> · tap on or off<br><b>window</b> · drag to draw on the glass<br><b>shooting star</b> · catch it for a wish</div>
+<div><b>weather</b> · snow, rain or clear<br><b>sound</b> · slide up to hear (rain shows when raining)<br><b>love note</b> · pin a message<br><b>focus</b> · 25, 45, or 55 min candle</div>
+<button id="hc">got it</button></div>
+<div class="pn" id="sp"><label>fire crackle<input type="range" id="a_fire" min="0" max="100" value="0"></label><label id="rl" style="display:none">rain<input type="range" id="a_rain" min="0" max="100" value="0"></label><label>cat purr<input type="range" id="a_purr" min="0" max="100" value="0"></label><label>soft jazz<input type="range" id="a_jazz" min="0" max="100" value="0"></label></div>
+<div class="pn" id="fp"><b>focus time</b><button data-m="25">25 min</button><button data-m="45">45 min</button><button data-m="55">55 min</button></div>
+<div class="pn" id="np"><input type="text" id="nt" maxlength="40" placeholder="type a little note..."><button id="ns">pin it in the room</button><button id="nc">clear</button></div>
+<script>
+const x=c.getContext('2d',{willReadFrequently:true});
+let weather=0,lightsOn=true,lamp=1,flare=0,power=1,fedAt=0,catT=-1e9,heartSteam=-1e9,star=null,nextStar=2500,msg='',msgT=-1e9,note='',focusEnd=0,focusDur=15e5,drag=null,sky,fog,logT=-1e9,sparks=[];
+try{note=localStorage.getItem('cozynote')||''}catch(e){}
+const SW=784,SH=496,sizes=[['medium',320]];let s=0,hearts=[],base,out,W,H,flakes=[];
+const bayer=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],HEART=['0110110','1111111','1111111','0111110','0011100','0001000'];
+const img=new Image();img.onload=()=>{setup();requestAnimationFrame(draw)};img.src='poster.jpg';
+function fit(){const r=W/H,w=Math.min(innerWidth,innerHeight*r);c.style.width=w+'px';c.style.height=w/r+'px';ov.style.width=w+'px';ov.style.height=w/r+'px';ov.style.left=(innerWidth-w)/2+'px';ov.style.top=(innerHeight-w/r)/2+'px';hb.style.top=(innerHeight-w/r)/2+10+'px';hb.style.right=(innerWidth-w)/2+10+'px'}
+addEventListener('resize',()=>W&&fit());
+function sharp(pic){x.drawImage(pic,0,0,W,H);const b=x.getImageData(0,0,W,H).data,o=b.slice();for(let y=1;y<H-1;y++)for(let X=1;X<W-1;X++)for(let n=0;n<3;n++){const i=(y*W+X)*4+n;b[i]=o[i]+.55*(o[i]-(o[i-4]+o[i+4]+o[i-W*4]+o[i+W*4])/4)}return b}
+function setup(){W=sizes[s][1];H=Math.round(W*SH/SW);c.width=W;c.height=H;x.imageSmoothingQuality='high';base=sharp(img);out=x.createImageData(W,H);fit();
+ const K=SW/W;
+ sky=new Uint8Array(W*H);for(let y=0;y<H;y++)for(let X=0;X<W;X++){const i=(y*W+X)*4;const px_=X*K,py=y*K,pane=[[172,275],[290,382],[394,470],[486,547]].some(q=>px_>=q[0]&&px_+K<=q[1])&&[[0,30],[42,119],[132,213]].some(q=>py>=q[0]&&py+K<=q[1]),blue=base[i+2]>base[i]*1.12&&base[i+2]>55;if(pane&&(blue||((px_-395)/90)**2+((py-240)/85)**2>1))sky[y*W+X]=1}
+ fog=new Float32Array(W*H);
+ flakes=Array.from({length:70},(_,i)=>({x:171+Math.random()*377,y:Math.random()*215,v:7+Math.random()*12,k:Math.random()*7}))}
+const g=(X,Y,cx,cy,rx,ry)=>{const d=((X-cx)/rx)**2+((Y-cy)/ry)**2;return d<1?(1-d)*(1-d):0};
+function sample(X,Y,ch){X=Math.max(0,Math.min(W-1.001,X));Y=Math.max(0,Math.min(H-1.001,Y));const a=X|0,b=Y|0,u=X-a,v=Y-b,i=(b*W+a)*4+ch,j=i+W*4;
+ return (base[i]*(1-u)+base[i+4]*u)*(1-v)+(base[j]*(1-u)+base[j+4]*u)*v}
+function draw(ms){
+ const t=ms/1000,k=SW/W,d=out.data,f=Math.sin(t*7.3)*.5+Math.sin(t*12.1)*.3+Math.sin(t*3.1)*.2;
+ // fire burns bright after a log, then settles to a low glow by 10 seconds
+ const age=(ms-fedAt)/1000,goal=1-Math.min(1,Math.max(0,(age-4)/6));power+=(goal-power)*(goal>power?.07:.2);const dim=1-power,lively=.3+.7*power;
+ for(let y=0,i=0;y<H;y++)for(let X=0;X<W;X++,i+=4){
+  const sx=X*k,sy=y*k;let ox=0,oy=0,light=1;
+  // flames: upward ripple inside the fireplace
+  const fire=g(sx,sy,737,335,62,100);
+  if(fire>0){const w=Math.min(1,fire*2.5)*lively;ox+=w*(1+flare*1.4)*(Math.sin(sy*.11+t*8)*3+Math.sin(sy*.23+t*13+sx*.05)*1.6);oy+=w*(1+flare*1.4)*(Math.sin(sx*.13+t*6.5)*3.5+Math.sin(sy*.09+t*10)*2.5)}
+  const R=sample(X+ox/k,y+oy/k,0),G=sample(X+ox/k,y+oy/k,1),B=sample(X+ox/k,y+oy/k,2),lum=(R+G+B)/765;
+  light+=flare*.5*g(sx,sy,720,350,300,260)+f*lively*(.2*fire*lum*2+.07*g(sx,sy,720,360,330,250))+.12*Math.sin(t*5.7)*g(sx,sy,676,148,34,34);
+  if(sy<62&&(sx<165||sx>572)&&R>190&&G>120)light+=.2*Math.sin(t*2.2+Math.floor(sx/22)*2.3)-(1-lamp)*.72;
+  const warm=g(sx,sy,720,340,420,340);light*=1-(1-lamp)*(.42-.34*warm)-(1-lamp)*.45*g(sx,sy,676,148,60,60);
+  const hot=dim*Math.min(1,fire*2.5)*Math.max(0,Math.min(1,(lum-.3)*2.2))*(1-.45*g(sx,sy,735,392,55,22));light*=1-.12*dim*g(sx,sy,720,360,360,300);
+  let r2=R*light*(1-.38*hot),g2=G*light*(1-.68*hot),b2=B*light*(1-.82*hot);const p0=y*W+X;
+  if(sky[p0]){if(weather===1){r2*=.78;g2*=.82;b2*=.9}}
+  if(fog[p0]!==0){const a=fog[p0];if(a>0){r2+=(255-r2)*a*.85;g2+=(232-g2)*a*.85;b2+=(240-b2)*a*.85}fog[p0]=Math.max(0,a-.0012)}
+  const th=(bayer[(y&3)*4+(X&3)]/16-.47)*.45,q=255/27;
+  d[i]=Math.round(r2/q+th)*q;d[i+1]=Math.round(g2/q+th)*q;d[i+2]=Math.round(b2/q+th)*q;d[i+3]=255;
+ }
+ x.putImageData(out,0,0);
+ const px=(sx,sy,col,n=1)=>{x.fillStyle=col;x.fillRect(Math.round(sx/k),Math.round(sy/k),n,n)};
+ const inSky=(sx,sy,n=1)=>{if(!(sx>170&&sx<556&&sy>=0&&sy<214))return false;const i=Math.round(sx/k),j=Math.round(sy/k);for(let y=0;y<n;y++)for(let X=0;X<n;X++)if(!sky[(j+y)*W+i+X])return false;return true};
+ if(weather===0)for(const a of flakes){const sy=(a.y+t*a.v)%215,sx=a.x+Math.sin(t*.9+a.k)*4;if(inSky(sx,sy))px(sx,sy,'rgba(225,228,255,.85)')}
+ if(weather===1)for(const a of flakes){const sy=(a.y+t*a.v*13)%215,sx=a.x-(sy%40)*.2;for(let q=0;q<4;q++)if(inSky(sx-q,sy+q*4))px(sx-q,sy+q*4,'rgba(170,195,255,.6)')}
+ if(weather===2)flakes.slice(0,36).forEach(a=>{if(inSky(a.x,a.y))px(a.x,a.y,`rgba(255,250,220,${Math.max(0,.45+.5*Math.sin(t*2+a.k*5))})`)});
+ if(ms>nextStar){star={t:ms,y:20+Math.random()*50};nextStar=ms+3500+Math.random()*3000}
+ if(star){const u=(ms-star.t)/2600;if(u>1)star=null;else{star.px=190+u*340;star.py=star.y+u*70;for(let q=0;q<12;q++)if(inSky(star.px-q*5,star.py-q,q<2?2:1))px(star.px-q*5,star.py-q,`rgba(255,245,200,${1-q/12})`,q<2?2:1)}}
+ // new log and sparks
+ const lu=(ms-logT)/600;if(lu<1.9){const q0=Math.min(1,lu),lx=600+q0*132,ly=355-Math.sin(q0*3.14)*85+q0*35,an=(1-q0)*-2.6+.12,fade=lu<1.2?1:(1.9-lu)/.7;
+  x.save();x.globalAlpha=fade;x.translate(lx/k,ly/k);x.rotate(an);x.scale(1/k,1/k);
+  // blocky voxel-style log: 5px texels, square end rings
+  const U=5,V=3,cell=(cx,cy,col)=>{x.fillStyle=col;x.fillRect(-27.5+cx*U,-9+cy*V,U+.4,V+.4)};
+  const BARK=['443443443','232232223','323322332','232323232','322232223','121121121'],B=['#2c1b0e','#4a3019','#654324','#7e5730','#94693b'];
+  BARK.forEach((r,cy)=>[...r].slice(0,7).forEach((v,cx)=>cell(cx,cy,B[+v])));
+  const END=['BBBB','BLLB','BLDB','BDLB','BLLB','BBBB'],E={B:'#4a3019',L:'#c29a62',D:'#8a6538'};
+  END.forEach((r,cy)=>[...r].forEach((v,cx)=>cell(7+cx,cy,E[v])));
+  x.restore()}
+ sparks=sparks.filter(a=>ms-a.t<1500);for(const a of sparks){const u=(ms-a.t)/1500;if(u>0)px(730+a.vx*u,375-a.vy*u+40*u*u,`rgba(255,${170+a.vx%60|0},80,${1-u})`)}
+ // steam from both mugs
+ for(const [mx,my,p] of [[422,277,0],[397,317,.5]])for(let n=0;n<4;n++){const u=(t*.22+n/4+p*.31)%1;
+  for(let q=0;q<5;q++){const v=u-q*.025;if(v<0)continue;px(mx+Math.sin(v*9+t*.7+p*5)*(2+v*7),my-v*40,`rgba(255,232,215,${.42*Math.sin(Math.PI*u)*(1-q/6)})`,1)}}
+ // embers
+ for(let n=0;n<2+Math.round(5*power);n++){const u=(t*(.2+n%3*.06)+n*.143)%1;px(712+n*9+Math.sin(u*8+n)*7,385-u*120,`rgba(255,190,90,${1-u})`)}
+ extras(ms,t,k,px);
+ const p=Math.max(1,Math.round(W/260));hearts=hearts.filter(a=>ms-a.t<1800);
+ for(const a of hearts){const u=Math.max(0,(ms-a.t)/1800);x.globalAlpha=1-u;x.fillStyle='#ff8fa3';
+  const hx=Math.round(a.x*W+Math.sin(u*7+a.k)*5*p),hy=Math.round(a.y*H-u*H*.2);
+  HEART.forEach((row,r)=>[...row].forEach((on,n)=>{if(on==='1')x.fillRect(hx+(n-3)*p,hy+r*p,p,p)}));x.globalAlpha=1}
+ requestAnimationFrame(draw);
+}
+const tags={};
+function ptext(str,cx,cy,col){let e=tags[col];if(!e){e=tags[col]=document.createElement('div');e.className='tg';e.style.color=col;ov.appendChild(e)}
+ if(e.textContent!==str)e.textContent=str;e.style.display='';e.used=1;e.style.left=cx/SW*100+'%';e.style.top=cy/SH*100+'%'}
+function say(m){msg=m;msgT=performance.now()}
+const heartAt=(sx,sy,n=5)=>{for(let i=0;i<n;i++)hearts.push({x:sx/SW+(Math.random()-.5)*.08,y:sy/SH,t:performance.now()+i*90,k:Math.random()*7})};
+function extras(ms,t,k,px){
+ for(const q in tags){tags[q].used=0}
+ lamp+=((lightsOn?1:0)-lamp)*.08;flare*=.985;
+ const hu=(ms-heartSteam)/2200;if(hu<1)for(let a=0;a<6.28;a+=.22){const s2=.5+hu*.8;px(409+16*Math.sin(a)**3*s2,272-hu*70-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))*s2,`rgba(255,225,225,${1-hu})`)}
+
+ if(ms-catT<2800){ptext('purr...',165,355-(ms-catT)/200,'#ffd9a8')}
+ else if((t%7)<.25)px(150,380,'#7a4a40',2);
+ if(note)ptext(note+' ♥',392,418,'#ffb3c1');
+ if(focusEnd){const left=Math.max(0,focusEnd-Date.now()),fr=left/focusDur,hh=5+43*fr,burn=1-fr;for(let q=-4;q<=1;q+=k)for(let w=-12;w<=12;w+=k)if((w/12)**2+(q/4)**2<1.2)px(77+w,450-q,'#5a2c1c');for(let q=0;q<hh;q+=k)for(let w=-6.5;w<=6.5;w+=k)px(77+w,449-q,w>2?'#c9a886':w<-4?'#fff6e4':'#f1dcc0');for(let w=-7-4*burn;w<=7+4*burn;w+=k)for(let q=0;q<1.5+3*burn*(1-(w/12)**2);q+=k)px(77+w,449-q,'#f1dcc0');for(const[dx,at,len]of[[-6.5,0,13],[4,.9,9],[-1.5,2.1,6]]){const dl=Math.min(hh-3,2+len*((t/7+at)%1));for(let q=0;q<dl;q+=k)px(77+dx,449-hh+q,'#fffaf0');px(77+dx,449-hh+dl,'#fffaf0',2)}for(let w=-6.5;w<=6.5;w+=k)px(77+w,449-hh,'#fffaf0');px(77,447-hh,'#3a2018',2);for(let q=0;q<9;q+=k)px(76+Math.sin(t*9+q)*1,445-hh-q,q<4?'#ff9a3c':'#ffe28a',q<5?2:1);
+  const m=Math.floor(left/6e4),sc=String(Math.floor(left/1000)%60).padStart(2,'0');fb.textContent=`stop ${m}:${sc}`;if(!left){focusEnd=0;fb.textContent='focus';say('you did it. time to snuggle');heartAt(390,200,10)}}
+ if(ms-msgT<3800)ptext(msg,392,34,'#fff1d6');
+ for(const q in tags)if(!tags[q].used)tags[q].style.display='none';
+}
+const near=(a,b,cx,cy,rx,ry)=>((a-cx)/rx)**2+((b-cy)/ry)**2<1;
+const pos=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)/r.width*SW,(e.clientY-r.top)/r.height*SH]};
+function wipe(a,b){const k=SW/W;for(let y=-6;y<=6;y++)for(let X=-6;X<=6;X++){const i=Math.round(a/k)+X,j=Math.round(b/k)+y;if(i>=0&&j>=0&&i<W&&j<H&&sky[j*W+i]&&X*X+y*y<28)fog[j*W+i]=1}}
+c.onpointerdown=e=>{const[a,b]=pos(e),now=performance.now();c.setPointerCapture(e.pointerId);startAudio();
+ if(star&&Math.hypot(a-star.px,b-star.py)<45){star=null;say(['wish granted: a slow morning','someone is thinking of you','stay a little longer'][Math.random()*3|0]);heartAt(a,b,8)}
+ else if(near(a,b,730,335,70,100)){logT=now;setTimeout(()=>{flare=1;fedAt=performance.now();for(let i=0;i<60;i++)sparks.push({t:performance.now()+Math.random()*300,vx:Math.random()*110-55,vy:60+Math.random()*130});pop()},560)}
+ else if(near(a,b,422,292,18,18)||near(a,b,397,330,20,18))heartSteam=now;
+ else if(near(a,b,162,400,55,35)){catT=now;purrBurst()}
+ else if(near(a,b,676,148,18,28)||(b<62&&(a<165||a>572))){lightsOn=!lightsOn;say(lightsOn?'lights on':'just fire and moonlight')}
+ else if(a>170&&a<556&&b<214){drag={fog:[a,b]};wipe(a,b)}
+ else if(near(a,b,395,260,95,70)){heartAt(395,200)}
+ else heartAt(a,b,3)};
+c.onpointermove=e=>{if(!drag)return;const[a,b]=pos(e);{const[p,q]=drag.fog,n=Math.ceil(Math.hypot(a-p,b-q)/4)+1;for(let i=1;i<=n;i++)wipe(p+(a-p)*i/n,q+(b-q)*i/n);drag.fog=[a,b]}};
+c.onpointerup=c.onpointercancel=()=>drag=null;
+let ac,G={};
+function softLoop(sec,rms,gen){const sr=ac.sampleRate,N=sec*sr|0,F=sr*.25|0,d=new Float32Array(N+F);gen(d,sr,N+F);
+ for(let i=0;i<F;i++){const u=i/F;d[i]=d[i]*Math.sqrt(u)+d[N+i]*Math.sqrt(1-u)}
+ let s=0;for(let i=0;i<N;i++)s+=d[i]*d[i];const m=rms/Math.sqrt(s/N||1),b=ac.createBuffer(1,N,sr),o=b.getChannelData(0);for(let i=0;i<N;i++)o[i]=Math.tanh(d[i]*m);return b}
+const lowp=(sr,f)=>{const a=1-Math.exp(-6.283*f/sr);let y=0;return v=>y+=a*(v-y)},wn=()=>Math.random()*2-1;
+// cat purr: soft breathy pulses about 26 a second, swelling in and out with each breath
+function purrGen(d,sr,n){const l1=lowp(sr,420),l2=lowp(sr,420),h=lowp(sr,70),br=lowp(sr,900);let ph=0,jit=1;
+ for(let i=0;i<n;i++){const c=(i/sr)%4,inh=c<1.8,u=inh?c/1.65:(c-1.8)/2.05,env=u<1?Math.sin(Math.PI*u)**.8*(inh?.7:1):0;
+  ph+=(inh?27:23.5)*jit/sr;if(ph>=1){ph-=1;jit=.95+Math.random()*.1}
+  const pulse=Math.sin(Math.PI*Math.min(1,ph/.7))**2,w=wn();let v=l2(l1(w));v-=h(v);
+  d[i]=env*(v*(.08+pulse)+(br(w)-v)*.012*(.4+pulse))}}
+// rain: muffled winter night rain, a steady wash with dull taps on the glass (noise only, no tones)
+function rainGen(d,sr,n){const a=lowp(sr,1700),b=lowp(sr,1700),h=lowp(sr,220),sw=lowp(sr,.7);for(let i=0;i<n;i++){let v=b(a(wn()));d[i]=(v-h(v))*(.62+sw(wn())*8)}
+ for(let k=0;k<n/sr*70;k++){const s=Math.random()*n|0,A=.05+Math.random()**3*.45,L=sr*(.0008+Math.random()*.0025)|0,q=lowp(sr,700+Math.random()*1500),r=lowp(sr,300);for(let j=0;j<L*5&&s+j<n;j++){const v=q(wn());d[s+j]+=(v-r(v))*A*Math.exp(-j/L)*Math.min(1,j/20)}}}
+// fire: quiet warm rumble with irregular little wood snaps
+function fireGen(d,sr,n){const a=lowp(sr,140),b=lowp(sr,140),fl=lowp(sr,3);for(let i=0;i<n;i++)d[i]=b(a(wn()))*(1+fl(wn())*25)*.9;
+ for(let k=0;k<n/sr*2.6;k++){let s=Math.random()*n|0;for(let c=1+(Math.random()**2*5|0);c--;s+=sr*(.008+Math.random()*.06)|0){const A=.04+Math.random()**3*.7,L=sr*(.0006+Math.random()*.003)|0,q=lowp(sr,1200+Math.random()*3500),r=lowp(sr,500);for(let j=0;j<L*5&&s+j<n;j++){const v=q(wn());d[s+j]+=(v-r(v))*A*Math.exp(-j/L)*2.2}}}}
+function startAudio(){if(ac){ac.resume();return}const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A();
+ const nb=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),n=nb.getChannelData(0);for(let i=0;i<n.length;i++)n[i]=Math.random()*2-1;G.nb=nb;
+ for(const id of['fire','rain','purr','jazz']){G[id]=ac.createGain();G[id].gain.value=window['a_'+id].value/100;G[id].connect(ac.destination)}
+ const noise=(type,f,v,to)=>{const s=ac.createBufferSource();s.buffer=nb;s.loop=true;const fl=ac.createBiquadFilter();fl.type=type;fl.frequency.value=f;const g=ac.createGain();g.gain.value=v;s.connect(fl).connect(g).connect(to);s.start()};
+ for(const[id,sec,rms,gen]of[['fire',12,.022,fireGen],['rain',8,.03,rainGen],['purr',8,.045,purrGen]]){const s=ac.createBufferSource();s.buffer=softLoop(sec,rms,gen);s.loop=true;if(id==='rain'){G[id+'W']=ac.createGain();s.connect(G[id+'W']).connect(G.rain)}else s.connect(G[id]);s.start();G[id+'Buf']=s.buffer}
+ weatherSound();
+ const CH=[[50,65,69,72,76],[43,65,69,71,74],[48,64,67,71,74],[45,64,67,69,72]];let step=0;
+ const note_=(m,at,len,v)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=440*2**((m-69)/12);g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(v,at+.04);g.gain.exponentialRampToValueAtTime(.001,at+len);o.connect(g).connect(G.jazz);o.start(at);o.stop(at+len)};
+ const bar=()=>{if(!+a_jazz.value||ac.state!=='running')return;const q=CH[step++%4],T=ac.currentTime+.05;note_(q[0],T,1.6,.22);note_(q[0]+7,T+1.5,1.4,.14);q.slice(1).forEach((m,i)=>note_(m,T+.05*i,2.8,.07));[1,2.1,2.55].forEach(d=>note_(q[1+Math.random()*4|0]+12,T+d,.7,.06))};
+ setInterval(bar,3000)}
+function weatherSound(){rl.style.display=weather===1?'':'none';if(G.rainW)G.rainW.gain.value=weather===1?1:0}
+function crack(to,v){const s=ac.createBufferSource(),g=ac.createGain(),f=ac.createBiquadFilter();s.buffer=G.nb;f.type='highpass';f.frequency.value=900+Math.random()*2500;const T=ac.currentTime;g.gain.setValueAtTime(v,T);g.gain.exponentialRampToValueAtTime(.001,T+.04);s.connect(f).connect(g).connect(to);s.start(T,Math.random());s.stop(T+.05)}
+function pop(){if(ac&&+a_fire.value)for(let i=0;i<14;i++)setTimeout(()=>crack(G.fire,.25),i*45)}
+function purrBurst(){if(!ac||!+a_purr.value&&!anySound())return;const g=G.purr.gain,T=ac.currentTime;g.cancelScheduledValues(T);g.setValueAtTime(Math.max(.6,a_purr.value/100),T);g.linearRampToValueAtTime(a_purr.value/100,T+2.6)}
+const anySound=()=>['fire','rain','jazz'].some(i=>+window['a_'+i].value);
+for(const id of['fire','rain','purr','jazz'])window['a_'+id].oninput=e=>{startAudio();G[id]&&(G[id].gain.value=e.target.value/100)};
+const panel=p=>{for(const q of[sp,np,hp,fp])q.classList.toggle('on',q===p&&!q.classList.contains('on'))};
+hc.onclick=()=>hp.classList.remove('on');
+hb.onclick=()=>panel(hp);
+sb.onclick=()=>{startAudio();panel(sp)};nb.onclick=()=>panel(np);
+const pin=v=>{note=v.trim();try{localStorage.setItem('cozynote',note)}catch(e){}np.classList.remove('on')};
+ns.onclick=()=>pin(nt.value);nt.onkeydown=e=>{if(e.key==='Enter')pin(nt.value)};nc.onclick=()=>{nt.value='';pin('')};
+wb.onclick=()=>{weather=(weather+1)%3;wb.textContent='weather: '+['snow','rain','clear'][weather];weatherSound()};
+fb.onclick=()=>{if(focusEnd){focusEnd=0;fb.textContent='focus'}else panel(fp)};
+for(const o of fp.querySelectorAll('button'))o.onclick=()=>{focusDur=o.dataset.m*6e4;focusEnd=Date.now()+focusDur;fp.classList.remove('on');say('stay cozy, you can do this')};
+</script></body></html>

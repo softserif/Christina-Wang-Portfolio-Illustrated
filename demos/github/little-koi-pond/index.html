@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Little Koi Pond</title>
+<meta name="theme-color" content="#071636">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,700&family=Rethink+Sans:wght@400;500;600&family=Outfit:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  @font-face{font-family:'Clash Grotesk';src:url('fonts/ClashGrotesk-Semibold.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+  *{font-style:normal}
+  #title{font-style:normal}
+  html,body{margin:0;height:100%;height:100dvh;overflow:hidden;background:#123f78}
+  body{background:radial-gradient(circle at 50% 46%,#d6eefb 0%,#bfe0f6 24%,#a3cdee 50%,#8ab9e2 76%,#78a8d6 100%);
+    cursor:none;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;
+    font-family:"Bodoni Moda","Bodoni 72","Bodoni MT",Didot,"Playfair Display",Georgia,serif}
+  canvas{position:fixed;inset:0;display:block;z-index:1}
+  #title,#hint,#tips,#modes,.kname{z-index:3}
+  #dim{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.1s ease;--x:50%;--y:46%;background:radial-gradient(circle at var(--x) var(--y),rgba(10,28,64,.42) 0,rgba(8,24,58,.78) 26%,rgba(5,16,42,.9) 70%,rgba(4,12,34,.94) 100%)}
+  body.lantern #dim{opacity:1}
+  #glows{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.1s ease;overflow:hidden}
+  body.lantern #glows{opacity:1}
+  .lglow{position:absolute;left:0;top:0;border-radius:50%;background:radial-gradient(circle,rgba(255,196,110,.62) 0,rgba(255,170,80,.34) 28%,rgba(255,150,70,.14) 56%,rgba(255,140,60,0) 72%);mix-blend-mode:screen;will-change:transform,opacity}
+  #title,#hint,#hint b,#tips,#tips b,#modes button,#modes button.on{transition:color 1.1s ease}
+  body.lantern #title{color:#f2e6c8}
+  body.lantern #hint,body.lantern #tips{color:#cfe0f2}
+  body.lantern #hint b,body.lantern #tips b{color:#fff3d6}
+  body.lantern #modes button{color:#b9cde6}
+  body.lantern #modes button.on{color:#fff}
+  #title{position:fixed;left:0;right:0;text-align:center;top:max(36px,calc(env(safe-area-inset-top) + 22px));color:#4f8ccc;opacity:.92;
+    font-family:'Clash Grotesk','Outfit',system-ui,sans-serif;font-weight:600;font-size:clamp(26px,3.2vw,38px);line-height:1;letter-spacing:.005em;pointer-events:none}
+  #hint{position:fixed;left:max(18px,env(safe-area-inset-left));top:max(16px,env(safe-area-inset-top));text-align:left;color:#2a5a92;opacity:.9;font-size:12px;line-height:1.4;letter-spacing:.06em;text-transform:lowercase;pointer-events:none;transition:opacity 1.2s;z-index:4}
+  @media(max-width:700px){#hint{top:max(92px,calc(env(safe-area-inset-top) + 78px))}}
+  #hint b{display:inline-block;width:18px;font-weight:600;color:#0c2b58}
+  .kname .emo{font-size:22px;line-height:1;vertical-align:-3px;margin-left:4px;font-weight:400;text-shadow:none}
+  .kbubble{position:absolute;left:0;bottom:calc(100% + 10px);width:max-content;max-width:min(210px,52vw);white-space:normal;padding:9px 13px;background:rgba(255,255,255,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:16px;box-shadow:0 4px 16px rgba(30,70,120,.14);font:400 13px/1.4 "Rethink Sans",system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.01em;color:#0c2b58;text-shadow:none;opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s}
+  .kbubble::after{content:'';position:absolute;left:16px;top:100%;width:10px;height:10px;background:rgba(255,255,255,.72);clip-path:polygon(0 0,100% 0,30% 100%)}
+  .kbubble.below{bottom:auto;top:calc(100% + 10px)}
+  .kbubble.below::after{top:auto;bottom:100%;clip-path:polygon(30% 0,100% 100%,0 100%)}
+  .kbubble.left{left:auto;right:0}
+  .kbubble.left::after{left:auto;right:16px;clip-path:polygon(0 0,100% 0,70% 100%)}
+  .kbubble.below.left::after{clip-path:polygon(70% 0,100% 100%,0 100%)}
+  .kbubble.on{opacity:1;transform:none}
+  .kname{position:fixed;left:0;top:0;pointer-events:none;font:300 14px/1.1 "Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.02em;color:#0c2b58;text-shadow:0 0 5px rgba(255,255,255,.95),0 0 2px rgba(255,255,255,.9);white-space:nowrap;will-change:transform}
+  #namer{position:fixed;z-index:5;display:none;width:208px;padding:14px 18px 12px;background:none;border:0;isolation:isolate;color:#0c2b58;font:12px "Bodoni Moda","Bodoni 72","Bodoni MT",Didot,Georgia,serif;letter-spacing:.06em}
+  #namer input{width:100%;box-sizing:border-box;background:none;border:0;border-bottom:1px solid rgba(12,43,88,.3);color:#0c2b58;font:15px "Bodoni Moda","Bodoni 72","Bodoni MT",Didot,Georgia,serif;font-weight:600;padding:4px 0;outline:none;letter-spacing:.06em}
+  #namer input,#chat input{-webkit-user-select:text;user-select:text;touch-action:manipulation}
+  @media(max-width:640px){#chat input,#namer input{font-size:16px}}
+  @media(max-width:520px){#resetbtn,#chatbtn{font-size:12px;padding:8px 12px}#modes{font-size:11px}#modes button{padding:12px 8px}#tips{max-width:44vw}}
+  #namer input::placeholder{color:rgba(12,43,88,.4)}
+  #namer .row{display:flex;justify-content:space-between;margin-top:8px}
+  #namer button{font:inherit;letter-spacing:inherit;background:none;border:0;color:#2d5f99;cursor:pointer;padding:4px 0;opacity:.8}
+  #namer button:hover{color:#0c2b58;opacity:1}
+  #namer button.go{color:#c9702a}
+  #tips{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(76px,calc(env(safe-area-inset-bottom) + 64px));max-width:34vw;font:11px/1.35 "Bodoni Moda","Bodoni 72","Bodoni MT",Didot,Georgia,serif;letter-spacing:.06em;color:#2a5a92;opacity:.95;pointer-events:none;z-index:4}
+  @media(max-width:640px){body.chatopen #tips{display:none}}
+  #tips b{font-weight:600;color:#0c2b58}
+  #chatbtn{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(22px,calc(env(safe-area-inset-bottom) + 12px));display:none;font:700 14px "Rethink Sans",system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.03em;color:#061a3a;background:none;border:0;padding:10px 20px;cursor:pointer;z-index:6;isolation:isolate;transition:transform .2s}
+  #chatbtn:hover{transform:rotate(-1.2deg) translateY(-1px)}
+  #chatbtn::before,#resetbtn::before,#chat::before,#namer::before{content:'';position:absolute;inset:0;z-index:-1;border:2px solid #1c4678;border-radius:3px 6px 4px 7px/6px 3px 7px 4px;background:rgba(255,255,255,.5);filter:url(#rough);pointer-events:none}
+  #resetbtn{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(22px,calc(env(safe-area-inset-bottom) + 12px));font:700 14px "Rethink Sans",system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.03em;color:#061a3a;background:none;border:0;padding:10px 20px;cursor:pointer;z-index:6;isolation:isolate;transition:transform .2s,color 1.1s ease}
+  #resetbtn:hover{transform:rotate(1.2deg) translateY(-1px)}
+  #resetbtn:hover::before{border-color:#0a2347}
+  #chatbtn::before,#resetbtn::before{background:none}
+  #chat::before,#namer::before{background:rgba(255,255,255,.84)}
+  body.lantern #resetbtn{color:#fff}
+  body.lantern .kname{color:#fff;text-shadow:0 0 6px rgba(4,14,38,.9),0 0 2px rgba(4,14,38,.9)}
+  .kname{transition:color 1.1s ease}
+  body.lantern #resetbtn::before{border-color:#fff}
+  body.lantern #chatbtn{color:#fff;transition:color 1.1s ease}
+  body.lantern #chatbtn::before{border-color:#fff}
+  #chatbtn:hover::before{border-color:#0a2347}
+  #chat{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(74px,calc(env(safe-area-inset-bottom) + 64px));width:min(300px,calc(100vw - 24px));height:min(380px,58vh);display:none;flex-direction:column;background:none;border:0;color:#0c2b58;font:13px "Rethink Sans",system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.01em;z-index:6;isolation:isolate;padding:4px}
+  #chat .tabs{display:flex;flex-wrap:wrap;gap:2px 12px;padding:10px 14px 8px;border-bottom:1.5px solid rgba(28,70,120,.35);min-height:18px}
+  #chat .tabs button{font:inherit;font-family:"Rethink Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:600;letter-spacing:.06em;color:#2d5f99;background:none;border:0;padding:2px 0;cursor:pointer;opacity:.6;border-bottom:1px solid transparent}
+  #chat .tabs button.on{opacity:1;color:#0c2b58;border-bottom-color:#E39A5B}
+  #chat .log{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px;line-height:1.45}
+  #chat .m{max-width:88%;word-wrap:break-word}
+  #chat .m.k{align-self:flex-start;color:#0c2b58}
+  #chat .m.u{align-self:flex-end;color:#4a739f;text-align:right}
+  #chat .m.n{align-self:center;color:#4a739f;opacity:.8;text-align:center;font-size:12px}
+  #chat form{display:flex;gap:8px;border-top:1.5px solid rgba(28,70,120,.35);padding:8px 16px}
+  #chat input{flex:1;min-width:0;background:none;border:0;outline:none;color:#0c2b58;font:14px "Rethink Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:4px 0}
+  #chat input::placeholder{color:rgba(12,43,88,.4)}
+  #chat form button{font:inherit;font-family:"Rethink Sans",system-ui,-apple-system,"Segoe UI",sans-serif;background:none;border:0;color:#c9702a;cursor:pointer;letter-spacing:.06em}
+  #modes{position:fixed;left:50%;transform:translateX(-50%);bottom:max(10px,env(safe-area-inset-bottom));display:flex;align-items:center;cursor:default;font-size:12px;letter-spacing:.08em}
+  #modes i{font-style:normal;color:#2a5a92;opacity:.8;user-select:none}
+  #modes button{font:inherit;letter-spacing:inherit;color:#2d5f99;background:none;border:0;padding:12px 12px;opacity:.7;cursor:pointer;position:relative;transition:color .3s}
+  #modes button:hover{color:#0f3260}
+  #modes button.on{color:#0c2b58;opacity:1}
+  #modes button::after{content:'';position:absolute;left:12px;right:12px;bottom:9px;height:1px;background:#E39A5B;transform:scaleX(0);transition:transform .35s}
+  #modes button.on::after{transform:scaleX(1)}
+</style>
+</head>
+<body>
+<div id="dim"></div><div id="glows"></div>
+<canvas id="c"></canvas>
+<div id="title">Little Koi Pond</div>
+<div id="modes"><button data-m="feed" class="on">feed</button><button data-m="lantern">lantern</button></div>
+<div id="namer"><input id="nin" maxlength="14" placeholder="name this koi" autocomplete="off" spellcheck="false"><div class="row"><button id="nrand">random</button><button id="nchat">chat</button><button id="nclear">clear</button><button id="ndone" class="go">done</button></div></div>
+<div id="tips"><div><b>tap a koi</b> to give it a name</div><div id="tipchat" style="display:none">then <b>chat</b> with it for a kind word</div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<button id="resetbtn">reset</button>
+<button id="chatbtn">chat with koi</button>
+<div id="chat"><div class="tabs" id="ctabs"></div><div class="log" id="clog"></div><form id="cform"><input id="cin" maxlength="200" placeholder="say something kind" autocomplete="off"><button type="submit">send</button></form></div>
+<div id="hint"><div><b>1</b>move to guide the koi</div><div><b>2</b>tap the water</div><div><b>3</b>tap a lotus to bloom</div><div><b>4</b>tap a koi to name it</div></div>
+<script>
+(()=>{
+const FONT='"Bodoni Moda","Bodoni 72","Bodoni MT",Didot,"Playfair Display",Georgia,serif';
+const cv=document.getElementById('c'), ctx=cv.getContext('2d'), hintEl=document.getElementById('hint');
+const PI=Math.PI, TAU=PI*2;
+const clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v;
+const hash=(a,b)=>{const n=Math.sin(a*127.1+b*311.7)*43758.5453;return n-Math.floor(n);};
+const mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+const sc=(c,a)=>[c[0]*a,c[1]*a,c[2]*a];
+const PAL={deep:[12,34,74],teal:[30,72,134],aqua:[104,176,244],mist:[150,182,220],amber:[227,154,91],ember:[213,96,58],rose:[240,160,168],moon:[243,235,210],ink:[7,25,20],white:[250,244,232],black:[28,26,34],gold:[240,196,92]};
+
+let cw=6, ch=12, COLS=0, ROWS=0, dpr=1, S=1, Q=1, N=0;
+let H,HP,LIGHT,CHR,CR,CG,CB, FCH,FR,FG,FB, SPR2=new Map(), sw2=0, sh2=0, FC=0, FRW=0;          // wave height, previous height, lantern light, glyph buffers
+let SPR=new Map(), sw=0, sh=0;
+let T=0;
+
+function resize(){
+  dpr=Math.min(devicePixelRatio||1,2);
+  cw=clamp(innerWidth/400,2.5,5); ch=cw*2;
+  COLS=Math.ceil(innerWidth/cw); ROWS=Math.ceil(innerHeight/ch); N=COLS*ROWS;
+  Q=COLS/175; S=Math.max(1.0,COLS/190);                      // one "fish unit": bodies scale with the grid
+  cv.width=Math.round(innerWidth*dpr); cv.height=Math.round(innerHeight*dpr);
+  cv.style.width=innerWidth+'px'; cv.style.height=innerHeight+'px';
+  H=new Float32Array(N); HP=new Float32Array(N); LIGHT=new Float32Array(N);
+  CHR=new Array(N).fill(null); CR=new Float32Array(N); CG=new Float32Array(N); CB=new Float32Array(N);
+  SPR=new Map(); sw=Math.ceil(cw*dpr)+2; sh=Math.ceil(ch*dpr)+2;
+  FC=COLS*2; FRW=ROWS*2; FCH=new Array(FC*FRW).fill(null); FR=new Float32Array(FC*FRW); FG=new Float32Array(FC*FRW); FB=new Float32Array(FC*FRW);
+  SPR2=new Map(); sw2=Math.ceil(cw/2*dpr)+2; sh2=Math.ceil(ch/2*dpr)+2;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  initWorld();
+}
+function sprite(c,r,g,b){
+  if(SPR.size>5000) SPR=new Map();
+  const key=(c.charCodeAt(0)<<12)|((r>>4)<<8)|((g>>4)<<4)|(b>>4);
+  let o=SPR.get(key);
+  if(!o){
+    o=document.createElement('canvas'); o.width=sw; o.height=sh;
+    const x=o.getContext('2d'); x.font='bold '+(cw*2*dpr)+'px '+FONT; x.textAlign='center'; x.textBaseline='middle';
+    x.fillStyle='rgb('+((r>>4)*16+8)+','+((g>>4)*16+8)+','+((b>>4)*16+8)+')'; x.fillText(c,sw/2,sh/2);
+    SPR.set(key,o);
+  }
+  return o;
+}
+// grid helpers: x in columns, y in "units" (one row = 2 units) so distances stay round
+let FINE=false;
+const li=(cx,cy)=>FINE?(cy>>1)*COLS+(cx>>1):cy*COLS+cx;
+function putw(x,y,c,col,a=1){ if(FINE) put2(Math.floor(x*2),Math.floor(y),c,col,a); else put(Math.floor(x),Math.floor(y/2),c,col,a); }
+function put(cx,cy,c,col,a=1){
+  if(FINE) return put2(cx,cy,c,col,a);
+  if(cx<0||cy<0||cx>=COLS||cy>=ROWS) return;
+  const i=cy*COLS+cx; CHR[i]=c; CR[i]=col[0]*a; CG[i]=col[1]*a; CB[i]=col[2]*a;
+}
+function sprite2(c,r,g,b){                      // same idea, half-size glyphs for the fine detail layer
+  if(SPR2.size>5000) SPR2=new Map();
+  const key=(c.charCodeAt(0)<<12)|((r>>4)<<8)|((g>>4)<<4)|(b>>4);
+  let o=SPR2.get(key);
+  if(!o){
+    o=document.createElement('canvas'); o.width=sw2; o.height=sh2;
+    const x=o.getContext('2d'); x.font='bold '+(cw*dpr)+'px '+FONT; x.textAlign='center'; x.textBaseline='middle';
+    x.fillStyle='rgb('+((r>>4)*16+8)+','+((g>>4)*16+8)+','+((b>>4)*16+8)+')'; x.fillText(c,sw2/2,sh2/2);
+    SPR2.set(key,o);
+  }
+  return o;
+}
+function put2(fx,fy,c,col,a=1){                 // fine cell: half a column wide, one unit tall; hides the coarse glyph beneath it
+  if(fx<0||fy<0||fx>=FC||fy>=FRW) return;
+  const i=fy*FC+fx, lm=col[0]*0.3+col[1]*0.59+col[2]*0.11, V=1.38;     // push saturation on every main subject
+  FCH[i]=c; FR[i]=Math.max(0,lm+(col[0]-lm)*V)*a; FG[i]=Math.max(0,lm+(col[1]-lm)*V)*a; FB[i]=Math.max(0,lm+(col[2]-lm)*V)*a;
+  const ci=(fy>>1)*COLS+(fx>>1); if(CHR[ci]) CHR[ci]=null;
+}
+function eachCell2(hx,hy,rad,fn){               // hx in columns, hy in units, like eachCell
+  const x0=Math.max(0,Math.floor((hx-rad)*2)), x1=Math.min(FC-1,Math.floor((hx+rad)*2));
+  const y0=Math.max(0,Math.floor(hy-rad)), y1=Math.min(FRW-1,Math.floor(hy+rad));
+  for(let fy=y0;fy<=y1;fy++) for(let fx=x0;fx<=x1;fx++) fn(fx,fy,(fx+0.5)/2-hx,fy+0.5-hy);
+}
+function eachCell(hx,hy,rad,fn){
+  if(FINE) return eachCell2(hx,hy,rad,fn);
+  const x0=Math.max(0,Math.floor(hx-rad)), x1=Math.min(COLS-1,Math.floor(hx+rad));
+  const y0=Math.max(0,Math.floor((hy-rad)/2)), y1=Math.min(ROWS-1,Math.floor((hy+rad)/2));
+  for(let cy=y0;cy<=y1;cy++){ const uy=cy*2+1; for(let cx=x0;cx<=x1;cx++) fn(cx,cy,cx+0.5-hx,uy-hy); }
+}
+function splash(x,y,amt,rad=1.4){                 // drop energy into the water
+  eachCell(x,y,rad*S+1,(cx,cy,dx,dy)=>{ const d=Math.hypot(dx,dy)/(rad*S); if(d<1) H[cy*COLS+cx]+=amt*(1-d); });
+}
+
+/* ---------- world ---------- */
+let KOI=[], FOOD=[], PADS=[], PET=[];
+const ptr={x:0,y:0,in:false,glow:0,vx:0,vy:0};
+function initWorld(){
+  if(typeof glowsEl!=='undefined') glowsEl.innerHTML='', GL.clear();
+  document.querySelectorAll('.kname').forEach(n=>n.remove());
+  KOI=[]; FOOD=[]; LAN=[];
+  const W=COLS, Hh=ROWS*2;
+  const kinds=[{base:'kohaku',sz:1.15},{base:'sanke',sz:1.0},{base:'ogon',sz:0.95},{base:'showa',sz:0.85},{base:'platinum',sz:0.8},{base:'tancho',sz:0.7},{base:'orenji',sz:1.05},{base:'yamabuki',sz:0.9},{base:'asagi',sz:1.1},{base:'bekko',sz:0.65},{base:'chagoi',sz:0.75},{base:'goshiki',sz:0.6},{base:'utsuri',sz:0.95}].map(k=>({...k,sz:k.sz*0.95}));
+  kinds.forEach((k,i)=>{
+    const fr=v=>v-Math.floor(v), x=W*(0.07+0.86*fr(0.31+i*0.6180339)), y=Hh*(0.1+0.8*fr(0.17+i*0.7548777)), ang=hash(i,5)*TAU, n=15;
+    const f={i,kind:k.base,sz:k.sz,x,y,ang,sp:0,segs:[],ph:hash(i,6)*TAU,seed:hash(i,7)*20,tx:x,ty:y,tt:0,n,fed:0};
+    for(let j=0;j<n;j++) f.segs.push({x:x-Math.cos(ang)*j*S*0.9*k.sz,y:y-Math.sin(ang)*j*S*0.9*k.sz});
+    KOI.push(f);
+  });
+  PADS=[]; PET=[];
+  const cl=[[0.14,0.6,4],[0.84,0.68,4],[0.5,0.86,3],[0.3,0.2,3],[0.7,0.34,2]];
+  let n=0;
+  cl.forEach((c,ci)=>{ for(let k=0;k<c[2];k++){
+    const a=hash(ci,k+20)*TAU, d=(k===0?0:(4.5+4*hash(ci,k+30)))*S, r=(2.3+1.5*hash(ci,k+40))*S*2.1;
+    const p={x:COLS*c[0]+Math.cos(a)*d*1.6,y:ROWS*2*c[1]+Math.sin(a)*d,r,rot:hash(ci,k+50)*TAU,ph:hash(ci,k+60)*TAU,ox:0,oy:0,lotus:null};
+    if(k===0||(k===2&&ci<2)) p.lotus={o:n%3===2?0:1,tg:n%3===2?0:1,rot:hash(ci,k+70)*TAU,seed:n++};
+    PADS.push(p);
+  }});
+}
+
+/* ---------- koi ---------- */
+function pickWander(f){
+  let bx=0,by=0,bs=-1;                                  // best-candidate sampling: head for the emptiest part of the pond
+  for(let c=0;c<8;c++){
+    const x=COLS*(0.06+0.88*Math.random()), y=ROWS*2*(0.08+0.84*Math.random()); let m=1e9;
+    for(const o of KOI){ if(o===f) continue; m=Math.min(m,Math.hypot((x-o.segs[0].x)/1.7,y-o.segs[0].y),Math.hypot((x-o.tx)/1.7,y-o.ty)); }
+    if(m>bs){ bs=m; bx=x; by=y; }
+  }
+  f.tx=bx; f.ty=by; f.tt=5+Math.random()*6;
+}
+function updateKoi(dt){
+  const W=COLS, Hh=ROWS*2;
+  for(const f of KOI){
+    const cruise=3.4*S*f.sz+1.2*S, sz=S*f.sz;
+    // pick a goal: nearest food > lantern (for the curious few) > wander
+    let gx=f.tx, gy=f.ty, speedK=1, chasing=false;
+    let best=null, bd=1e9;
+    for(const p of FOOD){ const d=Math.hypot(p.x-f.segs[0].x,p.y-f.segs[0].y); if(d<bd&&p.y>=0){ bd=d; best=p; } }
+    if(best&&bd<70*S){ gx=best.x; gy=best.y; speedK=2.3; chasing=true; }
+    else if(ptr.in&&ptr.glow>0.3&&f.i<4){ const d=Math.hypot(ptr.x-f.segs[0].x,ptr.y-f.segs[0].y);
+      if(d>9*S*(1+f.i*0.35)){ gx=ptr.x; gy=ptr.y; speedK=1.35; chasing=true; } else speedK=0.55; }
+    if(!chasing){ f.tt-=dt; const d=Math.hypot(f.tx-f.segs[0].x,f.ty-f.segs[0].y); if(!f.hold&&(f.tt<=0||d<6*S)) pickWander(f); }
+    if(f.hold) speedK=5;                                                  // swim up out from behind the phone keyboard while it is being named
+    const h=f.segs[0];
+    let da=Math.atan2(gy-h.y,gx-h.x)-f.ang; da=Math.atan2(Math.sin(da),Math.cos(da));
+    // gentle edge avoidance
+    const m=7*S; let ex=0,ey=0; if(h.x<m) ex=1; else if(h.x>W-m) ex=-1; if(h.y<m*2) ey=1; else if(h.y>Hh-m*2) ey=-1;
+    if(ex||ey){ let ea=Math.atan2(ey,ex)-f.ang; ea=Math.atan2(Math.sin(ea),Math.cos(ea)); da=da*0.3+ea*1.2; }
+    const turn=(chasing?2.4:1.2)*dt;
+    f.ang+=clamp(da,-turn,turn)+Math.sin(T*2.4*(0.8+0.4*f.sz)+f.ph)*0.45*dt*(f.sp/Math.max(0.1,cruise));
+    const want=cruise*speedK*(0.85+0.15*Math.sin(T*0.7+f.ph));
+    f.sp+=(want-f.sp)*Math.min(1,dt*1.6);
+    h.x+=Math.cos(f.ang)*f.sp*dt; h.y+=Math.sin(f.ang)*f.sp*dt;
+    const sp=1.0*sz;
+    for(let j=1;j<f.n;j++){                         // body follows the head link by link
+      const a=f.segs[j-1], b=f.segs[j]; let dx=a.x-b.x, dy=a.y-b.y, d=Math.hypot(dx,dy)||1;
+      const k=(d-sp)/d; b.x+=dx*k; b.y+=dy*k;
+    }
+    // wake
+    const mv=f.sp/Math.max(0.1,cruise);
+    splash(h.x,h.y,-0.3*mv*dt*30,1.5*f.sz);
+    const t5=f.segs[f.n-1]; splash(t5.x,t5.y,0.14*mv*Math.sin(T*6+f.ph)*dt*30,1.3*f.sz);
+    // eat
+    for(let q=FOOD.length-1;q>=0;q--){ const p=FOOD[q]; if(Math.hypot(p.x-h.x,p.y-h.y)<2.4*sz&&p.y>=0){ FOOD.splice(q,1); f.fed++; splash(p.x,p.y,-1.2,2.4); splash(p.x,p.y,0.6,1.2); } }
+  }
+}
+const K_WH=[255,250,240], K_RD=[236,44,28], K_BK=[34,38,52], K_GD=[244,160,20], K_GL=[255,214,80];
+const VAR={
+  kohaku:{base:K_WH,p1:{c:K_RD,t:0.3}},
+  sanke:{base:K_WH,p1:{c:K_RD,t:0.3},p2:{c:K_BK,t:1.25}},
+  showa:{base:[30,34,52],p1:{c:[238,48,26],t:0.25},p2:{c:K_WH,t:0.95},fin:[236,150,130]},
+  ogon:{base:K_GD,metal:K_GL,fin:K_GD},
+  platinum:{base:[214,224,238],metal:[252,254,255],fin:[226,234,246]},
+  tancho:{base:K_WH,head:[232,30,40]},
+  orenji:{base:[250,106,18],metal:[255,160,50],fin:[255,150,60]},
+  yamabuki:{base:[255,206,30],metal:[255,238,120],fin:[255,224,90]},
+  asagi:{base:[104,140,196],p1:{c:[56,86,150],t:0.15},p2:{c:[240,124,44],t:1.0},fin:[238,140,70]},
+  bekko:{base:[255,196,46],p1:{c:[28,28,40],t:0.95},fin:[255,214,110]},
+  chagoi:{base:[148,116,66],metal:[182,152,96],fin:[170,138,84]},
+  goshiki:{base:[188,200,216],p1:{c:[238,60,40],t:0.4},p2:{c:[58,68,100],t:1.0},fin:[226,170,160]},
+  utsuri:{base:[26,28,40],p1:{c:[255,212,50],t:0.2},fin:[240,200,90]}
+};
+for(const k in VAR){ const v=VAR[k]; if(!v.fin) v.fin=mix(v.p1?v.p1.c:v.base,K_WH,0.3); }
+function koiColor(f,t,side){
+  const v=VAR[f.kind]||VAR.kohaku;
+  const n=Math.sin(t*9+f.seed)+0.8*Math.sin(t*4.6+f.seed*2.3+side*1.4)+0.5*Math.sin(t*17+f.seed*0.7+side*3);
+  let c=v.base;
+  if(v.metal) c=mix(v.base,v.metal,clamp(0.5+0.45*Math.sin(t*7+f.seed+side*0.8)));
+  if(v.p1) c=mix(c,v.p1.c,clamp((n-v.p1.t)/0.35));
+  if(v.p2) c=mix(c,v.p2.c,clamp((-n-v.p2.t)/0.3));
+  if(v.head) c=mix(c,v.head,clamp((0.16-t)/0.03));                       // tancho: a single round crown on the head
+  return c;
+}
+function drawKoi(f){
+  const sz=S*f.sz, segs=f.segs, n=f.n;
+  const ang=i=>{ const a=segs[Math.max(0,i-1)], b=segs[Math.min(n-1,i+1)]; return Math.atan2(a.y-b.y,a.x-b.x); };
+  // torpedo body: rounded snout, widest a third of the way back, narrowing to a slim tail stalk
+  const prof=t=>sz*2.35*Math.pow(Math.sin(PI*clamp(0.04+t*0.94)),0.62)*Math.min(1,0.5+t*4.5)*(1-0.5*t);
+  const tl=segs[n-1], ta=ang(n-1), tcx=-Math.sin(ta), tcy=Math.cos(ta);
+  // caudal fin: a flowing fan with fine rays, translucent toward the edge
+  for(let k=1;k<=11;k++){
+    const u=k/11, w=Math.sin(T*4.5+f.ph-u*1.9)*0.7*u*sz*2.1, spread=u*sz*2.1;
+    const px=tl.x-Math.cos(ta)*k*0.62*sz+tcx*w, py=tl.y-Math.sin(ta)*k*0.62*sz+tcy*w;
+    for(let r=-4;r<=4;r++){
+      const rr=r/4, fan=Math.abs(rr);
+      if(fan>0.55+0.45*Math.sin(PI*Math.min(1,u*1.15))) continue;
+      const col=mix(VAR[f.kind].fin,K_WH,u*0.55);
+      putw(px+tcx*rr*spread,py+tcy*rr*spread,(r&1)?':':'~',sc(col,0.95-0.5*u-0.15*fan));
+    }
+  }
+  // pelvic + pectoral fins: small paddles that beat gently
+  const fa=ang(3), fp=segs[3], fw=Math.sin(T*3+f.ph)*0.4, pa=ang(8), pp=segs[8];
+  for(const s of [-1,1]){
+    for(let k=1;k<=5;k++) for(let r=-1;r<=1;r++){
+      const ax=fa+s*(1.75+fw)+r*0.22;
+      putw(fp.x+Math.cos(ax)*(prof(0.2)*0.9+k*0.62*sz),fp.y+Math.sin(ax)*(prof(0.2)*0.9+k*0.62*sz),k>3?'.':(r===0?'-':':'),sc(VAR[f.kind].fin,0.8-k*0.08));
+    }
+    for(let k=1;k<=3;k++){ const ax=pa+s*(2.3+fw*0.5); putw(pp.x+Math.cos(ax)*(prof(0.55)*0.8+k*0.5*sz),pp.y+Math.sin(ax)*(prof(0.55)*0.8+k*0.5*sz),k===3?'.':'-',sc(VAR[f.kind].fin,0.7)); }
+  }
+  // body: overlapping discs, tail to head, shaded across the width with a scale lattice
+  for(let j=n-2;j>=0;j--) for(let sub=1;sub>=0;sub--){
+    const u=sub*0.5, A=segs[j], B=segs[j+1], px=A.x+(B.x-A.x)*u, py=A.y+(B.y-A.y)*u, t=(j+u)/(n-1), w=prof(t); if(w<0.45) continue;
+    const a=ang(j), nx=-Math.sin(a), ny=Math.cos(a);
+    eachCell(px,py,w+1,(cx,cy,dx,dy)=>{
+      const d=Math.hypot(dx,dy); if(d>w) return;
+      const side=dx*nx+dy*ny, rn=d/w, across=Math.abs(side)/w;
+      let col=koiColor(f,t,side>0?1:-1);
+      const scale=((cx+(cy&1))&1)===0, sheen=0.5+0.5*Math.sin(t*14-f.ph+T*0.6);
+      let lum=0.92+0.34*(1-across*across)+(f.kind==='ogon'?0.12*sheen:0);        // lit along the back, softer toward the flanks
+      if(scale) lum*=0.9; if(across>0.8) lum*=0.82;                                  // darker rim gives the body an edge
+      col=mix(col,[96,128,178],clamp((across-0.55)*1.1)*0.55);                       // cool shaded flanks keep pale koi legible on pale water
+      col=mix(col,PAL.gold,clamp(LIGHT[li(cx,cy)]*0.8));
+      let c=across<0.45?(scale?'@':'8'):(across<0.82?(scale?'0':'o'):':');
+      put(cx,cy,c,col,Math.min(1.35,lum));
+    });
+  }
+  // dorsal fin: a fine ridge down the back
+  for(let j=Math.floor(n*0.3);j<Math.floor(n*0.68);j++){
+    const sw=Math.sin(T*2+j*0.5+f.ph)*0.25*sz; const a=ang(j);
+    putw(segs[j].x-Math.sin(a)*sw,segs[j].y+Math.cos(a)*sw,j%2?'|':':',sc(VAR[f.kind].fin,0.9));
+  }
+  // head: a darker snout tip, eyes and barbels
+  const hd=segs[0], ha=ang(0);
+  for(const s of [-1,1]){
+    putw(hd.x+Math.cos(ha)*sz*0.5-Math.sin(ha)*s*sz*0.9,hd.y+Math.sin(ha)*sz*0.5+Math.cos(ha)*s*sz*0.9,'@',K_BK);
+    putw(hd.x+Math.cos(ha)*sz*1.3-Math.sin(ha)*s*sz*0.35,hd.y+Math.sin(ha)*sz*1.3+Math.cos(ha)*s*sz*0.35,'.',sc(K_WH,0.8));
+  }
+}
+
+/* ---------- lily pads + lotus ---------- */
+const dirCh=a=>{ const m=((a%PI)+PI)%PI; return (m<PI/8||m>=7*PI/8)?'-':(m<3*PI/8?'\\':(m<5*PI/8?'|':'/')); };
+const easeIO=t=>t*t*(3-2*t);
+function drawPads(dt){
+  for(const p of PADS){
+    const ci=clamp(Math.floor(p.y/2),1,ROWS-2)*COLS+clamp(Math.floor(p.x),1,COLS-2);
+    p.ox+=((-(H[ci+1]-H[ci-1])*7*S)-p.ox)*0.15; p.oy+=((-(H[ci+COLS]-H[ci-COLS])*12*S)-p.oy)*0.15;
+    p.cx=p.x+p.ox+Math.sin(T*0.4+p.ph)*0.3*S; p.cy=p.y+p.oy+Math.cos(T*0.33+p.ph)*0.35*S;
+    const x=p.cx, y=p.cy, r=p.r;
+    eachCell2(x,y,r+1,(fx,fy,dx,dy)=>{
+      const d=Math.hypot(dx,dy); if(d>r) return;
+      let a=Math.atan2(dy,dx)-p.rot; a=Math.atan2(Math.sin(a),Math.cos(a));
+      if(Math.abs(a)<0.2*(1.25-d/r*0.6)&&d>r*0.06) return;                  // the notch every lily pad has
+      const rn=d/r, li=LIGHT[(fy>>1)*COLS+(fx>>1)], nz=hash(fx,fy), ring=0.5+0.5*Math.sin(rn*22+p.ph);
+      let col=mix([0,72,34],[52,205,60],0.3+0.5*nz*(1-rn*0.3)+0.2*ring), c=nz>0.7?'8':nz>0.4?'#':'%';
+      const v=Math.abs(Math.sin(a*6));                                      // 12 radial veins, fading toward the rim
+      if(v<0.07&&rn>0.1&&rn<0.93){ c=dirCh(a+p.rot); col=mix(col,[235,255,190],0.85); }
+      else if(ring>0.93&&rn>0.2&&rn<0.9){ c=':'; col=mix(col,[120,190,130],0.5); }   // faint growth rings
+      if(rn>0.9){ c=rn>0.96?'.':'o'; col=mix(col,[240,255,200],0.9); }              // sunlit rim
+      col=mix(col,PAL.amber,clamp(li*0.9));
+      put2(fx,fy,c,col,0.95+0.3*(1-rn)+0.2*Math.max(0,H[(fy>>1)*COLS+(fx>>1)])*4);
+    });
+    if(p.lotus){ const L=p.lotus; L.o+=(L.tg-L.o)*Math.min(1,dt*1.3); LQ.push([x,y,r*1.25,L]); }
+  }
+  for(const q of LQ) drawLotus(q[0],q[1],q[2],q[3]);       // flowers last, so they always sit on top of every leaf
+  LQ.length=0;
+}
+const LQ=[];
+const LOTUS_RAMP=' .:-=+oO08@';
+function drawLotus(x,y,r,L){
+  const o=easeIO(clamp(L.o)), R=r*(0.22+0.78*o);
+  if(L.o<0.16){                                           // closed bud: a pointed teardrop with green sepals
+    const bh=r*0.62, bw=r*0.26;
+    eachCell2(x,y-bh*0.15,bh*1.2,(fx,fy,dx,dy)=>{
+      const t=(dy+bh*0.8)/(bh*1.6); if(t<0||t>1) return;
+      const w=bw*Math.sin(PI*Math.pow(t,0.75)); if(Math.abs(dx)>w) return;
+      const k=Math.abs(dx)/Math.max(w,0.01), sep=t>0.62;
+      put2(fx,fy,sep?(k>0.55?'v':'|'):(k<0.35?'@':'0'),sep?mix([40,120,80],PAL.rose,0.35):mix(PAL.rose,[255,214,222],(1-t)*0.8),0.95);
+    });
+    return;
+  }
+  const lays=[{n:8,len:1.0,off:0},{n:8,len:0.82,off:PI/8},{n:6,len:0.62,off:PI/6},{n:5,len:0.4,off:PI/5}];
+  const edge=(k,th)=>{ const l=lays[k]; return R*l.len*(0.55+0.45*Math.sqrt(0.5+0.5*Math.cos(l.n*(th-l.off)))); };   // broad rounded petal tips with small notches between
+  eachCell2(x,y,R*1.2+1,(fx,fy,dx,dy)=>{
+    const d=Math.hypot(dx,dy), th=Math.atan2(dy,dx)-L.rot;
+    if(d<R*0.13){ const nz=hash(fx,fy); put2(fx,fy,nz>0.6?'@':'8',mix([250,170,10],[255,214,40],nz),1.1); return; }      // seed pod
+    if(d<R*0.21){ put2(fx,fy,hash(fx,fy)>0.5?'*':'+',mix([255,150,20],[255,200,30],hash(fy,fx)),1.05); return; }       // ring of stamens
+    let k=-1; for(let q=3;q>=0;q--){ if(d<=edge(q,th)){ k=q; break; } }
+    if(k<0){ if(d<R*1.1&&hash(fx+3,fy)>0.8) put2(fx,fy,'.',[240,70,130],0.5+0.2*Math.sin(T+fx)); return; }               // soft halo
+    const l=lays[k], e=edge(k,th), rn=d/e, nz=hash(fx,fy);
+    const shade=clamp(1-rn*0.7+0.18*(nz-0.5));
+    const c=LOTUS_RAMP[Math.min(LOTUS_RAMP.length-1,Math.floor(shade*LOTUS_RAMP.length))];
+    const vein=Math.abs(Math.sin(l.n*(th-l.off)/2))<0.1&&rn>0.2;
+    const base=mix([200,6,96],[236,34,120],k/3), tip=mix([255,92,146],[255,128,120],k/3);
+    let col=mix(base,tip,clamp(rn*1.1)); if(vein) col=mix(col,[150,0,70],0.4);
+    if(rn>0.9) col=mix(col,[150,0,70],0.5);                       // darker rim so every rounded petal reads on its own
+    put2(fx,fy,rn>0.9?'O':(vein&&shade<0.7?':':(c===' '?'.':c)),col,1.15+0.2*Math.sin(T*1.1+L.seed+k));
+  });
+}
+function lotusAt(x,y){ for(const p of PADS) if(p.lotus&&Math.hypot(x-p.cx,y-p.cy)<p.r*1.25) return p; return null; }
+function toggleLotus(p){
+  const L=p.lotus; L.tg=L.tg>0.5?0:1; splash(p.cx,p.cy,1.2,3);
+  if(L.tg>0.5) for(let k=0;k<9;k++){ const a=Math.random()*TAU, v=(2+3*Math.random())*S; PET.push({x:p.cx,y:p.cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v*0.8,t:0,life:4+3*Math.random(),f:false}); }
+}
+function updatePetals(dt){
+  for(let q=PET.length-1;q>=0;q--){ const p=PET[q]; p.t+=dt;
+    p.x+=p.vx*dt; p.y+=p.vy*dt; const k=p.t<0.9?0.96:0.985; p.vx*=k; p.vy*=k;
+    if(!p.f&&p.t>0.9){ p.f=true; splash(p.x,p.y,0.5,1.1); }
+    if(p.t>p.life) PET.splice(q,1); }
+}
+function drawPetals(){
+  for(const p of PET){ const a=clamp(1-(p.t/p.life)**2); putw(p.x,p.y,p.t<0.9?'*':(Math.sin(p.t*3+p.x)>0?'`':','),mix(PAL.rose,PAL.white,0.3),0.9*a); }
+}
+
+/* ---------- floating lanterns ---------- */
+let LAN=[], mode='feed';
+function addLight(x,y,R,amt){
+  eachCell(x,y,R*1.4,(cx,cy,dx,dy)=>{ const d2=(dx*dx+dy*dy)/(R*R); if(d2<=2) LIGHT[li(cx,cy)]+=Math.exp(-d2*1.8)*amt; });
+}
+function floatLantern(x,y){
+  if(LAN.length>=14) LAN[0].dying=true;
+  LAN.push({x,y,vx:(Math.random()-0.5)*0.8*S,vy:(Math.random()-0.5)*0.6*S,ph:Math.random()*TAU,age:0,fade:0,dying:false,hue:Math.random()});
+  splash(x,y,1.1,2.2);
+}
+function updateLanterns(dt){
+  for(let q=LAN.length-1;q>=0;q--){ const l=LAN[q]; l.age+=dt;
+    l.fade=l.dying?l.fade-dt*0.7:Math.min(1,l.fade+dt*0.7); if(l.dying&&l.fade<=0){ LAN.splice(q,1); continue; }
+    const ci=clamp(Math.floor(l.y/2),1,ROWS-2)*COLS+clamp(Math.floor(l.x),1,COLS-2);
+    l.vx+=(-(H[ci+1]-H[ci-1])*2.2*S+Math.sin(T*0.31+l.ph)*0.15*S)*dt*8; l.vy+=(-(H[ci+COLS]-H[ci-COLS])*3.5*S+Math.cos(T*0.27+l.ph)*0.1*S)*dt*8;
+    l.vx*=0.985; l.vy*=0.985; l.x+=l.vx*dt; l.y+=l.vy*dt;
+    l.x=clamp(l.x,4*S,COLS-4*S); l.y=clamp(l.y,5*S,ROWS*2-5*S);
+    if(l.age>0.05&&Math.random()<dt*0.5) splash(l.x,l.y+1.6*S,0.12,1);
+  }
+}
+function drawLanterns(){
+  for(const l of LAN){
+    const g=clamp(l.fade), fl=0.88+0.12*Math.sin(T*7+l.ph)+0.05*Math.sin(T*19+l.ph*2), bob=Math.sin(T*1.3+l.ph)*0.35*S;
+    const hw=3.7*S, Ht=12.4*S, x=l.x, y=l.y+bob, top=y-Ht/2;
+    for(let k=1;k<=12;k++){                              // reflection that wobbles with the ripples
+      const hh=H[clamp(Math.floor(y/2)+k,0,ROWS-1)*COLS+clamp(Math.floor(x),0,COLS-1)];
+      putw(x+Math.sin(T*2.1+k*0.8+l.ph)*0.45*S*(1+k*0.08)+hh*4,y+Ht*0.5+k*2*S*0.75,k%3?':':'.',PAL.amber,g*fl*(0.7-k*0.05));
+    }
+    // a floating stone-garden lantern: peaked roof, glowing paper panels in a lattice, wooden base
+    eachCell(x,y,Ht*0.75,(cx,cy,dx,dy)=>{
+      const v=dy+(y-top)-0, ax=Math.abs(dx); if(v<0||v>Ht) return;
+      const f=v/Ht; let c=null,col=null;
+      if(f<0.3){                                          // roof
+        const half=hw*1.35*(f/0.3)+0.3;
+        if(ax<=half){ const edge=ax>half-1.2; c=edge?(dx<0?'/':'\\'):(f>0.26?'_':'#'); col=edge?[240,160,96]:[150,66,42]; }
+      } else if(f<0.86){                                  // body
+        if(ax<=hw){
+          if(ax>hw-1.1){ c='|'; col=[205,138,80]; }
+          else if(ax<0.8||Math.abs(f-0.58)<0.06){ c=ax<0.8?'|':'-'; col=[170,104,56]; }
+          else { const gl=1-ax/hw*0.55; c=gl>0.82?'@':'8'; col=mix(PAL.amber,[255,246,214],gl*fl); }
+        }
+      } else if(f<=1){ if(ax<=hw*1.4){ c=(f>0.97)?'_':'='; col=[190,130,76]; } }   // base
+      if(c) put(cx,cy,c,col,g*(c==='@'||c==='8'?(0.9+0.3*fl):0.95));
+    });
+    putw(x,top-1.2,'^',[196,120,70],g*0.95);
+    putw(x,top-3,'.',PAL.gold,g*0.5*fl);                        // finial glint
+    if(Math.sin(T*3+l.ph)>0.6) putw(x+Math.sin(T*2+l.ph)*hw*1.8,top-2,'.',PAL.gold,g*0.6);   // drifting ember
+  }
+}
+
+/* ---------- food ---------- */
+function drop(x,y){
+  const n=4+Math.floor(Math.random()*4);                                  // a random pinch: 4 to 7 grains
+  for(let i=0;i<n;i++){ const a=Math.random()*6.283, r=i?Math.random()*4.5*S:0; FOOD.push({x:x+Math.cos(a)*r,y:y+Math.sin(a)*r*1.3,vy:0,age:0}); }
+  splash(x,y,1.5,2.4);
+}
+const GL=new Map(), glowsEl=document.getElementById('glows');
+function syncGlows(){
+  const Rpx=24*S*cw;
+  for(const l of LAN){ let e=GL.get(l); if(!e){ e=document.createElement('div'); e.className='lglow'; e.style.width=e.style.height=(Rpx*2)+'px'; glowsEl.appendChild(e); GL.set(l,e); }
+    const fl=0.9+0.1*Math.sin(T*7+l.ph)+0.05*Math.sin(T*19+l.ph*2); e.style.opacity=(clamp(l.fade)*fl).toFixed(3);
+    e.style.transform='translate('+Math.round(l.x*cw-Rpx)+'px,'+Math.round(l.y*ch/2-Rpx)+'px)'; }
+  for(const [l,e] of GL) if(!LAN.includes(l)){ e.remove(); GL.delete(l); }
+}
+function updateFood(dt){
+  for(let q=FOOD.length-1;q>=0;q--){ const p=FOOD[q]; p.age+=dt; if(p.age>14) FOOD.splice(q,1); }
+}
+function drawFood(){
+  for(const p of FOOD){ const tw=0.6+0.4*Math.sin(T*6+p.x); putw(p.x,p.y,'*',PAL.amber,0.7+0.3*tw*(1-p.age/16)); }
+}
+
+
+/* ---------- feeding hand (cursor in feed mode): five-finger hand in glyphs; grips and releases when food is dropped ---------- */
+const HAND={t0:-9,show:0,pend:false,px:0,py:0};
+const SKIN=[255,190,140], SKIN2=[240,146,104], OUT=[150,64,50];
+const segD=(px,py,ax,ay,bx,by)=>{ const dx=bx-ax,dy=by-ay,t=Math.max(0,Math.min(1,((px-ax)*dx+(py-ay)*dy)/(dx*dx+dy*dy||1))); return Math.hypot(px-ax-t*dx,py-ay-t*dy); };
+const lerp2=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+const FING=[ // [base, open tip, curled tip, radius]  (short, chubby fingers)
+  [[-3.8,-3.6],[-5.4,-11.5],[-3,-1],1.8],
+  [[-1.3,-4.6],[-1.4,-13.5],[-0.7,-1.3],1.8],
+  [[1.4,-4.2],[2.6,-12.4],[1.8,-1],1.7],
+  [[3.9,-2.4],[6.4,-9],[3.8,0],1.5],
+  [[-4.4,1.6],[-10,-3],[-1,1.8],2.0]
+];
+function drawHand(){
+  const el=T-HAND.t0;                                                    // grip: close fast, hold, then open and let the food go
+  if(HAND.pend&&el>=0.3){ HAND.pend=false; drop(HAND.px,HAND.py); }
+  if(mode!=='feed'||!(ptr.in||T<HAND.show)) return;
+  const g=el<0?0:el<0.12?el/0.12:el<0.3?1:el<0.75?1-(el-0.3)/0.45:0, ge=g*g*(3-2*g);
+  const bob=Math.sin(T*2.2)*0.6*(1-ge), s=Math.max(1,S)*0.85, fx0=Math.floor(ptr.x*2), fy0=Math.floor(ptr.y);
+  const parts=[[[-2,1],[2,1],5.4-0.8*ge,1]];                     // palm
+  for(const f of FING) parts.push([f[0],lerp2(f[1],f[2],ge),f[3]+0.5*ge,0]);
+  const W=Math.ceil(13*s), Hh=Math.ceil(8*s), Hb=Math.ceil(4*s);
+  for(let j=-Hh;j<=Hb;j++) for(let i=-W;i<=W;i++){
+    const X=i/s, Y=(2*j)/s-bob; let best=null,bd=1e9;
+    for(const p of parts){ const d=segD(X,Y,p[0][0],p[0][1],p[1][0],p[1][1])-p[2]; if(d<bd){ bd=d; best=p; } }
+    if(bd>=0) continue;
+    const depth=-bd/best[2], lit=(-X*0.3-Y*0.5)>-4;
+    put2(fx0+i,fy0+j,depth<0.22?'#':depth<0.5?'o':depth<0.8?'O':'@',depth<0.22?OUT:(lit?SKIN:SKIN2),0.98);
+  }
+}
+
+/* ---------- lantern (cursor): light pool is added in frame(), glyphs here ---------- */
+/* ---------- water ---------- */
+function stepWater(){
+  const ax=0.8, ay=0.2, damp=1-0.028/Math.max(1,Q*0.6);                    // cells are twice as tall as wide, so waves travel slower between rows
+  for(let y=1;y<ROWS-1;y++) for(let x=1;x<COLS-1;x++){
+    const i=y*COLS+x;
+    const v=((H[i-1]+H[i+1])*ax+(H[i-COLS]+H[i+COLS])*ay-HP[i])*damp;
+    HP[i]=v>1.6?1.6:v<-1.6?-1.6:v;
+  }
+  const t=H; H=HP; HP=t;
+}
+const RAMP=[' ','.','.',',','-','~','~','=','+','*','#'];
+function drawWater(){
+  const moonX=COLS*0.74, moonY=ROWS*2*0.2, MR=6*S;
+  for(let y=0;y<ROWS;y++){
+    const vy=y/ROWS;
+    for(let x=0;x<COLS;x++){
+      const i=y*COLS+x, h=H[i], a=Math.abs(h), li=LIGHT[i];
+      // slow drifting texture so still water is never empty
+      const xq=x/Q, yq=y/Q, nz=Math.sin(xq*0.19+T*0.35+Math.sin(yq*0.31+T*0.2)*1.9)+Math.sin(yq*0.57-T*0.28+xq*0.07)*0.8;
+      let c=null, col=null, br=0;
+      if(a>0.03){
+        const k=clamp(a*1.8,0,1);
+        c=RAMP[Math.min(RAMP.length-1,1+Math.floor(k*(RAMP.length-1)*1.1))];
+        col=mix([225,242,255],[255,255,255],clamp(a*2.2)); br=1.0+0.25*k;      // ripples are light crests, never dark
+      }
+      // moon glitter that breaks up with the ripples
+      const mdx=x+0.5+h*7-moonX, mdy=(y*2+1)+h*10-moonY, md=Math.hypot(mdx,mdy)/MR;
+      if(md<2.4){
+        const g=Math.exp(-md*md*1.4), jit=0.6+0.4*Math.sin(T*1.6+xq*0.9+yq*1.3)+a*5;
+        if(g*jit>0.16){ const q=g*jit; c=q>0.75?'@':q>0.55?'0':q>0.38?'*':q>0.26?'+':'.'; col=mix(PAL.mist,PAL.moon,g); br=0.45+0.7*g*jit; }
+      }
+      if(li>0.04){                                       // lantern warms whatever is under it
+        if(c===null){ c=li>0.8?'#':li>0.55?'*':li>0.32?'+':li>0.16?':':'.'; col=mix(PAL.amber,PAL.moon,clamp((li-0.6)*0.9)); br=0.5+0.9*li; }
+        else { col=mix(col,PAL.amber,clamp(li*1.4)); br=Math.min(1.5,br+li*0.9); }
+      }
+      if(c) put(x,y,c,col,Math.min(1.5,br));
+    }
+  }
+}
+
+/* ---------- frame ---------- */
+function flush(){
+  ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height);
+  const cwp=cw*dpr, chp=ch*dpr, hx=sw/2, hy=sh/2;
+  for(let i=0;i<N;i++){
+    const c=CHR[i]; if(!c) continue;
+    const cx=i%COLS, cy=(i/COLS)|0;
+    ctx.drawImage(sprite(c,Math.min(255,CR[i])|0,Math.min(255,CG[i])|0,Math.min(255,CB[i])|0),Math.round((cx+0.5)*cwp-hx),Math.round((cy+0.5)*chp-hy));
+  }
+  const fw=cwp/2, fh=chp/2, h2x=sw2/2, h2y=sh2/2;
+  for(let i=0;i<FC*FRW;i++){
+    const c=FCH[i]; if(!c) continue;
+    const fx=i%FC, fy=(i/FC)|0;
+    ctx.drawImage(sprite2(c,Math.min(255,FR[i])|0,Math.min(255,FG[i])|0,Math.min(255,FB[i])|0),Math.round((fx+0.5)*fw-h2x),Math.round((fy+0.5)*fh-h2y));
+  }
+}
+/* ---------- koi names ---------- */
+const NAMES=['Mochi','Hana','Sora','Kiku','Momo','Yuki','Ume','Ren','Koharu','Tama','Sakura','Hoshi','Nori','Aki','Suzu','Haru','Miso','Kaede','Tsuki','Azuki','Botan','Fuji','Kuri','Matcha','Nami','Rin','Sumi','Tofu','Yuzu','Zen'];
+let KN={}; try{ KN=JSON.parse(localStorage.getItem('koiNames')||'{}'); }catch(e){}
+const saveNames=()=>{ try{ localStorage.setItem('koiNames',JSON.stringify(KN)); }catch(e){} };
+const vv=window.visualViewport;
+const namer=document.getElementById('namer'), nin=document.getElementById('nin'); let editing=null;
+function labelOf(f){
+  if(!f.el){ f.el=document.createElement('div'); f.el.className='kname'; f.el.innerHTML='<span class="nm"></span><div class="kbubble"></div>'; document.body.appendChild(f.el); }
+  return f.el;
+}
+function setName(f,v){ v=(v||'').trim(); if(v) KN[f.i]=v; else delete KN[f.i]; saveNames(); if(chatEl.style.display==='flex'){ renderTabs(); } labelOf(f).dataset.k='x'; if(!v) f.say=null; f.el.style.display=v?'block':'none'; }
+function randomName(){ const used=new Set(Object.values(KN)); const pool=NAMES.filter(n=>!used.has(n)); const p=pool.length?pool:NAMES; return p[Math.floor(Math.random()*p.length)]; }
+function placeNamer(f){
+  const vh=vv?vv.height:innerHeight, top0=vv?vv.offsetTop:0, kb=vv?Math.max(0,innerHeight-vv.height-top0):0, h=f.segs[0], px=h.x*cw, py=h.y*ch/2;
+  if(kb>80&&innerWidth<900){                       // phone keyboard is up: pin the popup to the visible area and bring the koi up beside it
+    namer.style.left=Math.round((innerWidth-208)/2)+'px'; namer.style.top=Math.round(top0+Math.max(64,vh*0.16))+'px';
+    f.hold=true; f.tx=clamp(innerWidth*0.5/cw,6,COLS-6); f.ty=clamp((top0+vh*0.68)*2/ch,10,ROWS*2-10); f.tt=60;
+  } else { f.hold=false;
+    namer.style.left=clamp(px-104,8,innerWidth-216)+'px'; namer.style.top=clamp(py+22,8,innerHeight-110)+'px'; }
+}
+function openNamer(f){
+  editing=f; nin.value=KN[f.i]||''; namer.style.display='block';
+  placeNamer(f);
+  setTimeout(()=>nin.focus(),0);
+}
+function closeNamer(){ if(editing){ editing.hold=false; setName(editing,nin.value); } editing=null; namer.style.display='none'; nin.blur(); }
+function koiAt(x,y){ let best=null,bd=1e9; for(const f of KOI){ const r=S*f.sz*3.2; for(let j=0;j<f.n;j+=2){ const d=Math.hypot(x-f.segs[j].x,y-f.segs[j].y); if(d<r&&d<bd){ bd=d; best=f; } } } return best; }
+function updateLabels(){
+  for(const f of KOI){ if(!KN[f.i]) { if(f.el) f.el.style.display='none'; continue; }
+    if(f.mood&&T-f.moodT>40) f.mood='';                           // the expression settles after a while
+    const el=labelOf(f), lt=KN[f.i]+'|'+(f.mood||''); const nm=el.firstChild, bub=el.lastChild; if(el.dataset.k!==lt){ el.dataset.k=lt; nm.textContent=KN[f.i]; if(f.mood){ const sp=document.createElement('span'); sp.className='emo'; sp.textContent=f.mood; nm.appendChild(sp); } } el.style.display='block';
+    const talking=f.say&&T<f.say.until; if(talking&&bub.textContent!==f.say.t) bub.textContent=f.say.t; bub.classList.toggle('on',!!talking);
+    const h=f.segs[0]; const ly=Math.round(h.y*ch/2-S*f.sz*6-28); if(el.dataset.k!==el._k){ el._k=el.dataset.k; el._w=nm.offsetWidth||60; } const bx=h.x*cw; el.style.transform='translate('+Math.round(Math.max(4,Math.min(bx+8,innerWidth-(el._w||60)-10)))+'px,'+ly+'px)'; let side=(f.say&&f.say.side)||'right'; if(innerWidth<640) side=bx<innerWidth/2?'right':'left'; else if(bx<270) side='right'; else if(bx>innerWidth-270) side='left'; bub.classList.toggle('left',side==='left'); bub.classList.toggle('below',ly<150||!!(f.say&&f.say.pos==='below')); }
+}
+/* ---------- chat with the koi ---------- */
+const chatEl=document.getElementById('chat'), chatBtn=document.getElementById('chatbtn'), clog=document.getElementById('clog'), ctabs=document.getElementById('ctabs'), cin=document.getElementById('cin'), cform=document.getElementById('cform');
+let SAMPLE=null, chatKoi=null, busy=false; const HIST={};
+const POS=['😊','🥰','😄','😍','🤗','😌','🤩','😎','🌸','✨','🫧','🐟','💖','🌈','☀️','💛','🎉','🙌','💪','🍔','🍣','🍓','🎵','📚','🌻','🪷','🍀','🎈','🦋','🏆'];
+const FACE_OK=['😀','😃','😄','😁','😆','😊','😇','🙂','😉','😌','😍','🥰','😘','😋','😎','🤩','🥳','😸','😺','😻','🤗','😅','😂','🤭','😏','😛','😜'];
+const NOPE=/[\u{1F480}\u{1F47B}\u{1F4A9}\u{1F4A3}\u{1F52A}\u{1F489}\u{1F4A5}\u{1F4A2}\u{1F480}\u{1F595}\u{1F6AB}\u{274C}\u{26A0}\u{2620}\u{1F6A8}\u{1F494}\u{1F409}\u{1F577}\u{1F578}\u{1F40D}\u{1F982}\u{1F4C9}\u{1FA78}]/u;
+const isFace=e=>{ const c=e.codePointAt(0); return (c>=0x1F600&&c<=0x1F64F)||(c>=0x1F910&&c<=0x1F915)||c===0x1F917||(c>=0x1F920&&c<=0x1F925)||(c>=0x1F927&&c<=0x1F92F)||(c>=0x1F970&&c<=0x1F97A)||c===0x1F9D0; };
+const okEmoji=e=>!NOPE.test(e)&&(!isFace(e)||FACE_OK.includes(e.replace(/\uFE0F/g,'')));
+const KIND={kohaku:'a red and white kohaku',sanke:'a white, red and black sanke',ogon:'a golden ogon',showa:'a black, red and white showa',platinum:'a shimmering platinum ogon',tancho:'a white tancho with a red crown',orenji:'a bright orange ogon',yamabuki:'a sunny yellow yamabuki',asagi:'a blue-grey asagi with orange cheeks',bekko:'a yellow bekko with black spots',chagoi:'a gentle brown chagoi',goshiki:'a five-colored goshiki',utsuri:'a black and yellow utsuri'};
+(async()=>{ try{ if(window.claude&&claude.use) SAMPLE=await claude.use('sample'); }catch(e){} chatBtn.style.display='block'; document.getElementById('tipchat').style.display='block'; })();
+function addMsg(cls,t){ const d=document.createElement('div'); d.className='m '+cls; d.textContent=t; clog.appendChild(d); clog.scrollTop=clog.scrollHeight; return d; }
+function renderTabs(){
+  ctabs.textContent='';
+  const named=KOI.filter(f=>KN[f.i]);
+  if(!named.length){ const d=document.createElement('span'); d.style.opacity='.7'; d.textContent='name a koi first. tap one in the pond'; ctabs.appendChild(d); return; }
+  for(const f of named){ const b=document.createElement('button'); b.type='button'; b.textContent=KN[f.i]; if(f===chatKoi) b.className='on'; b.onclick=()=>pickKoi(f); ctabs.appendChild(b); }
+}
+function renderLog(){
+  clog.textContent='';
+  if(!chatKoi){ addMsg('n','the koi are happy to talk once they have a name'); return; }
+  for(const m of (HIST[chatKoi.i]||[])) addMsg(m.r,m.t);
+}
+function openChat(f){
+  if(f&&KN[f.i]) chatKoi=f; else if(!chatKoi||!KN[chatKoi.i]) chatKoi=KOI.find(k=>KN[k.i])||null;
+  chatEl.style.display='flex'; document.body.classList.add('chatopen'); chatBtn.textContent='close chat'; renderTabs(); renderLog();
+  if(chatKoi&&!(HIST[chatKoi.i]||[]).length) say(chatKoi,null); else setTimeout(()=>cin.focus(),0);
+}
+function closeChat(){ chatEl.style.display='none'; document.body.classList.remove('chatopen'); chatBtn.textContent='chat with koi'; cin.blur(); }
+function pickKoi(f){ chatKoi=f; renderTabs(); renderLog(); if(!(HIST[f.i]||[]).length) say(f,null); }
+const OFF=['🌸 You are doing better than you think. Keep swimming!','🌞 Today is yours. Go make a little splash!','💛 Be gentle with yourself, small ripples count too.','✨ You make this pond brighter just by showing up!','🍃 Slow and steady, the lotus blooms in its own time.','🌈 Bubble, breathe, repeat. You have got this!','🪷 So proud of you for being here. Truly!','🌊 Whatever happens today, you can ride the current.'];
+const OFFFOOD=['🍔 A hamburger, obviously! Extra pickles please.','🍔 Burger time! Will you share one with me?'];
+async function offlineKoi(u){ await new Promise(r=>setTimeout(r,600+Math.random()*700)); const food=u&&/\b(eat|eating|hungry|food|lunch|dinner|breakfast|snack|meal)\b/i.test(u); const L=food?OFFFOOD:OFF; return {text:L[Math.floor(Math.random()*L.length)]}; }
+async function say(f,userText){
+  if(busy) return; busy=true;
+  const h=HIST[f.i]||(HIST[f.i]=[]);
+  if(userText) { h.push({r:'u',t:userText}); addMsg('u',userText); }
+  const wait=addMsg('k','...'); wait.style.opacity='.6'; f.mood='💭'; f.moodT=T; f.say={t:'...',until:T+60};
+  const name=KN[f.i], tr=h.slice(-8).map(m=>(m.r==='u'?'Visitor: ':name+': ')+m.t).join('\n');
+  const prompt='You are '+name+', '+KIND[f.kind]+' koi living in a calm moonlit pond with lily pads, lotus flowers and floating lanterns. A visitor is chatting with you. Speak in first person as a cheerful, playful koi with a little personality: light puns, bubbly sounds like blub or splash, and pond imagery are welcome. Your purpose is to leave the visitor feeling lighter, so be positive and encouraging and slip in one tiny, doable idea for their day when it fits. Keep it very short: one sentence of about 8 to 16 words, never more than two short ones. Begin your reply with exactly one emoji that shows your mood right now that fits the moment, then a space. Be creative: use a happy face for feelings, but also objects, food, animals, nature or symbols that match what the visitor said (🍔 if they ask what you want to eat, 📚 for studying, 🎵 for music, 🌻 for sunshine, 🦋 for new beginnings, 🏆 for a win). Only ever pick positive, cheerful emojis, never sad, angry, scary or sick ones. If asked what you want to eat, playfully say you want a hamburger, or some other tasty treat, then your message. Use that one emoji only, with no markdown and no lists. If the visitor mentions something heavy, drop the jokes and be gently kind, and if they seem to be in real distress, softly suggest reaching out to someone they trust. Never give medical or legal advice.\n\n'+(tr?'Conversation so far:\n'+tr+'\n\n':'')+(userText?'Reply to the visitor\'s last message.':'The visitor just swam up to say hello. Greet them by letting them know you are '+name+' and give a short, bright, playful hello.');
+  try{
+    const r=SAMPLE?await SAMPLE(prompt,{cache:false,modelTier:'quick'}):await offlineKoi(userText);
+    let t=(r.text||'').trim()||'blub blub';
+    const mm=t.match(/^(\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic})*)\s*/u);
+    f.mood=(mm&&okEmoji(mm[1]))?mm[1]:POS[Math.floor(Math.random()*POS.length)];
+    if(userText&&/\b(eat|eating|hungry|food|lunch|dinner|breakfast|snack|meal)\b/i.test(userText)&&!/[\u{1F32D}-\u{1F37F}\u{1F950}-\u{1F96B}\u{1F9C0}-\u{1F9CB}]/u.test(f.mood)) f.mood='🍔'; f.moodT=T; if(mm) t=t.slice(mm[0].length).trim()||'blub blub';
+    sampleOK=!!SAMPLE; wait.remove(); h.push({r:'k',t}); addMsg('k',t); f.say={t,until:T+6+t.length*0.06};
+    const hd=f.segs[0]; splash(hd.x,hd.y,0.5,1.2);
+  }catch(e){
+    wait.remove(); f.mood=''; f.say=null;
+    if(e&&e.code==='not_granted'){ addMsg('n','chat needs your permission to talk to the koi'); }
+    else addMsg('n',e&&e.code==='rate_limited'?name+' is resting for a moment. try again soon':name+' blew some bubbles but nothing came out. try again');
+  }
+  busy=false; cin.focus();
+}
+cform.addEventListener('submit',e=>{ e.preventDefault(); const t=cin.value.trim(); if(!t||!chatKoi||busy) return; cin.value=''; say(chatKoi,t); });
+cin.addEventListener('keydown',e=>e.stopPropagation());
+document.getElementById('resetbtn').addEventListener('click',()=>{ closeChat(); closeNamer(); KN={}; saveNames(); for(const k in HIST) delete HIST[k]; chatKoi=null; nextTalk=T+6; talking=false; initWorld(); });
+function fitChat(){ if(!vv) return; const kb=Math.max(0,innerHeight-vv.height-vv.offsetTop);
+  if(kb>80){ chatEl.style.bottom=(kb+10)+'px'; chatEl.style.height=Math.max(160,Math.min(380,vv.height-24))+'px'; } else { chatEl.style.bottom=''; chatEl.style.height=''; } }
+if(vv){ vv.addEventListener('resize',()=>{ fitChat(); if(editing) placeNamer(editing); }); vv.addEventListener('scroll',fitChat); }
+chatBtn.addEventListener('click',()=>{ chatEl.style.display==='flex'?closeChat():openChat(null); });
+document.getElementById('nchat').onclick=()=>{ const f=editing; if(f){ const v=nin.value.trim(); if(v) setName(f,v); } closeNamer(); if(f&&KN[f.i]) openChat(f); };
+/* ---------- koi talk to each other ---------- */
+const CANNED=[['Lovely day for a swim, isn\'t it?','The lotus smells wonderful today!'],['Race you to the lantern!','Ready, set, blub!'],['Did you see that ripple?','It made me giggle!'],['Want to share the sunshine?','Always, swim with me!'],['I found the coziest lily pad.','Save me a spot!'],['You swim so gracefully!','Aw, you make me blush!'],['Today feels like a good day.','Every day with you is!'],['Snack time soon, maybe?','I hope it is a big one!']];
+let nextTalk=6, talking=false, sampleOK=false;
+const pickPos=()=>POS[Math.floor(Math.random()*POS.length)];
+function speak(f,t,secs,pos,side){ f.say={t,until:T+secs,pos,side}; f.mood=pickPos(); f.moodT=T; }
+async function koiConvo(a,b){
+  talking=true;
+  a.tx=b.segs[0].x; a.ty=b.segs[0].y; b.tx=a.segs[0].x; b.ty=a.segs[0].y; a.tt=b.tt=5;
+  let l=CANNED[Math.floor(Math.random()*CANNED.length)];
+  if(SAMPLE&&sampleOK){
+    try{
+      const p='Two koi in a calm pond, '+KN[a.i]+' ('+KIND[a.kind]+') and '+KN[b.i]+' ('+KIND[b.kind]+'), swim past each other and chat. Write one short cheerful line for each, at most 9 words, friendly and playful, about pond life (lotus, lanterns, snacks, sunshine, ripples, each other). Positive only, plain text, no emoji, no quotes. Use exactly this format:\nA: <line>\nB: <line>';
+      const r=await SAMPLE(p,{cache:false,modelTier:'quick'});
+      const m=(r.text||'').match(/A:\s*(.+?)\s*\n+\s*B:\s*(.+)/s);
+      if(m) l=[m[1].trim(),m[2].trim()];
+    }catch(e){ if(e&&e.code==='rate_limited') nextTalk=T+90; }
+  }
+  const aLeft=a.segs[0].x<b.segs[0].x;                       // the two bubbles open away from each other so they never overlap
+  speak(a,l[0],4.5,'above',aLeft?'left':'right');
+  setTimeout(()=>speak(b,l[1],4.5,'below',aLeft?'right':'left'),2600);
+  setTimeout(()=>{ talking=false; },7600);
+}
+function tickTalk(){
+  if(talking||T<nextTalk||document.hidden) return;
+  const named=KOI.filter(f=>KN[f.i]);
+  let best=null,bd=1e9;
+  for(let i=0;i<named.length;i++) for(let j=i+1;j<named.length;j++){
+    const a=named[i], b=named[j], d=Math.hypot(a.segs[0].x-b.segs[0].x,a.segs[0].y-b.segs[0].y);
+    if(d<bd){ bd=d; best=[a,b]; }
+  }
+  if(best&&bd<45*S){ nextTalk=T+14+Math.random()*12; koiConvo(best[0],best[1]); }
+}
+document.getElementById('nrand').onclick=()=>{ nin.value=randomName(); nin.focus(); };
+document.getElementById('nclear').onclick=()=>{ nin.value=''; closeNamer(); };
+document.getElementById('ndone').onclick=closeNamer;
+nin.addEventListener('keydown',e=>{ e.stopPropagation(); if(e.key==='Enter'||e.key==='Escape') closeNamer(); });
+let nextDrip=2;
+function frame(dt){
+  T+=dt;
+  CHR.fill(null); FCH.fill(null); LIGHT.fill(0);
+  ptr.glow+=((ptr.in?1:0)-ptr.glow)*Math.min(1,dt*6);
+  nextDrip-=dt; if(nextDrip<=0){ nextDrip=0.8+Math.random()*1.8; splash(COLS*(0.05+0.9*Math.random()),ROWS*2*(0.05+0.9*Math.random()),0.45+Math.random()*0.5,1.0); }
+  updateKoi(dt); tickTalk(); updateFood(dt); updateLanterns(dt); syncGlows();
+  for(let q=0,ns=Math.min(4,Math.ceil(Q)+1);q<ns;q++) stepWater();
+  // lantern light must exist before the water is drawn
+  const g=mode==='lantern'?ptr.glow:0;                              // the cursor light belongs to lantern mode only
+  if(g>0.02){ const R=8*S, fl=0.9+0.1*Math.sin(T*9)+0.05*Math.sin(T*23);
+    eachCell(ptr.x,ptr.y,R*1.4,(cx,cy,dx,dy)=>{ const d2=(dx*dx+dy*dy)/(R*R); if(d2<=2) LIGHT[li(cx,cy)]+=Math.exp(-d2*1.8)*g*fl*0.9; }); }
+  for(const l of LAN) addLight(l.x,l.y,13*S,1.25*clamp(l.fade)*(0.9+0.1*Math.sin(T*7+l.ph)));
+  drawWater();
+  FINE=true;
+  for(const f of KOI) drawKoi(f);
+  drawPads(dt); updatePetals(dt); drawPetals();
+  drawLanterns(); drawFood(); drawHand();
+  FINE=false;
+  if(mode==='lantern'&&ptr.glow>0.02) drawLanternGlyphs();
+  flush(); updateLabels();
+}
+function drawLanternGlyphs(){
+  const g=ptr.glow, x=ptr.x, y=ptr.y, fl=0.9+0.1*Math.sin(T*9)+0.05*Math.sin(T*23);
+  for(let k=1;k<=12;k++){
+    const sx=x+Math.sin(T*2.2+k*0.9)*0.5*S*(1+k*0.1);
+    put(Math.floor(sx),Math.floor((y+k*2*S*0.8)/2),k%3?':':'.',PAL.amber,g*(0.75-k*0.05));
+  }
+  eachCell(x,y,2.6*S,(px,py,dx,dy)=>{ const d=Math.hypot(dx,dy)/(2.2*S); if(d<1) put(px,py,d<0.35?'@':d<0.7?'#':'*',mix(PAL.moon,PAL.amber,d),g*fl); });
+  put(Math.floor(x),Math.floor(y/2),'@',PAL.moon,g);
+}
+
+/* ---------- input ---------- */
+const dimEl=document.getElementById('dim');
+function setPtr(e){
+  dimEl.style.setProperty('--x',e.clientX+'px'); dimEl.style.setProperty('--y',e.clientY+'px');
+  const nx=e.clientX/cw, ny=e.clientY/ch*2;
+  ptr.vx=nx-ptr.x; ptr.vy=ny-ptr.y; ptr.x=nx; ptr.y=ny; ptr.in=true;
+}
+addEventListener('pointermove',e=>{ setPtr(e); if(e.pointerType==='mouse') splash(ptr.x,ptr.y,-0.08,1.2); });
+addEventListener('pointerdown',e=>{
+  if(e.target.closest&&e.target.closest('#modes,#namer,#chat,#chatbtn,#resetbtn')) return;
+  if(editing) closeNamer();
+  setPtr(e); const lp=lotusAt(ptr.x,ptr.y), kf=lp?null:koiAt(ptr.x,ptr.y);
+  if(kf){ openNamer(kf); hintEl.style.opacity=0; return; }
+  if(lp) toggleLotus(lp); else if(mode==='lantern') floatLantern(ptr.x,ptr.y); else { HAND.t0=T; HAND.px=ptr.x; HAND.py=ptr.y; HAND.pend=true; HAND.show=T+1.6; }
+  hintEl.style.opacity=0; });
+document.querySelectorAll('#modes button').forEach(b=>b.addEventListener('click',()=>{ mode=b.dataset.m; document.body.classList.toggle('lantern',mode==='lantern'); document.querySelectorAll('#modes button').forEach(x=>x.classList.toggle('on',x===b)); ptr.in=false; }));
+addEventListener('keydown',e=>{ const k=e.key.toLowerCase(); if(k==='l'||k==='f'){ document.querySelector('#modes button[data-m='+(k==='l'?'lantern':'feed')+']').click(); } });
+addEventListener('pointerup',e=>{ if(e.pointerType!=='mouse') ptr.in=false; });
+addEventListener('pointercancel',()=>{ ptr.in=false; });
+document.addEventListener('mouseleave',()=>{ ptr.in=false; });
+document.addEventListener('mouseout',e=>{ if(!e.relatedTarget) ptr.in=false; });
+
+let rz=0; addEventListener('resize',()=>{ clearTimeout(rz); rz=setTimeout(resize,120); });
+resize();
+if(document.fonts&&document.fonts.load){ document.fonts.load('bold 20px "Bodoni Moda"').then(()=>{ SPR=new Map(); }).catch(()=>{}); }
+let last=performance.now(), acc=0;
+function loop(now){
+  const dt=Math.min(0.05,(now-last)/1000); last=now; acc+=dt;
+  if(acc>=1/30){ frame(acc); acc=0; }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+setTimeout(()=>{ hintEl.style.opacity=0; },14000);
+})();
+</script>
+</body>
+</html>

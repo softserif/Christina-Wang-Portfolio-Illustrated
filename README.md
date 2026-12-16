@@ -1,0 +1,18 @@
+# Christina Wang — Design Portfolio Website
+
+The public static site for Christina Wang's visual identity, editorial and interactive design work.
+
+## Website
+
+After GitHub Pages finishes its first build, the site will be available at the project's GitHub Pages address.
+
+## Edit and publish
+
+Edit these files and push changes to the `main` branch. GitHub Pages deploys from the repository root.
+
+- `index.html` is the portfolio home page.
+- `work.html` and `projects.js` contain the project index.
+- `project.html` renders case studies.
+- `resume.html`, `journey.html`, and `contact.html` are supporting pages.
+- `assets/` contains artwork and site screenshots.
+- `demos/` contains interactive project samples.

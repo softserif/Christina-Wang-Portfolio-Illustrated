@@ -1,0 +1,126 @@
+const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const number = n => String(n).padStart(2, '0');
+
+function artwork(project, eager = false) {
+  const img = (src, alt = '', extra = '') => `<img ${extra} src="assets/${src}" alt="${escapeHTML(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+  let content = '';
+  if (project.id === 'arthregen') {
+    return `<div class="artwork brand-composition"><div class="brand-mark-panel"><img src="assets/arthregen-mark.svg" alt="ArthRegen logo"></div><div class="brand-application"><img src="${project.image}" alt="${escapeHTML(project.alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'}></div></div>`;
+  }
+  if (project.collection) {
+    const works = PROJECTS.filter(p => p.group === project.id);
+    return `<div class="artwork collection-art" role="img" aria-label="Softserif collection of three interactive artworks"><div class="collection-tiles">${works.map(p => `<div class="collection-tile"><img src="${p.image}" alt="" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'}><span>${escapeHTML(p.title)}</span></div>`).join('')}</div></div>`;
+  }
+  if (project.screenshot) {
+    return `<div class="artwork art-screenshot"><div class="shot-window" style="--shot-ratio:${project.shotRatio || '744 / 720'}"><img src="${project.image}" alt="${escapeHTML(project.alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'}></div></div>`;
+  }
+  switch (project.cover) {
+    case 'image':
+      return `<div class="artwork art-image"><img class="cover-image" src="${project.image}" alt="${escapeHTML(project.alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div>`;
+    case 'browser':
+      content = `<div class="browser-frame"><div class="browser-bar"><span class="browser-dots">● ● ●</span><span>ArthRegen</span><span></span></div><div class="browser-nav"><b>ArthRegen</b><span>Research &nbsp; Products &nbsp; About</span></div><div class="browser-image">${img('arth-hero.jpg')}<span>Healing motion.<br>Restoring moments.</span></div></div>`;
+      break;
+
+  }
+  return `<div class="artwork art-${project.cover}" role="img" aria-label="${escapeHTML(project.alt)}">${content}</div>`;
+}
+
+function renderHome() {
+  const grid = document.querySelector('#project-grid');
+  const featuredGrid = document.querySelector('#featured-grid');
+  const count = document.querySelector('#result-count');
+  const filters = [...document.querySelectorAll('[data-filter]')];
+  const views = [...document.querySelectorAll('[data-view]')];
+  const topLevel = PROJECTS.filter(p => !p.group);
+  const featured = ['arthregen','alice','softserif'].map(id => topLevel.find(p => p.id === id)).filter(Boolean);
+  function card(p, index, showcase = false) {
+    return `<article class="project-card ${showcase ? 'showcase-card' : ''}" data-category="${escapeHTML(p.category)}">
+      <a href="project.html?id=${encodeURIComponent(p.id)}" aria-label="View ${escapeHTML(p.title)}">
+        ${artwork(p, showcase && index === 0)}
+        <div class="card-caption"><span class="list-index" aria-hidden="true">${number(index + 1)}</span>
+        <div><h3>${escapeHTML(p.title)}</h3><p>${escapeHTML(p.discipline)}</p>${showcase ? `<p class="card-summary">${escapeHTML(p.summary)}</p>` : ''}</div>
+        <span class="view-label" aria-hidden="true">View case ↗</span></div>
+      </a></article>`;
+  }
+  featuredGrid.innerHTML = featured.map((p,i) => card(p,i,true)).join('');
+  function filter(category) {
+    const list = topLevel.filter(p => category === 'All' || p.category === category);
+    grid.innerHTML = list.map(p => card(p, topLevel.indexOf(p))).join('');
+    count.textContent = number(list.length) + (list.length === 1 ? ' project' : ' projects');
+    filters.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === category)));
+  }
+  function setView(view) {
+    grid.classList.toggle('list-view', view === 'list');
+    views.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
+    try { localStorage.setItem('cw-project-view', view); } catch (_) {}
+  }
+  filters.forEach(b => b.addEventListener('click', () => filter(b.dataset.filter)));
+  views.forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+  let view = 'list';
+  try { view = localStorage.getItem('cw-project-view') || 'list'; } catch (_) {}
+  setView(view === 'grid' ? 'grid' : 'list');
+  filter('All');
+}
+
+function renderProject() {
+  const root = document.querySelector('#case-content');
+  const id = new URLSearchParams(location.search).get('id');
+  const index = PROJECTS.findIndex(p => p.id === id);
+  if (index < 0) {
+    root.innerHTML = '<h1>Project not found.</h1><a class="text-link" href="work.html">Return to work</a>';
+    return;
+  }
+  const p = PROJECTS[index];
+  const topLevel = PROJECTS.filter(item => !item.group);
+  const next = p.group ? PROJECTS.find(item => item.id === p.group) : topLevel[(topLevel.indexOf(p) + 1) % topLevel.length];
+  const children = PROJECTS.filter(item => item.group === p.id);
+  document.title = `${p.title} — Christina Wang`;
+  const gallery = p.gallery.map(([file, alt]) => ({src: 'assets/' + file, alt}));
+  root.innerHTML = `
+    <div class="case-top"><a class="back-link" href="${p.group ? 'project.html?id=' + p.group : 'work.html'}">${p.group ? escapeHTML(PROJECTS.find(item => item.id === p.group).title) + ' case' : 'All work'}</a><span class="eyebrow">${p.group ? 'Related project / ' + escapeHTML(PROJECTS.find(item => item.id === p.group).title) : 'Project ' + number(topLevel.indexOf(p) + 1) + ' / ' + number(topLevel.length)}</span></div>
+    <header class="case-heading"><p class="eyebrow">${escapeHTML(p.category)}</p><h1>${escapeHTML(p.title)}<span class="name-dot">.</span></h1>
+      <div class="case-summary"><p>${escapeHTML(p.summary)}</p><span>${escapeHTML(p.discipline)}</span></div></header>
+    <div class="case-cover">${artwork(p, true)}</div>
+    <section class="case-story"><div class="case-facts"><div><span class="eyebrow">Practice</span><p>${escapeHTML(p.discipline)}</p></div><div><span class="eyebrow">Role</span><p>${escapeHTML(p.role)}</p></div><div><span class="eyebrow">Context</span><p>${escapeHTML(p.context)}</p></div></div>
+      <div class="case-description"><h2>Design challenge</h2><p>${escapeHTML(p.why)}</p>
+      <div class="process-note"><h3>Design approach</h3><p>${escapeHTML(p.how)}</p></div>
+      ${p.decisions ? `<div class="process-note"><h3>Design decisions</h3><dl class="decision-list">${p.decisions.map(([label,detail]) => `<div><dt>${escapeHTML(label)}</dt><dd>${escapeHTML(detail)}</dd></div>`).join('')}</dl></div>` : ''}
+      ${p.deliverables ? `<div class="process-note"><h3>Deliverables</h3><ul class="deliverable-list">${p.deliverables.map(d => `<li>${escapeHTML(d)}</li>`).join('')}</ul></div>` : ''}${p.note ? `<p class="note">${escapeHTML(p.note)}</p>` : ''}
+      <div class="case-links">
+      ${p.demo ? `<a class="text-link" href="${p.demo}" target="_blank" rel="noopener noreferrer">${escapeHTML(p.demoLabel)} ↗</a>` : ''}
+      ${p.github ? `<a class="text-link" href="${p.github}" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>` : ''}
+      ${p.link ? `<a class="text-link" href="${p.link}" target="_blank" rel="noopener noreferrer">${escapeHTML(p.linkLabel)} ↗</a>` : ''}</div></div></section>
+    ${p.id === 'arthregen' && children.length ? `<section class="application-section"><div class="section-line"><h2>Digital application</h2><span>Web design</span></div><div class="application-layout"><img src="${children[0].image}" alt="${escapeHTML(children[0].alt)}"><div><h3>ArthRegen Digital</h3><p>${escapeHTML(children[0].how)}</p><a class="text-link" href="project.html?id=${children[0].id}">Explore digital application ↗</a></div></div></section>` : ''}
+    ${p.collection && children.length ? `<section class="collection-section"><div class="section-line"><h2>Collection</h2><span>${number(children.length)} experiences</span></div><div class="collection-grid">${children.map(child => `<article><a href="project.html?id=${child.id}">${artwork(child)}<h3>${escapeHTML(child.title)}</h3><p>${escapeHTML(child.summary)}</p></a><a class="quick-link" href="${child.demo}" target="_blank" rel="noopener noreferrer">Open experience ↗</a></article>`).join('')}</div></section>` : ''}
+    ${p.guidelines ? window.arthGuidelines() : ''}
+    ${gallery.length ? `<section class="case-gallery"><div class="section-line"><h2>Project gallery</h2><span>${number(gallery.length)} images</span></div><div class="gallery-grid">${gallery.map((g,i)=>`<button class="gallery-item" type="button" data-gallery="${i}" aria-label="Enlarge ${escapeHTML(g.alt)}"><img src="${g.src}" alt="${escapeHTML(g.alt)}" loading="lazy"><span>${number(i+1)} / ${escapeHTML(g.alt)}</span></button>`).join('')}</div></section>` : ''}
+    <div class="next-project"><span class="eyebrow">Next project</span><a href="project.html?id=${next.id}"><span>${escapeHTML(next.title)}</span><span class="view-label">View project</span></a></div>`;
+  if (!gallery.length) return;
+  const dialog = document.createElement('dialog');
+  dialog.className = 'lightbox';
+  dialog.innerHTML = '<div class="lightbox-bar"><span class="lightbox-count"></span><button type="button" class="lightbox-close" aria-label="Close image viewer">Close</button></div><img alt=""><div class="lightbox-controls"><button type="button" data-prev>Previous</button><button type="button" data-next>Next</button></div>';
+  document.body.append(dialog);
+  let current = 0;
+  function show(i) {
+    current = (i + gallery.length) % gallery.length;
+    const image = dialog.querySelector('img');
+    image.src = gallery[current].src;
+    image.alt = gallery[current].alt;
+    dialog.querySelector('.lightbox-count').textContent = `${number(current+1)} / ${number(gallery.length)}`;
+  }
+  root.querySelectorAll('[data-gallery]').forEach(b => b.addEventListener('click', () => {
+    show(Number(b.dataset.gallery)); dialog.showModal();
+  }));
+  dialog.querySelector('.lightbox-close').addEventListener('click', () => dialog.close());
+  dialog.querySelector('[data-prev]').addEventListener('click', () => show(current - 1));
+  dialog.querySelector('[data-next]').addEventListener('click', () => show(current + 1));
+  dialog.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault(); show(current + (e.key === 'ArrowLeft' ? -1 : 1));
+    }
+  });
+  dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+}
+
+if (document.body.dataset.page === 'home') renderHome();
+if (document.body.dataset.page === 'project') renderProject();

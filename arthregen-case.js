@@ -8,7 +8,6 @@
   const guide = [...root.querySelectorAll('.guide-pages img')].map(img => img.src);
   const guideTitles = ['Identity concept', 'Logo variations', 'Color palette', 'Website application', 'Print application'];
   if (!homepage || guide.length !== 5) return;
-  const symbol = "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"-15 -15 530 463\" role=\"img\" aria-label=\"ArthRegen mountain and sun symbol\"><defs>\n    <style>\n      .ar-mark-1 {\n        fill: url(#ar-linear-gradient-8);\n      }\n\n      .ar-mark-2 {\n        fill: url(#ar-linear-gradient-7);\n      }\n\n      .ar-mark-3 {\n        fill: url(#ar-linear-gradient-5);\n      }\n\n      .ar-mark-4 {\n        fill: url(#ar-linear-gradient-6);\n      }\n\n      .ar-mark-5 {\n        fill: url(#ar-linear-gradient-9);\n      }\n\n      .ar-mark-6 {\n        fill: url(#ar-linear-gradient-4);\n      }\n\n      .ar-mark-7 {\n        fill: url(#ar-linear-gradient-3);\n      }\n\n      .ar-mark-8 {\n        fill: url(#ar-linear-gradient-2);\n      }\n\n      .ar-mark-9 {\n        fill: url(#ar-linear-gradient);\n      }\n\n      .ar-mark-10 {\n        font-family: Avenir-Medium, Avenir;\n        font-size: 165px;\n        font-weight: 500;\n        letter-spacing: .02em;\n      }\n\n      .ar-mark-10, .ar-mark-11 {\n        fill: #2a3791;\n      }\n\n      .ar-mark-11 {\n        font-family: Inter-SemiBold, Inter;\n        font-size: 208px;\n        font-variation-settings: 'wght' 600, 'slnt' 0;\n        font-weight: 600;\n      }\n\n      .ar-mark-12 {\n        fill: #fff;\n      }\n\n      .ar-mark-13 {\n        fill: url(#ar-linear-gradient-10);\n      }\n\n      .ar-mark-14 {\n        fill: url(#ar-linear-gradient-11);\n      }\n\n      .ar-mark-15 {\n        fill: url(#ar-linear-gradient-12);\n      }\n    </style>\n    <linearGradient id=\"ar-linear-gradient\" x1=\"1979.4\" y1=\"373.78\" x2=\"2477.39\" y2=\"373.78\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0\" stop-color=\"#293a8e\"/>\n      <stop offset=\".42\" stop-color=\"#28759b\"/>\n      <stop offset=\".81\" stop-color=\"#28a6a5\"/>\n      <stop offset=\"1\" stop-color=\"#28b9aa\"/>\n    </linearGradient>\n    <linearGradient id=\"ar-linear-gradient-2\" x1=\"1979.4\" y1=\"270.6\" x2=\"2477.39\" y2=\"270.6\" xlink:href=\"#ar-linear-gradient\"/>\n    <linearGradient id=\"ar-linear-gradient-3\" x1=\"4169.11\" y1=\"7258.5\" x2=\"4343.41\" y2=\"7258.5\" gradientTransform=\"translate(-4914.8 -3912.23) rotate(-30)\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0\" stop-color=\"#293a8e\"/>\n      <stop offset=\".22\" stop-color=\"#285193\"/>\n      <stop offset=\".69\" stop-color=\"#288da0\"/>\n      <stop offset=\"1\" stop-color=\"#28b9aa\"/>\n    </linearGradient>\n    <linearGradient id=\"ar-linear-gradient-4\" x1=\"0\" y1=\"320.11\" x2=\"500\" y2=\"320.11\" xlink:href=\"#ar-linear-gradient\"/>\n    <linearGradient id=\"ar-linear-gradient-5\" x1=\"0\" y1=\"216.51\" x2=\"500\" y2=\"216.51\" xlink:href=\"#ar-linear-gradient\"/>\n    <linearGradient id=\"ar-linear-gradient-6\" x1=\"3709.24\" y1=\"5334.16\" x2=\"3884.24\" y2=\"5334.16\" gradientTransform=\"translate(-5532.37 -2529.66) rotate(-30)\" xlink:href=\"#ar-linear-gradient-3\"/>\n    <linearGradient id=\"ar-linear-gradient-7\" x1=\"367.97\" y1=\"2301.22\" x2=\"867.97\" y2=\"2301.22\" xlink:href=\"#ar-linear-gradient\"/>\n    <linearGradient id=\"ar-linear-gradient-8\" x1=\"367.97\" y1=\"2197.61\" x2=\"867.97\" y2=\"2197.61\" xlink:href=\"#ar-linear-gradient\"/>\n    <linearGradient id=\"ar-linear-gradient-9\" x1=\"1890.87\" y1=\"6202.34\" x2=\"2065.87\" y2=\"6202.34\" gradientTransform=\"translate(-4023.74 -2209.6) rotate(-30)\" xlink:href=\"#ar-linear-gradient-3\"/>\n    <linearGradient id=\"ar-linear-gradient-10\" x1=\"367.97\" y1=\"1372.07\" x2=\"867.97\" y2=\"1372.07\" xlink:href=\"#ar-linear-gradient\"/>\n    <linearGradient id=\"ar-linear-gradient-11\" x1=\"367.97\" y1=\"1268.47\" x2=\"867.97\" y2=\"1268.47\" xlink:href=\"#ar-linear-gradient\"/>\n    <linearGradient id=\"ar-linear-gradient-12\" x1=\"2788.36\" y1=\"5961.86\" x2=\"2963.36\" y2=\"5961.86\" gradientTransform=\"translate(-4680.75 -2481.74) rotate(-30)\" xlink:href=\"#ar-linear-gradient-3\"/>\n  </defs><g>\n    <polygon class=\"ar-mark-6\" points=\"0 433.01 260.74 433.01 130.37 207.2 0 433.01\"/>\n    <path class=\"ar-mark-3\" d=\"M325.35,247.74c-21.3-36.9-19.32-80.85,1.38-114.84L250,0l-103.7,179.61,146.3,253.4h207.4l-74.5-129.04c-39.79.93-78.84-19.33-100.15-56.23Z\"/>\n  </g>\n  <circle class=\"ar-mark-12\" cx=\"422.78\" cy=\"191.49\" r=\"87.61\"/>\n  <circle class=\"ar-mark-4\" cx=\"422.78\" cy=\"191.49\" r=\"87.5\" transform=\"translate(-11.58 355.03) rotate(-45)\"/>\n</svg>";
   const style = document.createElement('style');
   style.textContent = `
     .ar-case {--ar-ink:#1d2252;--ar-teal:#2cb1a3;--ar-mist:#e2e7f0;--ar-line:rgba(29,34,82,.22);color:var(--ar-ink)}
@@ -98,7 +97,7 @@
       <p class="ar-deck">A visual identity for the idea of restored movement.</p>
     </header>
     <nav class="ar-jumps" aria-label="ArthRegen case study sections">
-      <a href="#ar-guides">Guidelines</a><a href="#ar-brief">Brief</a><a href="#ar-concept">Concept</a><a href="#ar-system">Visual system</a><a href="#ar-web">Website</a>
+      <a href="#ar-guides">Guidelines</a><a href="#ar-brief">Brief</a><a href="#ar-system">Visual system</a><a href="#ar-web">Website</a>
     </nav>
     <section class="ar-section" id="ar-guides">
       <div class="ar-section-head"><h2>Brand guidelines</h2><span class="ar-num ar-kicker">01 / Reference</span></div>
@@ -117,19 +116,8 @@
         </dl>
       </div>
     </section>
-    <section class="ar-section" id="ar-concept">
-      <div class="ar-section-head"><h2>Movement as a mark</h2><span class="ar-num ar-kicker">03 / Concept</span></div>
-      <div class="ar-concept">
-        <figure class="ar-concept-board"><div class="ar-symbol">${symbol}</div><figcaption class="ar-board-note">Symbol detail / Final identity</figcaption></figure>
-        <div class="ar-concept-copy">
-          <h3>Mountain and rising sun</h3>
-          <p>The angular forms suggest a mountain landscape. A rising circle introduces a sense of renewal, linking the mark to the idea of healing motion.</p>
-          <p>The geometry keeps the symbol clear and gives the gradient a defined shape to move through.</p>
-        </div>
-      </div>
-    </section>
     <section class="ar-section" id="ar-system">
-      <div class="ar-section-head"><h2>A restrained visual system</h2><span class="ar-num ar-kicker">04 / Identity</span></div>
+      <div class="ar-section-head"><h2>A restrained visual system</h2><span class="ar-num ar-kicker">03 / Identity</span></div>
       <div class="ar-palette">
         ${[['Teal','#2CB1A3'],['Navy','#1D2252'],['Mist','#E2E7F0']].map(([name,hex])=>`<button class="ar-swatch" type="button" data-color="${hex}" aria-label="Copy ${name} ${hex}"><span class="ar-swatch-color" style="background:${hex}"></span><span class="ar-swatch-label"><span>${name}</span><span>${hex}</span></span></button>`).join('')}
       </div>
@@ -141,7 +129,7 @@
       </div>
     </section>
     <section class="ar-section" id="ar-web">
-      <div class="ar-section-head"><h2>Website art direction</h2><span class="ar-num ar-kicker">05 / Digital</span></div>
+      <div class="ar-section-head"><h2>Website art direction</h2><span class="ar-num ar-kicker">04 / Digital</span></div>
       <figure class="ar-web-frame">
         <div class="ar-crop"><img src="${homepage}" alt="ArthRegen Korean homepage hero and navigation" style="object-position:top"></div>
         <figcaption class="ar-caption">Homepage opening · Korean desktop</figcaption>
@@ -155,7 +143,7 @@
       </div>
       <p class="ar-caption">Movement-led imagery introduces the brand. A structured page layout carries the identity into company and research content.</p>
     </section>
-    <div class="ar-end"><a class="ar-link" href="work.html">← All work</a><a class="ar-link" href="project.html?id=arthregen-digital">Explore ArthRegen Digital ↗</a></div>
+    <div class="ar-end"><a class="ar-link" href="work.html">← All work</a></div>
     <dialog class="ar-dialog" aria-label="Artwork viewer">
       <div class="ar-dialog-bar"><strong class="ar-view-title"></strong><button type="button" class="ar-close">Close</button></div>
       <img class="ar-view-image" alt="">

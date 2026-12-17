@@ -96,10 +96,6 @@
       <div class="ar-top ar-kicker"><a href="work.html">← All work</a><span>Identity / Digital</span></div>
       <h1 class="ar-title">ArthRegen</h1>
       <p class="ar-deck">A visual identity for the idea of restored movement.</p>
-      <figure class="ar-board">
-        <img src="assets/arthregen-mark.svg" alt="ArthRegen mountain and sun identity with wordmark">
-        <figcaption class="ar-board-label ar-kicker">Identity system / 01</figcaption>
-      </figure>
     </header>
     <nav class="ar-jumps" aria-label="ArthRegen case study sections">
       <a href="#ar-brief">Brief</a><a href="#ar-concept">Concept</a><a href="#ar-system">Visual system</a><a href="#ar-web">Website</a><a href="#ar-guides">Guidelines</a>

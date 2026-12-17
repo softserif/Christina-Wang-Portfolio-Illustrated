@@ -1,9 +1,12 @@
 const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const number = n => String(n).padStart(2, '0');
 
-function artwork(project, eager = false) {
+function artwork(project, eager = false, showcase = false) {
   const img = (src, alt = '', extra = '') => `<img ${extra} src="assets/${src}" alt="${escapeHTML(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
   let content = '';
+  if (project.id === 'arthregen' && showcase) {
+    return `<div class="artwork art-image"><img class="cover-image" src="assets/arthregen-selected-web.svg" alt="ArthRegen website homepage art direction" style="object-position:top" fetchpriority="high" decoding="async"></div>`;
+  }
   if (project.id === 'arthregen') {
     return `<div class="artwork brand-composition"><div class="brand-mark-panel"><img src="assets/arthregen-mark.svg" alt="ArthRegen logo"></div><div class="brand-application"><img src="${project.image}" alt="${escapeHTML(project.alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'}></div></div>`;
   }
@@ -36,7 +39,7 @@ function renderHome() {
   function card(p, index, showcase = false) {
     return `<article class="project-card ${showcase ? 'showcase-card' : ''}" data-category="${escapeHTML(p.category)}">
       <a href="project.html?id=${encodeURIComponent(p.id)}" aria-label="View ${escapeHTML(p.title)}">
-        ${artwork(p, showcase && index === 0)}
+        ${artwork(p, showcase && index === 0, showcase)}
         <div class="card-caption"><span class="list-index" aria-hidden="true">${number(index + 1)}</span>
         <div><h3>${escapeHTML(p.title)}</h3><p>${escapeHTML(p.discipline)}</p>${showcase ? `<p class="card-summary">${escapeHTML(p.summary)}</p>` : ''}</div>
         <span class="view-label" aria-hidden="true">View case ↗</span></div>

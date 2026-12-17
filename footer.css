@@ -2,16 +2,22 @@
   position: relative;
   width: 100%;
   overflow: hidden;
-  background: var(--paper, #feffea);
+  background: linear-gradient(
+    to bottom,
+    var(--paper, #feffea) 0%,
+    #fbf2df 12%,
+    #fbead3 23%,
+    #fae6ce 32%
+  );
   color: #173d91;
 }
 .portfolio-footer__art {
   display: block;
   width: 100%;
   height: auto;
-  /* Blend the paper at the top of the illustration into the page. */
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, .18) 6%, rgba(0, 0, 0, .72) 15%, #000 24%);
-  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, .18) 6%, rgba(0, 0, 0, .72) 15%, #000 24%);
+  /* Reveal the illustration gradually over the ivory-to-cream gradient. */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, .15) 8%, rgba(0, 0, 0, .65) 19%, #000 32%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, .15) 8%, rgba(0, 0, 0, .65) 19%, #000 32%);
 }
 .portfolio-footer__links {
   z-index: 1;
@@ -46,6 +52,9 @@
 }
 body.landing { grid-template-rows: minmax(100svh, auto) auto; }
 @media (max-width: 700px) {
+  .portfolio-footer {
+    background: linear-gradient(to bottom, var(--paper, #feffea) 0%, var(--paper, #feffea) 38%, #fbefda 53%, #fae6ce 70%);
+  }
   .portfolio-footer__links {
     position: static;
     height: auto;

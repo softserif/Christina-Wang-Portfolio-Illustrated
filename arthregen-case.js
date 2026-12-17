@@ -67,7 +67,7 @@
     .ar-case .ar-crop img {width:100%;height:100%;object-fit:cover;display:block}
     .ar-case .ar-web-actions {display:flex;gap:16px 24px;align-items:center;flex-wrap:wrap;margin-top:16px}
     .ar-case .ar-button {background:var(--ar-ink);color:white;border:1px solid var(--ar-ink);padding:11px 17px;border-radius:2px;font:inherit;font-weight:700;cursor:pointer}
-    .ar-case .ar-web-details {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+    .ar-case .ar-web-details {display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:22px}
     .ar-case .ar-web-details .ar-crop {aspect-ratio:1.6}
     .ar-case .ar-web-details figcaption,.ar-case .ar-guides figcaption {font-size:14px;font-weight:650;margin-top:8px}
     .ar-case .ar-guides {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
@@ -145,7 +145,6 @@
         <a class="ar-link" href="https://www.arthregen.co.kr/" target="_blank" rel="noopener noreferrer">Visit ArthRegen ↗</a>
       </div>
       <div class="ar-web-details">
-        <figure><div class="ar-crop"><img src="${homepage}" alt="Middle sections of the ArthRegen homepage" loading="lazy" style="object-position:center 37%"></div><figcaption>Content and page rhythm</figcaption></figure>
         <figure><div class="ar-crop"><img src="${homepage}" alt="Lower sections and footer of the ArthRegen homepage" loading="lazy" style="object-position:center bottom"></div><figcaption>Lower page and footer</figcaption></figure>
       </div>
       <p class="ar-caption">Movement-led imagery introduces the brand. A structured page layout carries the identity into company and research content.</p>

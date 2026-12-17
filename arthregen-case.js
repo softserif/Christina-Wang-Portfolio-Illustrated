@@ -98,10 +98,16 @@
       <p class="ar-deck">A visual identity for the idea of restored movement.</p>
     </header>
     <nav class="ar-jumps" aria-label="ArthRegen case study sections">
-      <a href="#ar-brief">Brief</a><a href="#ar-concept">Concept</a><a href="#ar-system">Visual system</a><a href="#ar-web">Website</a><a href="#ar-guides">Guidelines</a>
+      <a href="#ar-guides">Guidelines</a><a href="#ar-brief">Brief</a><a href="#ar-concept">Concept</a><a href="#ar-system">Visual system</a><a href="#ar-web">Website</a>
     </nav>
+    <section class="ar-section" id="ar-guides">
+      <div class="ar-section-head"><h2>Brand guidelines</h2><span class="ar-num ar-kicker">01 / Reference</span></div>
+      <div class="ar-guides">
+        ${guide.map((src,i)=>`<figure><button type="button" class="ar-guide-button" data-guide="${i}" aria-label="Enlarge ${guideTitles[i]}"><img src="${src}" alt="${guideTitles[i]} brand guideline page" loading="lazy"></button><figcaption>0${i+1} / ${guideTitles[i]}</figcaption></figure>`).join('')}
+      </div>
+    </section>
     <section class="ar-section" id="ar-brief">
-      <div class="ar-section-head"><h2>The brief</h2><span class="ar-num ar-kicker">01 / Context</span></div>
+      <div class="ar-section-head"><h2>The brief</h2><span class="ar-num ar-kicker">02 / Context</span></div>
       <div class="ar-brief">
         <p class="ar-lead">ArthRegen needed a visual language that could express scientific precision and the human promise of recovery across print and digital.</p>
         <dl class="ar-facts">
@@ -112,7 +118,7 @@
       </div>
     </section>
     <section class="ar-section" id="ar-concept">
-      <div class="ar-section-head"><h2>Movement as a mark</h2><span class="ar-num ar-kicker">02 / Concept</span></div>
+      <div class="ar-section-head"><h2>Movement as a mark</h2><span class="ar-num ar-kicker">03 / Concept</span></div>
       <div class="ar-concept">
         <figure class="ar-concept-board"><div class="ar-symbol">${symbol}</div><figcaption class="ar-board-note">Symbol detail / Final identity</figcaption></figure>
         <div class="ar-concept-copy">
@@ -123,7 +129,7 @@
       </div>
     </section>
     <section class="ar-section" id="ar-system">
-      <div class="ar-section-head"><h2>A restrained visual system</h2><span class="ar-num ar-kicker">03 / Identity</span></div>
+      <div class="ar-section-head"><h2>A restrained visual system</h2><span class="ar-num ar-kicker">04 / Identity</span></div>
       <div class="ar-palette">
         ${[['Teal','#2CB1A3'],['Navy','#1D2252'],['Mist','#E2E7F0']].map(([name,hex])=>`<button class="ar-swatch" type="button" data-color="${hex}" aria-label="Copy ${name} ${hex}"><span class="ar-swatch-color" style="background:${hex}"></span><span class="ar-swatch-label"><span>${name}</span><span>${hex}</span></span></button>`).join('')}
       </div>
@@ -135,7 +141,7 @@
       </div>
     </section>
     <section class="ar-section" id="ar-web">
-      <div class="ar-section-head"><h2>Website art direction</h2><span class="ar-num ar-kicker">04 / Digital</span></div>
+      <div class="ar-section-head"><h2>Website art direction</h2><span class="ar-num ar-kicker">05 / Digital</span></div>
       <figure class="ar-web-frame">
         <div class="ar-crop"><img src="${homepage}" alt="ArthRegen Korean homepage hero and navigation" style="object-position:top"></div>
         <figcaption class="ar-caption">Homepage opening · Korean desktop</figcaption>
@@ -148,12 +154,6 @@
         <figure><div class="ar-crop"><img src="${homepage}" alt="Lower sections and footer of the ArthRegen homepage" loading="lazy" style="object-position:center bottom"></div><figcaption>Lower page and footer</figcaption></figure>
       </div>
       <p class="ar-caption">Movement-led imagery introduces the brand. A structured page layout carries the identity into company and research content.</p>
-    </section>
-    <section class="ar-section" id="ar-guides">
-      <div class="ar-section-head"><h2>Brand guidelines</h2><span class="ar-num ar-kicker">05 / Reference</span></div>
-      <div class="ar-guides">
-        ${guide.map((src,i)=>`<figure><button type="button" class="ar-guide-button" data-guide="${i}" aria-label="Enlarge ${guideTitles[i]}"><img src="${src}" alt="${guideTitles[i]} brand guideline page" loading="lazy"></button><figcaption>0${i+1} / ${guideTitles[i]}</figcaption></figure>`).join('')}
-      </div>
     </section>
     <div class="ar-end"><a class="ar-link" href="work.html">← All work</a><a class="ar-link" href="project.html?id=arthregen-digital">Explore ArthRegen Digital ↗</a></div>
     <dialog class="ar-dialog" aria-label="Artwork viewer">

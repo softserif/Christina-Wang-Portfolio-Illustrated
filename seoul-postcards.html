@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#feffea">
+  <meta name="description" content="Seoul Postcards, an interactive illustrated postcard studio by Christina Wang.">
+  <title>Seoul Postcards — Christina Wang</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="editorial.css">
+  <link rel="stylesheet" href="recruiter.css">
+  <link rel="stylesheet" href="footer.css?v=2">
+  <link rel="stylesheet" href="seoul-postcards.css">
+  <script src="seoul-postcards.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="index.html" aria-label="Christina Wang, home"><span class="brand-mark">CW<span>.</span></span><span class="brand-label">Design portfolio</span></a>
+    <nav aria-label="Main navigation"><a href="work.html">Work</a><a href="resume.html">Resume</a><a href="journey.html">Journey</a><a href="contact.html">Contact</a></nav>
+  </div></header>
+  <main id="main" class="page-wrap postcard-page">
+    <a class="post-back" href="lab.html">← Design Lab</a>
+    <div class="post-intro">
+      <div><p class="eyebrow">Design Lab / 01 · Interactive illustration</p>
+      <h1>Seoul <em>Postcards</em><span>.</span></h1></div>
+      <p>A pocket-sized collection of Seoul. Pick a scene, turn the card over, and write a note from the city.</p>
+    </div>
+    <section class="post-studio" aria-label="Postcard studio">
+      <div class="post-preview">
+        <div class="post-preview-top">
+          <span id="edition">Edition 01 / 03</span>
+          <div class="post-flips" aria-label="Postcard side">
+            <button type="button" data-side="front" aria-pressed="true">Front</button>
+            <button type="button" data-side="back" aria-pressed="false">Back</button>
+          </div>
+        </div>
+        <div class="post-card" id="post-card">
+          <div id="card-front">
+            <img id="scene-image" src="assets/seoul-bukchon.jpg" alt="Illustrated tiled rooftops and a flowering tree in Bukchon">
+            <div class="post-caption"><span>Seoul, Korea</span><strong id="scene-title">Bukchon</strong><span id="scene-number">No. 01</span></div>
+          </div>
+          <div id="card-back" hidden>
+            <div class="post-back-top"><span>Postcard</span><span class="post-stamp" aria-hidden="true">✳<small>SEOUL</small></span></div>
+            <div class="post-writing"><p id="preview-message">A little hello from Seoul!</p><div class="post-address"><span>To</span><strong id="preview-recipient">Dear friend</strong><i></i><i></i></div></div>
+            <div class="post-back-bottom">Seoul, Korea <span>✳</span></div>
+          </div>
+        </div>
+        <div class="post-preview-bottom"><span>Illustrated series · Seoul</span><button type="button" id="flip-card">Flip card ↻</button></div>
+      </div>
+      <div class="post-controls">
+        <div class="post-control-heading"><span class="eyebrow">01 / Choose a scene</span><button type="button" id="surprise">Surprise me ↗</button></div>
+        <div class="scene-picker" aria-label="Choose an illustrated scene">
+          <button type="button" data-scene="0" aria-pressed="true"><img src="assets/seoul-bukchon.jpg" alt=""><span>Bukchon</span></button>
+          <button type="button" data-scene="1" aria-pressed="false"><img src="assets/seoul-han-river.jpg" alt=""><span>Han River</span></button>
+          <button type="button" data-scene="2" aria-pressed="false"><img src="assets/seoul-euljiro.jpg" alt=""><span>Euljiro</span></button>
+        </div>
+        <div class="post-control-heading"><span class="eyebrow">02 / Write a note</span></div>
+        <label for="recipient">To</label>
+        <input id="recipient" maxlength="36" value="Dear friend" autocomplete="off">
+        <label for="message">Message <small id="message-count"></small></label>
+        <textarea id="message" maxlength="180" rows="4">A little hello from Seoul!</textarea>
+        <button class="post-save" type="button" id="save-card">Save postcard ↗</button>
+        <p class="post-help">Saves both sides as one PNG. Your note stays in this browser.</p>
+        <p class="visually-hidden" id="post-status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+  <footer class="portfolio-footer">
+    <div class="portfolio-footer__links"><span class="portfolio-footer__name">© Christina Wang</span><nav aria-label="Footer navigation"><a href="work.html">Work</a><a href="resume.html">Resume</a><a href="journey.html">Journey</a><a href="lab.html">Design lab</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div>
+    <img class="portfolio-footer__art" src="assets/coastal-footer.png" width="2172" height="724" alt="" loading="lazy">
+  </footer>
+</body>
+</html>

@@ -133,10 +133,6 @@
         <div><h3>Color in motion</h3><p>Navy provides a stable base. Teal and the transition between them bring energy to larger applications, while pale surfaces support legibility.</p></div>
         <div><h3>Consistent hierarchy</h3><p>The mark retains its proportions across applications. The website organizes Korean and English content with a clear hierarchy for navigation, headings and supporting text.</p></div>
       </div>
-      <div class="ar-type-study" aria-label="Bilingual hierarchy study">
-        <div><span class="ar-kicker">Latin / Headline study</span><strong>Healing motion.</strong><small>Supporting copy follows the headline.</small></div>
-        <div><span class="ar-kicker">Korean / Headline study</span><strong lang="ko">움직임을 치유하고</strong><small lang="ko">움직임의 회복을 위한 디자인</small></div>
-      </div>
     </section>
     <section class="ar-section" id="ar-web">
       <div class="ar-section-head"><h2>Website art direction</h2><span class="ar-num ar-kicker">04 / Digital</span></div>

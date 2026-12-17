@@ -55,49 +55,6 @@ const PROJECTS = [
     ]
   },
   {
-    "id": "arthregen-digital",
-    "title": "ArthRegen Digital",
-    "category": "Digital",
-    "discipline": "Web design · Digital identity",
-    "context": "Brand application",
-    "cover": "image",
-    "image": "assets/arth-hero.jpg",
-    "alt": "ArthRegen motion-led website imagery",
-    "summary": "A digital expression of the ArthRegen identity.",
-    "description": "A digital expression of the ArthRegen identity.",
-    "why": "A research-led brand needs a clear way to introduce its work to different audiences.",
-    "how": "Motion imagery introduces the identity, while a structured page system organizes research and company information. A bilingual type hierarchy supports both Korean and English.",
-    "role": "Digital design and art direction",
-    "gallery": [
-      [
-        "arth-hero-2.jpg",
-        "Secondary website imagery"
-      ],
-      [
-        "arth-stationery.jpg",
-        "Identity in print"
-      ]
-    ],
-    "link": "https://www.arthregen.co.kr/",
-    "linkLabel": "Visit ArthRegen",
-    "group": "arthregen",
-    "deliverables": [
-      "Website art direction",
-      "Bilingual page hierarchy",
-      "Motion-led imagery"
-    ],
-    "decisions": [
-      [
-        "Motion imagery",
-        "Use movement-led imagery to introduce the brand’s focus on restoring motion."
-      ],
-      [
-        "Page hierarchy",
-        "Organize research and company information in a consistent bilingual structure."
-      ]
-    ]
-  },
-  {
     "id": "alice",
     "title": "Alice’s Adventures in Wonderland",
     "category": "Digital",

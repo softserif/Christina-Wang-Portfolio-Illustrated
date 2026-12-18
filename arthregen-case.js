@@ -5,9 +5,9 @@
   if (!root) return;
   // The published artwork scripts run first and supply the original guide pages.
   const homepage = root.querySelector('.website-capture img')?.src;
-  const guide = [...root.querySelectorAll('.guide-pages img')].map(img => img.src);
-  const guideTitles = ['Identity concept', 'Logo variations', 'Color palette', 'Website application', 'Print application'];
-  if (!homepage || guide.length !== 5) return;
+  const guide = window.arthregenGuidelines || [];
+  const guideTitles = ['Identity concept', 'Typography', 'Logo variations', 'Color palette', 'Website application', 'Merch design'];
+  if (!homepage || guide.length !== 6) return;
   const style = document.createElement('style');
   style.textContent = `
     .ar-case {--ar-ink:#1d2252;--ar-teal:#2cb1a3;--ar-mist:#e2e7f0;--ar-line:rgba(29,34,82,.22);color:var(--ar-ink)}

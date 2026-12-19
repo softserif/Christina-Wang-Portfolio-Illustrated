@@ -130,13 +130,13 @@ const PROJECTS = [
     "id": "alice-book",
     "title": "Alice’s Adventures in Wonderland — Book Design",
     "category": "Editorial",
-    "discipline": "Book design · Typography",
-    "context": "Physical book",
+    "discipline": "Book design · Typography · Digital storytelling",
+    "context": "Physical book · Two digital editions",
     "cover": "image",
     "image": "assets/alice-book-cover.jpg",
     "alt": "Navy cloth cover of Alice’s Adventures in Wonderland",
-    "summary": "An experimental typographic interpretation of Lewis Carroll’s story in a physical book.",
-    "description": "An experimental typographic interpretation of Lewis Carroll’s story in a physical book.",
+    "summary": "A typographic interpretation of Lewis Carroll’s story, centered on a physical book and extended through two interactive digital editions.",
+    "description": "A typographic interpretation of Lewis Carroll’s story, centered on a physical book and extended through two interactive digital editions.",
     "why": "The book uses typography and the physical act of turning pages to express the story’s changes in scale, movement and rhythm.",
     "how": "Striped numerals, graphic paths, cutout letterforms and shifting text compositions form a cohesive visual language across the cover, chapter openings and interior pages.",
     "role": "Editorial design and typography",
@@ -155,7 +155,12 @@ const PROJECTS = [
       ]
     ],
     "link": "alice-book.html",
-    "linkLabel": "View the complete book flip-through"
+    "linkLabel": "View the complete book flip-through",
+    "collection": true,
+    "deliverables": [
+      "Original physical book and photographic flip-through",
+      "Two interactive digital editions with AI-assisted illustrations"
+    ]
   },
   {
     "id": "alice",
@@ -200,7 +205,8 @@ const PROJECTS = [
         "Monochrome scenes leave room for the color cue to stand out across the sequence."
       ]
     ],
-    "shotRatio": "720 / 432"
+    "shotRatio": "720 / 432",
+    "group": "alice-book"
   },
   {
     "id": "alice-illustrated",
@@ -245,7 +251,8 @@ const PROJECTS = [
         "A red object on each plate invites the reader to continue."
       ]
     ],
-    "shotRatio": "720 / 432"
+    "shotRatio": "720 / 432",
+    "group": "alice-book"
   },
   {
     "id": "tideglass",
@@ -301,7 +308,8 @@ const PROJECTS = [
         "Distinct silhouettes",
         "Character studies use separate palettes and equipment to distinguish the cast."
       ]
-    ]
+    ],
+    "hidden": true
   },
   {
     "id": "ascii-bloom",

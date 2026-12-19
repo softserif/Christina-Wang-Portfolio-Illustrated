@@ -10,7 +10,7 @@
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=14">
   <link rel="stylesheet" href="editorial.css?v=14">
-  <script src="guidelines.js?v=16" defer></script><script src="projects.js?v=32" defer></script><script src="site.js?v=33" defer></script>
+  <script src="guidelines.js?v=16" defer></script><script src="projects.js?v=34" defer></script><script src="site.js?v=34" defer></script>
 <link rel="stylesheet" href="guidelines.css?v=16"><link rel="stylesheet" href="recruiter.css?v=15">
   <script src="arthregen-artwork.js?v=1" defer></script>
   <script src="arthregen-homepage.js?v=1" defer></script>
@@ -31,6 +31,9 @@
     .corsair-gallery .gallery-item:last-child { grid-column:1 / -1; }
     .corsair-gallery .gallery-item img { max-height:none; }
     .corsair-gallery .gallery-item > span { line-height:1.5; }
+    .alice-editions .collection-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .alice-editions .edition-intro { max-width: 680px; margin: 0 0 24px; line-height: 1.65; }
+    @media (max-width: 650px) { .alice-editions .collection-grid { grid-template-columns: 1fr; } }
     .alice-flipthrough { margin: 0 0 28px; }
     @media (min-width: 900px) { .alice-flipthrough { max-width: 720px; margin-inline: auto; } }
     .alice-flipthrough img { display: block; width: 100%; height: auto; object-fit: contain; }

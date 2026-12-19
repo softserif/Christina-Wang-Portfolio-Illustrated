@@ -15,7 +15,7 @@ function artwork(project, eager = false, workCard = false) {
   if (project.id === 'arthregen') {
     return `<div class="artwork brand-composition"><div class="brand-mark-panel"><img src="assets/arthregen-mark.svg" alt="ArthRegen logo"></div><div class="brand-application"><img src="${project.image}" alt="${escapeHTML(project.alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'}></div></div>`;
   }
-  if (project.collection) {
+  if (project.collection && project.id !== 'alice-book') {
     const works = PROJECTS.filter(p => p.group === project.id);
     return `<div class="artwork collection-art" role="img" aria-label="Softserif collection of three interactive artworks"><div class="collection-tiles">${works.map(p => `<div class="collection-tile"><img src="${p.image}" alt="" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'}><span>${escapeHTML(p.title)}</span></div>`).join('')}</div></div>`;
   }
@@ -41,7 +41,7 @@ function renderHome() {
   const count = document.querySelector('#result-count');
   const filters = [...document.querySelectorAll('[data-filter]')];
   const views = [...document.querySelectorAll('[data-view]')];
-  const topLevel = PROJECTS.filter(p => !p.group).sort((a,b) => projectRank(a) - projectRank(b));
+  const topLevel = PROJECTS.filter(p => !p.group && !p.hidden).sort((a,b) => projectRank(a) - projectRank(b));
   const featured = topLevel.slice(0, 3);
   function card(p, index, showcase = false) {
     const credit = p.id === 'corsair-cookie' ? 'Original 2D design · AI-assisted 3D cover' : ['alice','alice-illustrated'].includes(p.id) ? 'AI-assisted illustrations' : '';
@@ -55,7 +55,7 @@ function renderHome() {
   }
   if (featuredGrid) featuredGrid.innerHTML = featured.map((p,i) => card(p,i,true)).join('');
   function filter(category) {
-    const list = topLevel.filter(p => category === 'All' || p.category === category);
+    const list = topLevel.filter(p => category === 'All' || p.category === category || PROJECTS.some(child => child.group === p.id && child.category === category));
     grid.innerHTML = list.map(p => card(p, topLevel.indexOf(p))).join('');
     count.textContent = number(list.length) + (list.length === 1 ? ' project' : ' projects');
     filters.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === category)));
@@ -82,7 +82,7 @@ function renderProject() {
     return;
   }
   const p = PROJECTS[index];
-  const topLevel = PROJECTS.filter(item => !item.group).sort((a,b) => projectRank(a) - projectRank(b));
+  const topLevel = PROJECTS.filter(item => !item.group && !item.hidden).sort((a,b) => projectRank(a) - projectRank(b));
   const next = p.group ? PROJECTS.find(item => item.id === p.group) : topLevel[(topLevel.indexOf(p) + 1) % topLevel.length];
   const children = PROJECTS.filter(item => item.group === p.id);
   document.title = `${p.title} — Christina Wang`;
@@ -93,7 +93,7 @@ function renderProject() {
   const comparison = compare ? `<section class="corsair-comparison" aria-label="Original design and stylized 3D comparison">${gallery.slice(0,2).map((g,i)=>`<figure class="corsair-panel"><button type="button" class="corsair-image" data-gallery="${i}" aria-label="Enlarge ${escapeHTML(g.alt)}"><img src="${g.src}" alt="${escapeHTML(g.alt)}" width="${i === 0 ? 2048 : 1254}" height="${i === 0 ? 2048 : 1254}" ${i === 0 ? 'fetchpriority="high"' : ''} decoding="async"></button><figcaption><strong>${i === 0 ? 'Original 2D character design' : 'Stylized 3D visualization'}</strong><span>${i === 0 ? 'Design &amp; illustration by Christina Wang' : 'AI-assisted visualization based on the original design'}</span></figcaption></figure>`).join('')}</section>` : '';
 
   root.innerHTML = `
-    <div class="case-top"><a class="back-link" href="${p.group ? 'project.html?id=' + p.group : 'work.html'}">${p.group ? escapeHTML(PROJECTS.find(item => item.id === p.group).title) + ' case' : 'All work'}</a><span class="eyebrow">${p.group ? 'Related project / ' + escapeHTML(PROJECTS.find(item => item.id === p.group).title) : 'Project ' + number(topLevel.indexOf(p) + 1) + ' / ' + number(topLevel.length)}</span></div>
+    <div class="case-top"><a class="back-link" href="${p.group ? 'project.html?id=' + p.group : 'work.html'}">${p.group ? escapeHTML(PROJECTS.find(item => item.id === p.group).title) + ' case' : 'All work'}</a><span class="eyebrow">${p.hidden ? 'Archived project' : p.group ? 'Related project / ' + escapeHTML(PROJECTS.find(item => item.id === p.group).title) : 'Project ' + number(topLevel.indexOf(p) + 1) + ' / ' + number(topLevel.length)}</span></div>
     <header class="case-heading"><p class="eyebrow">${escapeHTML(p.category)}</p><h1>${escapeHTML(p.title)}<span class="name-dot">.</span></h1>
       <div class="case-summary"><p>${escapeHTML(p.summary)}</p></div>
       <div class="case-facts" aria-label="Project at a glance"><div><span class="eyebrow">Practice</span><p>${escapeHTML(p.discipline)}</p></div><div><span class="eyebrow">My role</span><p>${escapeHTML(p.role)}</p></div><div><span class="eyebrow">Context</span><p>${escapeHTML(p.context)}</p></div></div>
@@ -108,10 +108,10 @@ function renderProject() {
       ${p.github ? `<a class="text-link" href="${p.github}" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>` : ''}
       ${p.link ? `<a class="text-link" href="${p.link}" target="_blank" rel="noopener noreferrer">${escapeHTML(p.linkLabel)} ↗</a>` : ''}</div></div></section>
     ${p.id === 'arthregen' && children.length ? `<section class="application-section"><div class="section-line"><h2>Digital application</h2><span>Web design</span></div><div class="application-layout"><img src="${children[0].image}" alt="${escapeHTML(children[0].alt)}"><div><h3>ArthRegen Digital</h3><p>${escapeHTML(children[0].how)}</p><a class="text-link" href="project.html?id=${children[0].id}">Explore digital application ↗</a></div></div></section>` : ''}
-    ${p.collection && children.length ? `<section class="collection-section"><div class="section-line"><h2>Collection</h2><span>${number(children.length)} experiences</span></div><div class="collection-grid">${children.map(child => `<article><a href="project.html?id=${child.id}">${artwork(child)}<h3>${escapeHTML(child.title)}</h3><p>${escapeHTML(child.summary)}</p></a><a class="quick-link" href="${child.demo}" target="_blank" rel="noopener noreferrer">Open experience ↗</a></article>`).join('')}</div></section>` : ''}
     ${p.guidelines ? window.arthGuidelines() : ''}
-    ${galleryItems.length ? `<section class="case-gallery${compare ? ' corsair-gallery' : ''}"><div class="section-line"><h2>${compare ? 'Gameplay concept' : 'Project gallery'}</h2>${compare ? '' : `<span>${number(galleryItems.length)} images</span>`}</div><div class="gallery-grid">${galleryItems.map((g,i)=>`<button class="gallery-item" type="button" data-gallery="${i+galleryStart}" aria-label="Enlarge ${escapeHTML(g.alt)}"><img src="${g.src}" alt="${escapeHTML(g.alt)}" loading="lazy"><span>${compare ? '' : number(i+1) + ' / '}${escapeHTML(g.alt)}</span></button>`).join('')}</div></section>` : ''}
-    <div class="next-project"><span class="eyebrow">Next project</span><a href="project.html?id=${next.id}"><span>${escapeHTML(next.title)}</span><span class="view-label">View project</span></a></div>`;
+    ${galleryItems.length ? `<section class="case-gallery${compare ? ' corsair-gallery' : ''}"><div class="section-line"><h2>${compare ? 'Gameplay concept' : p.id === 'alice-book' ? 'Book design details' : 'Project gallery'}</h2>${compare ? '' : `<span>${number(galleryItems.length)} images</span>`}</div><div class="gallery-grid">${galleryItems.map((g,i)=>`<button class="gallery-item" type="button" data-gallery="${i+galleryStart}" aria-label="Enlarge ${escapeHTML(g.alt)}"><img src="${g.src}" alt="${escapeHTML(g.alt)}" loading="lazy"><span>${compare ? '' : number(i+1) + ' / '}${escapeHTML(g.alt)}</span></button>`).join('')}</div></section>` : ''}
+    ${p.collection && children.length ? `<section class="collection-section${p.id === 'alice-book' ? ' alice-editions' : ''}"><div class="section-line"><h2>${p.id === 'alice-book' ? 'Digital extensions' : 'Collection'}</h2><span>${number(children.length)} experiences</span></div>${p.id === 'alice-book' ? '<p class="edition-intro">Two companion reading experiences explore how the same story can become interactive through illustration, color cues and digital navigation. The illustrations in these editions are AI-assisted.</p>' : ''}<div class="collection-grid">${children.map(child => `<article><a href="project.html?id=${child.id}">${artwork(child)}<h3>${escapeHTML(p.id === 'alice-book' ? (child.id === 'alice' ? 'Monochrome interactive edition' : 'Vintage storybook edition') : child.title)}</h3><p>${escapeHTML(child.summary)}</p></a><a class="quick-link" href="${child.demo}" target="_blank" rel="noopener noreferrer">Open experience ↗</a></article>`).join('')}</div></section>` : ''}
+    <div class="next-project"><span class="eyebrow">${p.group ? 'Return to main project' : 'Next project'}</span><a href="project.html?id=${next.id}"><span>${escapeHTML(next.title)}</span><span class="view-label">View project</span></a></div>`;
   if (!gallery.length) return;
   const dialog = document.createElement('dialog');
   dialog.className = 'lightbox';

@@ -10,15 +10,22 @@
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=14">
   <link rel="stylesheet" href="editorial.css?v=14">
-  <script src="guidelines.js?v=16" defer></script><script src="projects.js?v=21" defer></script><script src="site.js?v=21" defer></script>
+  <script src="guidelines.js?v=16" defer></script><script src="projects.js?v=23" defer></script><script src="site.js?v=23" defer></script>
 <link rel="stylesheet" href="guidelines.css?v=16"><link rel="stylesheet" href="recruiter.css?v=15">
   <script src="arthregen-artwork.js?v=1" defer></script>
   <script src="arthregen-homepage.js?v=1" defer></script>
   <script src="arthregen-guidelines.js?v=1" defer></script>
   <script src="arthregen-case.js?v=5" defer></script>
   <style>
-    .corsair-cover .artwork { max-width: 760px; aspect-ratio: 1; max-height: none; margin-inline: auto; }
-    .corsair-credit { max-width:760px; margin:12px auto 0; font-size:14px; line-height:1.5; }
+    .corsair-comparison { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(14px,2.25vw,36px); align-items:start; }
+    .corsair-panel { margin:0; min-width:0; }
+    .corsair-image { display:block; padding:0; width:100%; aspect-ratio:1; border:0; background:#fff; cursor:zoom-in; }
+    .corsair-image img { display:block; width:100%; height:100%; object-fit:contain; }
+    .corsair-image:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+    .corsair-panel figcaption { display:flex; flex-direction:column; gap:4px; margin:12px 0 0; line-height:1.45; }
+    .corsair-panel figcaption strong { font-size:clamp(16px,1.4vw,21px); }
+    .corsair-panel figcaption span { font-size:14px; color:var(--muted); }
+    @media(max-width:600px) { .corsair-comparison { grid-template-columns:1fr; gap:24px; } }
     .corsair-gallery .gallery-grid { align-items:start; }
     .corsair-gallery .gallery-item:last-child { grid-column:1 / -1; }
     .corsair-gallery .gallery-item img { max-height:none; }

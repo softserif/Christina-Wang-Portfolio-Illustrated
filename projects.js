@@ -12,7 +12,7 @@ const PROJECTS = [
     "summary": "An original pirate character concept inspired by Pirate Cookie, with a playful silhouette and a story about the freedom to choose one's own course.",
     "description": "An independent character design and visual development project inspired by Cookie Run.",
     "why": "I was inspired by Pirate Cookie and the maritime adventures of Cookie Run. I wanted to interpret the familiar pirate archetype through a younger, more agile and free-spirited character. Rather than pursuing treasure, she is driven by curiosity and the possibility of discovering uncharted waters.",
-    "how": "I designed and illustrated the original 2D character, using an oversized golden ponytail, emerald-green twin blades, a skull-print neckerchief and a compass buckle. The simple shapes and asymmetrical movement create a recognizable silhouette. The original design is the foundation for subsequent AI-assisted explorations of stylized 3D, cinematic live action and a hypothetical gameplay presentation.",
+    "how": "I designed and illustrated the original 2D character, using an oversized golden ponytail, emerald-green twin blades, a skull-print neckerchief and a compass buckle. The simple shapes and asymmetrical movement create a recognizable silhouette. The original design is the foundation for subsequent AI-assisted explorations of stylized 3D and a hypothetical gameplay presentation.",
     "role": "Original character design and 2D illustration by Christina Wang",
     "lore": [
       [
@@ -52,12 +52,12 @@ const PROJECTS = [
     ],
     "gallery": [
       [
-        "corsair-3d.png",
-        "Stylized 3D character visualization · AI-assisted"
+        "corsair-original.webp",
+        "Original 2D character design and illustration · Christina Wang"
       ],
       [
-        "corsair-live-action.png",
-        "Live-action character interpretation · AI-assisted"
+        "corsair-3d.png",
+        "Stylized 3D character visualization · AI-assisted"
       ],
       [
         "corsair-game-concept.png",
@@ -68,10 +68,9 @@ const PROJECTS = [
       "Original 2D character illustration",
       "Character profile and unofficial lore",
       "AI-assisted 3D visualization",
-      "AI-assisted cinematic interpretation",
       "AI-assisted gameplay concept mockup"
     ],
-    "note": "Independent, unofficial fan-made concept inspired by Cookie Run. Not affiliated with or endorsed by Devsisters. The original 2D character design and illustration are by Christina Wang; the later 3D-style, live-action and gameplay concept images are AI-assisted visualizations. All character lore and proposed gameplay are fictional fan concepts, not official game content."
+    "note": "Independent, unofficial fan-made concept inspired by Cookie Run. Not affiliated with or endorsed by Devsisters. The original 2D character design and illustration are by Christina Wang; the 3D-style and gameplay concept images are AI-assisted visualizations. All character lore and proposed gameplay are fictional fan concepts, not official game content."
   },
   {
     "id": "arthregen",

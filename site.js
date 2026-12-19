@@ -86,12 +86,16 @@ function renderProject() {
   const children = PROJECTS.filter(item => item.group === p.id);
   document.title = `${p.title} — Christina Wang`;
   const gallery = p.gallery.map(([file, alt]) => ({src: 'assets/' + file, alt}));
+  const compare = p.id === 'corsair-cookie';
+  const galleryStart = compare ? 2 : 0;
+  const galleryItems = gallery.slice(galleryStart);
+  const comparison = compare ? `<section class="corsair-comparison" aria-label="Original design and stylized 3D comparison">${gallery.slice(0,2).map((g,i)=>`<figure class="corsair-panel"><button type="button" class="corsair-image" data-gallery="${i}" aria-label="Enlarge ${escapeHTML(g.alt)}"><img src="${g.src}" alt="${escapeHTML(g.alt)}" width="${i === 0 ? 2048 : 1254}" height="${i === 0 ? 2048 : 1254}" ${i === 0 ? 'fetchpriority="high"' : ''} decoding="async"></button><figcaption><strong>${i === 0 ? 'Original 2D character design' : 'Stylized 3D visualization'}</strong><span>${i === 0 ? 'Design &amp; illustration by Christina Wang' : 'AI-assisted visualization based on the original design'}</span></figcaption></figure>`).join('')}</section>` : '';
+
   root.innerHTML = `
     <div class="case-top"><a class="back-link" href="${p.group ? 'project.html?id=' + p.group : 'work.html'}">${p.group ? escapeHTML(PROJECTS.find(item => item.id === p.group).title) + ' case' : 'All work'}</a><span class="eyebrow">${p.group ? 'Related project / ' + escapeHTML(PROJECTS.find(item => item.id === p.group).title) : 'Project ' + number(topLevel.indexOf(p) + 1) + ' / ' + number(topLevel.length)}</span></div>
     <header class="case-heading"><p class="eyebrow">${escapeHTML(p.category)}</p><h1>${escapeHTML(p.title)}<span class="name-dot">.</span></h1>
       <div class="case-summary"><p>${escapeHTML(p.summary)}</p><span>${escapeHTML(p.discipline)}</span></div></header>
-    <div class="case-cover${p.id === 'corsair-cookie' ? ' corsair-cover' : ''}">${artwork(p, true)}</div>
-    ${p.id === 'corsair-cookie' ? '<p class="corsair-credit"><strong>Original 2D character design &amp; illustration</strong> — Christina Wang</p>' : ''}
+    ${compare ? comparison : `<div class="case-cover">${artwork(p, true)}</div>`}
     <section class="case-story"><div class="case-facts"><div><span class="eyebrow">Practice</span><p>${escapeHTML(p.discipline)}</p></div><div><span class="eyebrow">Role</span><p>${escapeHTML(p.role)}</p></div><div><span class="eyebrow">Context</span><p>${escapeHTML(p.context)}</p></div></div>
       <div class="case-description"><h2>Design challenge</h2><p>${escapeHTML(p.why)}</p>
       <div class="process-note"><h3>Design approach</h3><p>${escapeHTML(p.how)}</p></div>
@@ -105,7 +109,7 @@ function renderProject() {
     ${p.id === 'arthregen' && children.length ? `<section class="application-section"><div class="section-line"><h2>Digital application</h2><span>Web design</span></div><div class="application-layout"><img src="${children[0].image}" alt="${escapeHTML(children[0].alt)}"><div><h3>ArthRegen Digital</h3><p>${escapeHTML(children[0].how)}</p><a class="text-link" href="project.html?id=${children[0].id}">Explore digital application ↗</a></div></div></section>` : ''}
     ${p.collection && children.length ? `<section class="collection-section"><div class="section-line"><h2>Collection</h2><span>${number(children.length)} experiences</span></div><div class="collection-grid">${children.map(child => `<article><a href="project.html?id=${child.id}">${artwork(child)}<h3>${escapeHTML(child.title)}</h3><p>${escapeHTML(child.summary)}</p></a><a class="quick-link" href="${child.demo}" target="_blank" rel="noopener noreferrer">Open experience ↗</a></article>`).join('')}</div></section>` : ''}
     ${p.guidelines ? window.arthGuidelines() : ''}
-    ${gallery.length ? `<section class="case-gallery${p.id === 'corsair-cookie' ? ' corsair-gallery' : ''}"><div class="section-line"><h2>${p.id === 'corsair-cookie' ? 'AI-assisted visual development' : 'Project gallery'}</h2><span>${number(gallery.length)} images</span></div><div class="gallery-grid">${gallery.map((g,i)=>`<button class="gallery-item" type="button" data-gallery="${i}" aria-label="Enlarge ${escapeHTML(g.alt)}"><img src="${g.src}" alt="${escapeHTML(g.alt)}" loading="lazy"><span>${number(i+1)} / ${escapeHTML(g.alt)}</span></button>`).join('')}</div></section>` : ''}
+    ${galleryItems.length ? `<section class="case-gallery${compare ? ' corsair-gallery' : ''}"><div class="section-line"><h2>${compare ? 'Gameplay concept' : 'Project gallery'}</h2>${compare ? '' : `<span>${number(galleryItems.length)} images</span>`}</div><div class="gallery-grid">${galleryItems.map((g,i)=>`<button class="gallery-item" type="button" data-gallery="${i+galleryStart}" aria-label="Enlarge ${escapeHTML(g.alt)}"><img src="${g.src}" alt="${escapeHTML(g.alt)}" loading="lazy"><span>${compare ? '' : number(i+1) + ' / '}${escapeHTML(g.alt)}</span></button>`).join('')}</div></section>` : ''}
     <div class="next-project"><span class="eyebrow">Next project</span><a href="project.html?id=${next.id}"><span>${escapeHTML(next.title)}</span><span class="view-label">View project</span></a></div>`;
   if (!gallery.length) return;
   const dialog = document.createElement('dialog');

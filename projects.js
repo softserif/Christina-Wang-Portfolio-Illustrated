@@ -55,6 +55,37 @@ const PROJECTS = [
     ]
   },
   {
+    "id": "alice-book",
+    "title": "Alice’s Adventures in Wonderland — Book Design",
+    "category": "Editorial",
+    "discipline": "Book design · Typography",
+    "context": "Physical book",
+    "cover": "image",
+    "image": "assets/alice-book-cover.jpg",
+    "alt": "Navy cloth cover of Alice’s Adventures in Wonderland",
+    "summary": "An experimental typographic interpretation of Lewis Carroll’s story in a physical book.",
+    "description": "An experimental typographic interpretation of Lewis Carroll’s story in a physical book.",
+    "why": "The book uses typography and the physical act of turning pages to express the story’s changes in scale, movement and rhythm.",
+    "how": "Striped numerals, graphic paths, cutout letterforms and shifting text compositions form a cohesive visual language across the cover, chapter openings and interior pages.",
+    "role": "Editorial design and typography",
+    "gallery": [
+      [
+        "alice-book-chapter.jpg",
+        "Chapter opening"
+      ],
+      [
+        "alice-book-typography.jpg",
+        "Expressive text layout"
+      ],
+      [
+        "alice-book-ending.jpg",
+        "Final spread"
+      ]
+    ],
+    "link": "alice-book.html",
+    "linkLabel": "View the complete book flip-through"
+  },
+  {
     "id": "alice",
     "title": "Alice’s Adventures in Wonderland",
     "category": "Digital",

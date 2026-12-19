@@ -44,12 +44,13 @@ function renderHome() {
   const topLevel = PROJECTS.filter(p => !p.group).sort((a,b) => projectRank(a) - projectRank(b));
   const featured = ['corsair-cookie','softserif','alice'].map(id => topLevel.find(p => p.id === id)).filter(Boolean);
   function card(p, index, showcase = false) {
+    const credit = p.id === 'corsair-cookie' ? 'Original 2D design · AI-assisted 3D cover' : ['alice','alice-illustrated'].includes(p.id) ? 'AI-assisted illustrations' : '';
     return `<article class="project-card ${showcase ? 'showcase-card' : ''}" data-category="${escapeHTML(p.category)}">
       <a href="project.html?id=${encodeURIComponent(p.id)}" aria-label="View ${escapeHTML(p.title)}">
         ${artwork(p, showcase && index === 0, true)}
         <div class="card-caption"><span class="list-index" aria-hidden="true">${number(index + 1)}</span>
-        <div><h3>${escapeHTML(p.title)}</h3><p>${escapeHTML(p.discipline)}</p>${showcase ? `<p class="card-summary">${escapeHTML(p.summary)}</p>` : ''}</div>
-        <span class="view-label" aria-hidden="true">View case ↗</span></div>
+        <div><p class="card-context">${escapeHTML(p.context)}</p><h3>${escapeHTML(p.title)}</h3><p>${escapeHTML(p.discipline)}</p><p class="card-summary">${escapeHTML(p.summary)}</p>${credit ? `<p class="card-credit">${escapeHTML(credit)}</p>` : ''}</div>
+        <span class="view-label" aria-hidden="true">↗</span></div>
       </a></article>`;
   }
   if (featuredGrid) featuredGrid.innerHTML = featured.map((p,i) => card(p,i,true)).join('');
@@ -66,8 +67,8 @@ function renderHome() {
   }
   filters.forEach(b => b.addEventListener('click', () => filter(b.dataset.filter)));
   views.forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
-  let view = 'list';
-  try { view = localStorage.getItem('cw-project-view') || 'list'; } catch (_) {}
+  let view = 'grid';
+  try { view = localStorage.getItem('cw-project-view') || 'grid'; } catch (_) {}
   setView(view === 'grid' ? 'grid' : 'list');
   filter('All');
 }
@@ -94,16 +95,16 @@ function renderProject() {
   root.innerHTML = `
     <div class="case-top"><a class="back-link" href="${p.group ? 'project.html?id=' + p.group : 'work.html'}">${p.group ? escapeHTML(PROJECTS.find(item => item.id === p.group).title) + ' case' : 'All work'}</a><span class="eyebrow">${p.group ? 'Related project / ' + escapeHTML(PROJECTS.find(item => item.id === p.group).title) : 'Project ' + number(topLevel.indexOf(p) + 1) + ' / ' + number(topLevel.length)}</span></div>
     <header class="case-heading"><p class="eyebrow">${escapeHTML(p.category)}</p><h1>${escapeHTML(p.title)}<span class="name-dot">.</span></h1>
-      <div class="case-summary"><p>${escapeHTML(p.summary)}</p><span>${escapeHTML(p.discipline)}</span></div></header>
+      <div class="case-summary"><p>${escapeHTML(p.summary)}</p></div>
+      <div class="case-facts" aria-label="Project at a glance"><div><span class="eyebrow">Practice</span><p>${escapeHTML(p.discipline)}</p></div><div><span class="eyebrow">My role</span><p>${escapeHTML(p.role)}</p></div><div><span class="eyebrow">Context</span><p>${escapeHTML(p.context)}</p></div></div>
+      ${p.demo ? `<a class="primary-action case-demo" href="${p.demo}" target="_blank" rel="noopener noreferrer">Open interactive experience ↗</a>` : ''}</header>
     ${compare ? comparison : `<div class="case-cover">${artwork(p, true)}</div>`}
-    <section class="case-story"><div class="case-facts"><div><span class="eyebrow">Practice</span><p>${escapeHTML(p.discipline)}</p></div><div><span class="eyebrow">Role</span><p>${escapeHTML(p.role)}</p></div><div><span class="eyebrow">Context</span><p>${escapeHTML(p.context)}</p></div></div>
-      <div class="case-description"><h2>Design challenge</h2><p>${escapeHTML(p.why)}</p>
+    <section class="case-story refined-case-story"><div class="case-description"><h2>Design challenge</h2><p>${escapeHTML(p.why)}</p>
       <div class="process-note"><h3>Design approach</h3><p>${escapeHTML(p.how)}</p></div>
       ${p.lore ? p.lore.map(([heading,detail]) => `<div class="process-note"><h3>${escapeHTML(heading)}</h3><p>${escapeHTML(detail)}</p></div>`).join('') : ''}
       ${p.decisions ? `<div class="process-note"><h3>Design decisions</h3><dl class="decision-list">${p.decisions.map(([label,detail]) => `<div><dt>${escapeHTML(label)}</dt><dd>${escapeHTML(detail)}</dd></div>`).join('')}</dl></div>` : ''}
       ${p.deliverables ? `<div class="process-note"><h3>Deliverables</h3><ul class="deliverable-list">${p.deliverables.map(d => `<li>${escapeHTML(d)}</li>`).join('')}</ul></div>` : ''}${p.note ? `<p class="note">${escapeHTML(p.note)}</p>` : ''}
       <div class="case-links">
-      ${p.demo ? `<a class="text-link" href="${p.demo}" target="_blank" rel="noopener noreferrer">${escapeHTML(p.demoLabel)} ↗</a>` : ''}
       ${p.github ? `<a class="text-link" href="${p.github}" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>` : ''}
       ${p.link ? `<a class="text-link" href="${p.link}" target="_blank" rel="noopener noreferrer">${escapeHTML(p.linkLabel)} ↗</a>` : ''}</div></div></section>
     ${p.id === 'arthregen' && children.length ? `<section class="application-section"><div class="section-line"><h2>Digital application</h2><span>Web design</span></div><div class="application-layout"><img src="${children[0].image}" alt="${escapeHTML(children[0].alt)}"><div><h3>ArthRegen Digital</h3><p>${escapeHTML(children[0].how)}</p><a class="text-link" href="project.html?id=${children[0].id}">Explore digital application ↗</a></div></div></section>` : ''}

@@ -95,6 +95,11 @@
       <div class="ar-top ar-kicker"><a href="work.html">← All work</a><span>Identity / Digital</span></div>
       <h1 class="ar-title">ArthRegen</h1>
       <p class="ar-deck">A visual identity for the idea of restored movement.</p>
+        <dl class="ar-facts ar-header-facts">
+          <div><dt>Field</dt><dd>Regenerative medicine</dd></div>
+          <div><dt>My role</dt><dd>Brand identity and digital art direction</dd></div>
+          <div><dt>Scope</dt><dd>Identity, guidelines, print and website</dd></div>
+        </dl>
     </header>
     <nav class="ar-jumps" aria-label="ArthRegen case study sections">
       <a href="#ar-guides">Guidelines</a><a href="#ar-brief">Brief</a><a href="#ar-system">Visual system</a><a href="#ar-web">Website</a>
@@ -107,13 +112,9 @@
     </section>
     <section class="ar-section" id="ar-brief">
       <div class="ar-section-head"><h2>The brief</h2><span class="ar-num ar-kicker">02 / Context</span></div>
-      <div class="ar-brief">
+      <div class="ar-brief ar-refined-brief">
         <p class="ar-lead">ArthRegen needed a visual language that could express scientific precision and the human promise of recovery across print and digital.</p>
-        <dl class="ar-facts">
-          <div><dt>Field</dt><dd>Regenerative medicine</dd></div>
-          <div><dt>Role</dt><dd>Brand identity and digital art direction</dd></div>
-          <div><dt>Scope</dt><dd>Identity, guidelines, print and website</dd></div>
-        </dl>
+
       </div>
     </section>
     <section class="ar-section" id="ar-system">

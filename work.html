@@ -20,6 +20,14 @@
 <link rel="stylesheet" href="playful-precision.css?v=1">
 <script src="playful-precision.js?v=1" defer></script>
 <link rel="stylesheet" href="portfolio-review.css?v=1">
+<style>
+  /* Compact project thumbnails on larger screens; list and detail views are unchanged. */
+  @media (min-width: 1000px) {
+    .work-page .project-grid:not(.list-view) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>
 </head>
 <body data-page="home">
 <a class="skip" href="#main">Skip to content</a>  <header class="site-header">

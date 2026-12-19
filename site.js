@@ -38,7 +38,7 @@ function artwork(project, eager = false, workCard = false) {
 
 const professionalRank = p => ({ardion:0,givo:1}[p.id] ?? 99);
 const professionalProjects = () => PROJECTS.filter(p => p.professional && !p.group && !p.hidden).sort((a,b)=>professionalRank(a)-professionalRank(b));
-const projectRank = p => ({flowerdesk:0, arthregen:1, 'alice-book':2, 'home-book':3, softserif:4, 'corsair-cookie':5}[p.id] ?? 99);
+const projectRank = p => ({arthregen:0, 'alice-book':1, flowerdesk:2, 'home-book':3, softserif:4, 'corsair-cookie':5}[p.id] ?? 99);
 
 function renderHome() {
   const grid = document.querySelector('#project-grid');

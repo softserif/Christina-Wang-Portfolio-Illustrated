@@ -33,7 +33,7 @@ function artwork(project, eager = false, workCard = false) {
   return `<div class="artwork art-${project.cover}" role="img" aria-label="${escapeHTML(project.alt)}">${content}</div>`;
 }
 
-const projectRank = p => p.id === 'flowerdesk' ? -4 : p.id === 'arthregen' ? -3 : p.id === 'corsair-cookie' ? -2 : p.id === 'softserif' ? -1 : 0;
+const projectRank = p => ({flowerdesk:0, arthregen:1, 'alice-book':2, softserif:3, 'corsair-cookie':4}[p.id] ?? 99);
 
 function renderHome() {
   const grid = document.querySelector('#project-grid');

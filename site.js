@@ -33,7 +33,7 @@ function artwork(project, eager = false, workCard = false) {
   return `<div class="artwork art-${project.cover}" role="img" aria-label="${escapeHTML(project.alt)}">${content}</div>`;
 }
 
-const projectRank = p => p.id === 'corsair-cookie' ? -2 : p.id === 'softserif' ? -1 : p.id === 'arthregen' ? 1 : 0;
+const projectRank = p => p.id === 'flowerdesk' ? -4 : p.id === 'arthregen' ? -3 : p.id === 'corsair-cookie' ? -2 : p.id === 'softserif' ? -1 : 0;
 
 function renderHome() {
   const grid = document.querySelector('#project-grid');
@@ -42,7 +42,7 @@ function renderHome() {
   const filters = [...document.querySelectorAll('[data-filter]')];
   const views = [...document.querySelectorAll('[data-view]')];
   const topLevel = PROJECTS.filter(p => !p.group).sort((a,b) => projectRank(a) - projectRank(b));
-  const featured = ['corsair-cookie','softserif','alice'].map(id => topLevel.find(p => p.id === id)).filter(Boolean);
+  const featured = topLevel.slice(0, 3);
   function card(p, index, showcase = false) {
     const credit = p.id === 'corsair-cookie' ? 'Original 2D design · AI-assisted 3D cover' : ['alice','alice-illustrated'].includes(p.id) ? 'AI-assisted illustrations' : '';
     return `<article class="project-card ${showcase ? 'showcase-card' : ''}" data-category="${escapeHTML(p.category)}">

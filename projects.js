@@ -478,18 +478,6 @@ const PROJECTS = [
         "Original Photoshop color exploration · six colorful petals"
       ],
       [
-        "flowerdesk-14091.webp",
-        "Six-petal formation · overhead view"
-      ],
-      [
-        "flowerdesk-14130.webp",
-        "Original botanical research and form-development sketch"
-      ],
-      [
-        "flowerdesk-paper-process.jpg",
-        "Paper mockups and early concept development"
-      ],
-      [
         "flowerdesk-cad-process.jpg",
         "CAD modeling and 3D-printed prototype development"
       ],
@@ -502,28 +490,8 @@ const PROJECTS = [
         "Desk and chair · side profile"
       ],
       [
-        "flowerdesk-14123.webp",
-        "Individual units · perspective view"
-      ],
-      [
         "flowerdesk-14094.webp",
         "Curved configuration · overhead view"
-      ],
-      [
-        "flowerdesk-14095.webp",
-        "Curved configuration · close-up"
-      ],
-      [
-        "flowerdesk-14097.webp",
-        "Alternate winding configuration · overhead view"
-      ],
-      [
-        "flowerdesk-14099.webp",
-        "Winding configuration · perspective view"
-      ],
-      [
-        "flowerdesk-14110.webp",
-        "Connected facing pairs · overhead view"
       ],
       [
         "flowerdesk-14111.webp",
@@ -532,10 +500,6 @@ const PROJECTS = [
       [
         "flowerdesk-14113.webp",
         "Three separate groups of two · overhead view"
-      ],
-      [
-        "flowerdesk-14114.webp",
-        "Three separate groups of two · perspective view"
       ]
     ],
     "deliverables": [

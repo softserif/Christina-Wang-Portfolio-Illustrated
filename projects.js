@@ -457,5 +457,104 @@ const PROJECTS = [
         "Each project retains its own setting, interaction patterns and atmosphere."
       ]
     ]
+  },
+  {
+    "id": "flowerdesk",
+    "title": "Flower Desk",
+    "category": "Product",
+    "discipline": "Product design · Modular furniture",
+    "context": "Educational furniture concept · 2021",
+    "cover": "image",
+    "image": "assets/flowerdesk-14089.webp",
+    "alt": "Six original wood-PLA desk and chair prototypes arranged in a flower",
+    "summary": "A flower-inspired modular desk system that encourages children to come together, collaborate and explore different ways of learning.",
+    "description": "A modular desk and chair system for younger children, inspired by the geometry of flower petals. Individual units come together in a six-petal flower or rearrange into a variety of configurations.",
+    "why": "I wanted to use the everyday classroom as a place to encourage unity and acceptance of differences. By letting children choose how their individual desks connect, the furniture makes collaboration and shared activities a more playful part of the learning environment.",
+    "how": "I studied flower petals and corn kernels, simplified their shapes into two complementary desk profiles, and explored paper mockups before modeling the furniture in Shapr3D. Wood-PLA 3D-printed scale models allowed me to visualize the pieces together as a circular flower, a winding group, linear rows and smaller facing pairs.",
+    "role": "Concept, furniture design, CAD modeling and physical prototyping · Christina Wang",
+    "gallery": [
+      [
+        "flowerdesk-14091.webp",
+        "Six-petal formation · overhead view"
+      ],
+      [
+        "flowerdesk-14130.webp",
+        "Original botanical research and form-development sketch"
+      ],
+      [
+        "flowerdesk-paper-process.jpg",
+        "Paper mockups and early concept development"
+      ],
+      [
+        "flowerdesk-cad-process.jpg",
+        "CAD modeling and 3D-printed prototype development"
+      ],
+      [
+        "flowerdesk-14118.webp",
+        "Two complementary desk profiles"
+      ],
+      [
+        "flowerdesk-14121.webp",
+        "Desk and chair · side profile"
+      ],
+      [
+        "flowerdesk-14123.webp",
+        "Individual units · perspective view"
+      ],
+      [
+        "flowerdesk-14094.webp",
+        "Curved configuration · overhead view"
+      ],
+      [
+        "flowerdesk-14095.webp",
+        "Curved configuration · close-up"
+      ],
+      [
+        "flowerdesk-14097.webp",
+        "Alternate winding configuration · overhead view"
+      ],
+      [
+        "flowerdesk-14099.webp",
+        "Winding configuration · perspective view"
+      ],
+      [
+        "flowerdesk-14110.webp",
+        "Connected facing pairs · overhead view"
+      ],
+      [
+        "flowerdesk-14111.webp",
+        "Connected facing pairs · perspective view"
+      ],
+      [
+        "flowerdesk-14113.webp",
+        "Three separate groups of two · overhead view"
+      ],
+      [
+        "flowerdesk-14114.webp",
+        "Three separate groups of two · perspective view"
+      ]
+    ],
+    "deliverables": [
+      "Botanical form research and sketches",
+      "Paper form mockups",
+      "Shapr3D CAD models",
+      "Wood-PLA 3D-printed scale models",
+      "Modular arrangement studies"
+    ],
+    "decisions": [
+      [
+        "Nature as geometry",
+        "Petals and corn kernels inspired rounded, tapered surfaces that can repeat and meet in different directions."
+      ],
+      [
+        "One module, many arrangements",
+        "Six individual workspaces form a shared flower, while smaller groups and winding rows support different activities."
+      ],
+      [
+        "Physical exploration",
+        "Scale models make the relationship between the tabletop, chair and adjoining desks visible from multiple angles."
+      ]
+    ],
+    "note": "2021 concept and scale-prototype study. Prototype dimensions: 4.25 × 4 × 2 inches. The photographed objects are scale models, not manufactured full-size classroom furniture."
   }
 ];

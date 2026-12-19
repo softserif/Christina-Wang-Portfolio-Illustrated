@@ -81,7 +81,7 @@ const PROJECTS = [
     "cover": "image",
     "image": "assets/arthregen-tote.jpg",
     "alt": "ArthRegen identity applied to a tote",
-    "summary": "A visual identity for a regenerative medicine brand.",
+    "summary": "A bilingual visual identity and digital design system for a regenerative medicine brand.",
     "description": "A visual identity for a regenerative medicine brand.",
     "why": "The identity needed to communicate precision and the human idea of restored movement in a visual language that could work across print and digital.",
     "how": "The geometric mark anchors a restrained blue-to-teal palette. Typography, gradients and applications extend the identity into a consistent bilingual design language.",
@@ -170,7 +170,7 @@ const PROJECTS = [
     "description": "An illustrated web reading experience with a single color cue in each chapter.",
     "why": "The story’s strange shifts in scale suggested a reading experience where the illustration itself guides the reader.",
     "how": "Monochrome scenes use one colored object as the link to the next chapter. Twelve plates, a cover and an ending form a continuous path through the story.",
-    "role": "Illustration, interaction design and development",
+    "role": "Art direction, AI-assisted illustration, interaction design and development",
     "gallery": [
       [
         "alice-chapter.jpg",
@@ -215,7 +215,7 @@ const PROJECTS = [
     "description": "A vintage illustrated edition of Alice’s Adventures in Wonderland.",
     "why": "The storybook edition explores how the warmth and ornament of printed books can shape a digital reading experience.",
     "how": "Cream paper, ink-like illustration and botanical frames establish the visual language. A red object on each plate becomes the next-chapter link, with a contents page for revisiting chapters.",
-    "role": "Illustration and digital design",
+    "role": "Art direction, AI-assisted illustration and digital design",
     "gallery": [
       [
         "alice-alternate-2.jpg",

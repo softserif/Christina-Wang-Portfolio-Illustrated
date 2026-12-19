@@ -55,7 +55,7 @@ function renderHome() {
       <a href="project.html?id=${encodeURIComponent(p.id)}" aria-label="View ${escapeHTML(p.title)}">
         ${artwork(p, showcase && index === 0, true)}
         <div class="card-caption"><span class="list-index" aria-hidden="true">${number(index + 1)}</span>
-        <div><p class="card-context">${escapeHTML(p.context)}</p><h3>${escapeHTML(p.title)}</h3><p>${escapeHTML(p.discipline)}</p><p class="card-summary">${escapeHTML(p.summary)}</p>${credit ? `<p class="card-credit">${escapeHTML(credit)}</p>` : ''}</div>
+        <div><p class="card-context">${escapeHTML(p.context)}</p><h3>${escapeHTML(p.title)}</h3><p>${escapeHTML(p.discipline)}</p><p class="card-summary">${escapeHTML(p.summary)}</p>${credit ? `<p class="card-credit">${escapeHTML(credit)}</p>` : ''}<span class="row-link" aria-hidden="true">View project <span>↗</span></span></div>
         <span class="view-label" aria-hidden="true">↗</span></div>
       </a></article>`;
   }
@@ -71,12 +71,12 @@ function renderHome() {
     grid.classList.toggle('list-view', view === 'list');
     if (professionalGrid) professionalGrid.classList.toggle('list-view', view === 'list');
     views.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
-    try { localStorage.setItem('cw-project-view', view); } catch (_) {}
+    try { localStorage.setItem('cw-work-layout-v2', view); } catch (_) {}
   }
   filters.forEach(b => b.addEventListener('click', () => filter(b.dataset.filter)));
   views.forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
-  let view = 'grid';
-  try { view = localStorage.getItem('cw-project-view') || 'grid'; } catch (_) {}
+  let view = 'list';
+  try { view = localStorage.getItem('cw-work-layout-v2') || 'list'; } catch (_) {}
   setView(view === 'grid' ? 'grid' : 'list');
   filter('All');
 }

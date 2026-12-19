@@ -128,7 +128,7 @@ const PROJECTS = [
   },
   {
     "id": "alice-book",
-    "title": "Alice’s Adventures in Wonderland — Book Design",
+    "title": "Alice’s Adventures in Wonderland",
     "category": "Editorial",
     "discipline": "Book design · Typography · Digital storytelling",
     "context": "Physical book · Two digital editions",
@@ -164,7 +164,7 @@ const PROJECTS = [
   },
   {
     "id": "alice",
-    "title": "Alice’s Adventures in Wonderland",
+    "title": "Alice’s Adventures in Wonderland — Interactive Edition",
     "category": "Digital",
     "discipline": "Illustration · Interactive storytelling",
     "context": "Independent project",

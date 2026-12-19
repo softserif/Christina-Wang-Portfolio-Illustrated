@@ -33,7 +33,7 @@ function artwork(project, eager = false, workCard = false) {
   return `<div class="artwork art-${project.cover}" role="img" aria-label="${escapeHTML(project.alt)}">${content}</div>`;
 }
 
-const projectRank = p => ({flowerdesk:0, arthregen:1, 'alice-book':2, softserif:3, 'corsair-cookie':4}[p.id] ?? 99);
+const projectRank = p => ({flowerdesk:0, arthregen:1, 'alice-book':2, 'home-book':3, softserif:4, 'corsair-cookie':5}[p.id] ?? 99);
 
 function renderHome() {
   const grid = document.querySelector('#project-grid');
@@ -94,7 +94,7 @@ function renderProject() {
 
   root.innerHTML = `
     <div class="case-top"><a class="back-link" href="${p.group ? 'project.html?id=' + p.group : 'work.html'}">${p.group ? escapeHTML(PROJECTS.find(item => item.id === p.group).title) + ' case' : 'All work'}</a><span class="eyebrow">${p.hidden ? 'Archived project' : p.group ? 'Related project / ' + escapeHTML(PROJECTS.find(item => item.id === p.group).title) : 'Project ' + number(topLevel.indexOf(p) + 1) + ' / ' + number(topLevel.length)}</span></div>
-    <header class="case-heading"><p class="eyebrow">${escapeHTML(p.category)}</p><h1>${escapeHTML(p.title)}<span class="name-dot">.</span></h1>
+    <header class="case-heading"><p class="eyebrow">${escapeHTML(p.category)}</p><h1>${escapeHTML(p.title.endsWith('.') ? p.title.slice(0,-1) : p.title)}<span class="name-dot">.</span></h1>
       <div class="case-summary"><p>${escapeHTML(p.summary)}</p></div>
       <div class="case-facts" aria-label="Project at a glance"><div><span class="eyebrow">Practice</span><p>${escapeHTML(p.discipline)}</p></div><div><span class="eyebrow">My role</span><p>${escapeHTML(p.role)}</p></div><div><span class="eyebrow">Context</span><p>${escapeHTML(p.context)}</p></div></div>
       ${p.demo ? `<a class="primary-action case-demo" href="${p.demo}" target="_blank" rel="noopener noreferrer">Open interactive experience ↗</a>` : ''}</header>
@@ -109,7 +109,7 @@ function renderProject() {
       ${p.link ? `<a class="text-link" href="${p.link}" target="_blank" rel="noopener noreferrer">${escapeHTML(p.linkLabel)} ↗</a>` : ''}</div></div></section>
     ${p.id === 'arthregen' && children.length ? `<section class="application-section"><div class="section-line"><h2>Digital application</h2><span>Web design</span></div><div class="application-layout"><img src="${children[0].image}" alt="${escapeHTML(children[0].alt)}"><div><h3>ArthRegen Digital</h3><p>${escapeHTML(children[0].how)}</p><a class="text-link" href="project.html?id=${children[0].id}">Explore digital application ↗</a></div></div></section>` : ''}
     ${p.guidelines ? window.arthGuidelines() : ''}
-    ${galleryItems.length ? `<section class="case-gallery${compare ? ' corsair-gallery' : ''}"><div class="section-line"><h2>${compare ? 'Gameplay concept' : p.id === 'alice-book' ? 'Book design details' : 'Project gallery'}</h2>${compare ? '' : `<span>${number(galleryItems.length)} images</span>`}</div><div class="gallery-grid">${galleryItems.map((g,i)=>`<button class="gallery-item" type="button" data-gallery="${i+galleryStart}" aria-label="Enlarge ${escapeHTML(g.alt)}"><img src="${g.src}" alt="${escapeHTML(g.alt)}" loading="lazy"><span>${compare ? '' : number(i+1) + ' / '}${escapeHTML(g.alt)}</span></button>`).join('')}</div></section>` : ''}
+    ${galleryItems.length ? `<section class="case-gallery${compare ? ' corsair-gallery' : ''}"><div class="section-line"><h2>${compare ? 'Gameplay concept' : ['alice-book','home-book'].includes(p.id) ? 'Book design details' : 'Project gallery'}</h2>${compare ? '' : `<span>${number(galleryItems.length)} images</span>`}</div><div class="gallery-grid">${galleryItems.map((g,i)=>`<button class="gallery-item" type="button" data-gallery="${i+galleryStart}" aria-label="Enlarge ${escapeHTML(g.alt)}"><img src="${g.src}" alt="${escapeHTML(g.alt)}" loading="lazy"><span>${compare ? '' : number(i+1) + ' / '}${escapeHTML(g.alt)}</span></button>`).join('')}</div></section>` : ''}
     ${p.collection && children.length ? `<section class="collection-section${p.id === 'alice-book' ? ' alice-editions' : ''}"><div class="section-line"><h2>${p.id === 'alice-book' ? 'Digital extensions' : 'Collection'}</h2><span>${number(children.length)} experiences</span></div>${p.id === 'alice-book' ? '<p class="edition-intro">Two companion reading experiences explore how the same story can become interactive through illustration, color cues and digital navigation. The illustrations in these editions are AI-assisted.</p>' : ''}<div class="collection-grid">${children.map(child => `<article><a href="project.html?id=${child.id}">${artwork(child)}<h3>${escapeHTML(p.id === 'alice-book' ? (child.id === 'alice' ? 'Monochrome interactive edition' : 'Vintage storybook edition') : child.title)}</h3><p>${escapeHTML(child.summary)}</p></a><a class="quick-link" href="${child.demo}" target="_blank" rel="noopener noreferrer">Open experience ↗</a></article>`).join('')}</div></section>` : ''}
     <div class="next-project"><span class="eyebrow">${p.group ? 'Return to main project' : 'Next project'}</span><a href="project.html?id=${next.id}"><span>${escapeHTML(next.title)}</span><span class="view-label">View project</span></a></div>`;
   if (!gallery.length) return;

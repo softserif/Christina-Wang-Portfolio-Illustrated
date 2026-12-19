@@ -163,6 +163,62 @@ const PROJECTS = [
     ]
   },
   {
+    "id": "home-book",
+    "title": "Home.",
+    "category": "Editorial",
+    "discipline": "Editorial design · Typography",
+    "context": "Physical publication",
+    "cover": "image",
+    "image": "assets/home-book-cover.webp",
+    "alt": "Original Home. book cover with geometric blocks of teal, pink and ochre",
+    "summary": "An editorial exploration of home as a place, a memory and a space shaped by identity.",
+    "description": "A physical publication exploring different ideas of home through the work of Do Ho Suh, Rachel Whiteread and Gordon Matta-Clark.",
+    "why": "What makes a place feel like home? I explored home not simply as a physical shelter, but as an emotional and psychological space shaped by memory, migration, absence and belonging. Bringing together three artists who reinterpret architecture and domestic space allowed me to consider how the meaning of home changes through personal experience.",
+    "how": "I translated these contrasting perspectives into editorial form through a shifting relationship between text, image and space. A bold geometric cover, restrained serif typography and an architectural grid establish a visual foundation. Transparent color, expansive photographs, fragmented compositions and negative space create distinct rhythms for each artist while connecting the publication as a whole.",
+    "role": "Concept, editorial design, typography and layout · Christina Wang",
+    "decisions": [
+      [
+        "Home as memory and migration",
+        "Do Ho Suh’s translucent architectural installations informed the exploration of home as something that can be carried across places and cultures. Large-scale color imagery and generous white space bring a sense of lightness and permeability to the spreads."
+      ],
+      [
+        "Home as absence and trace",
+        "Rachel Whiteread’s casts of domestic spaces suggest how familiar places can hold memories even after their original forms disappear. Restrained layouts and large images give those subtle material relationships room to emerge."
+      ],
+      [
+        "Home as a constructed space",
+        "Gordon Matta-Clark’s architectural interventions question the permanence of buildings and the assumptions surrounding domestic space. Fragmented image frames and darker compositions echo the act of cutting into and reinterpreting architecture."
+      ],
+      [
+        "An architectural editorial language",
+        "Geometric forms, a consistent serif hierarchy and changing proportions of text and image tie the perspectives together without flattening their differences."
+      ]
+    ],
+    "gallery": [
+      [
+        "home-book-suh.webp",
+        "Do Ho Suh · interview opening"
+      ],
+      [
+        "home-book-passage.webp",
+        "Do Ho Suh · transparent architecture and spatial memory"
+      ],
+      [
+        "home-book-whiteread.webp",
+        "Rachel Whiteread · the material traces of domestic space"
+      ],
+      [
+        "home-book-matta-clark.webp",
+        "Gordon Matta-Clark · fragmented architecture"
+      ]
+    ],
+    "deliverables": [
+      "Printed editorial publication",
+      "Cover design and interior spreads",
+      "Complete photographic book flip-through"
+    ]
+  },
+  {
     "id": "alice",
     "title": "Alice’s Adventures in Wonderland — Interactive Edition",
     "category": "Digital",

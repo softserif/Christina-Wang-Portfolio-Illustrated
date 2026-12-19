@@ -4,6 +4,9 @@ const number = n => String(n).padStart(2, '0');
 function artwork(project, eager = false, workCard = false) {
   const img = (src, alt = '', extra = '') => `<img ${extra} src="assets/${src}" alt="${escapeHTML(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
   let content = '';
+  if (project.professional) {
+    return `<div class="artwork art-image professional-art" style="background:#fff"><img class="cover-image" src="${project.image}" alt="${escapeHTML(project.alt)}" style="object-fit:contain" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div>`;
+  }
   if (project.id === 'corsair-cookie') {
     const source = workCard ? 'assets/corsair-3d.png' : project.image;
     const alt = workCard ? 'AI-assisted 3D visualization of Corsair Cookie, based on Christina Wang’s original design' : project.alt;
@@ -33,6 +36,8 @@ function artwork(project, eager = false, workCard = false) {
   return `<div class="artwork art-${project.cover}" role="img" aria-label="${escapeHTML(project.alt)}">${content}</div>`;
 }
 
+const professionalRank = p => ({ardion:0,givo:1}[p.id] ?? 99);
+const professionalProjects = () => PROJECTS.filter(p => p.professional && !p.group && !p.hidden).sort((a,b)=>professionalRank(a)-professionalRank(b));
 const projectRank = p => ({flowerdesk:0, arthregen:1, 'alice-book':2, 'home-book':3, softserif:4, 'corsair-cookie':5}[p.id] ?? 99);
 
 function renderHome() {
@@ -41,8 +46,9 @@ function renderHome() {
   const count = document.querySelector('#result-count');
   const filters = [...document.querySelectorAll('[data-filter]')];
   const views = [...document.querySelectorAll('[data-view]')];
-  const topLevel = PROJECTS.filter(p => !p.group && !p.hidden).sort((a,b) => projectRank(a) - projectRank(b));
+  const topLevel = PROJECTS.filter(p => !p.group && !p.hidden && !p.professional).sort((a,b) => projectRank(a) - projectRank(b));
   const featured = topLevel.slice(0, 3);
+  const professionalGrid = document.querySelector('#professional-grid');
   function card(p, index, showcase = false) {
     const credit = p.id === 'corsair-cookie' ? 'Original 2D design · AI-assisted 3D cover' : ['alice','alice-illustrated'].includes(p.id) ? 'AI-assisted illustrations' : '';
     return `<article class="project-card ${showcase ? 'showcase-card' : ''}" data-category="${escapeHTML(p.category)}">
@@ -53,6 +59,7 @@ function renderHome() {
         <span class="view-label" aria-hidden="true">↗</span></div>
       </a></article>`;
   }
+  if (professionalGrid) professionalGrid.innerHTML = professionalProjects().map((p,i) => card(p,i)).join('');
   if (featuredGrid) featuredGrid.innerHTML = featured.map((p,i) => card(p,i,true)).join('');
   function filter(category) {
     const list = topLevel.filter(p => category === 'All' || p.category === category || PROJECTS.some(child => child.group === p.id && child.category === category));
@@ -62,6 +69,7 @@ function renderHome() {
   }
   function setView(view) {
     grid.classList.toggle('list-view', view === 'list');
+    if (professionalGrid) professionalGrid.classList.toggle('list-view', view === 'list');
     views.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
     try { localStorage.setItem('cw-project-view', view); } catch (_) {}
   }
@@ -82,8 +90,9 @@ function renderProject() {
     return;
   }
   const p = PROJECTS[index];
-  const topLevel = PROJECTS.filter(item => !item.group && !item.hidden).sort((a,b) => projectRank(a) - projectRank(b));
-  const next = p.group ? PROJECTS.find(item => item.id === p.group) : topLevel[(topLevel.indexOf(p) + 1) % topLevel.length];
+  const topLevel = PROJECTS.filter(item => !item.group && !item.hidden && !item.professional).sort((a,b) => projectRank(a) - projectRank(b));
+  const sequence = p.professional ? professionalProjects() : topLevel;
+  const next = p.group ? PROJECTS.find(item => item.id === p.group) : sequence[(sequence.indexOf(p) + 1) % sequence.length];
   const children = PROJECTS.filter(item => item.group === p.id);
   document.title = `${p.title} — Christina Wang`;
   const gallery = p.gallery.map(([file, alt]) => ({src: 'assets/' + file, alt}));
@@ -93,7 +102,7 @@ function renderProject() {
   const comparison = compare ? `<section class="corsair-comparison" aria-label="Original design and stylized 3D comparison">${gallery.slice(0,2).map((g,i)=>`<figure class="corsair-panel"><button type="button" class="corsair-image" data-gallery="${i}" aria-label="Enlarge ${escapeHTML(g.alt)}"><img src="${g.src}" alt="${escapeHTML(g.alt)}" width="${i === 0 ? 2048 : 1254}" height="${i === 0 ? 2048 : 1254}" ${i === 0 ? 'fetchpriority="high"' : ''} decoding="async"></button><figcaption><strong>${i === 0 ? 'Original 2D character design' : 'Stylized 3D visualization'}</strong><span>${i === 0 ? 'Design &amp; illustration by Christina Wang' : 'AI-assisted visualization based on the original design'}</span></figcaption></figure>`).join('')}</section>` : '';
 
   root.innerHTML = `
-    <div class="case-top"><a class="back-link" href="${p.group ? 'project.html?id=' + p.group : 'work.html'}">${p.group ? escapeHTML(PROJECTS.find(item => item.id === p.group).title) + ' case' : 'All work'}</a><span class="eyebrow">${p.hidden ? 'Archived project' : p.group ? 'Related project / ' + escapeHTML(PROJECTS.find(item => item.id === p.group).title) : 'Project ' + number(topLevel.indexOf(p) + 1) + ' / ' + number(topLevel.length)}</span></div>
+    <div class="case-top"><a class="back-link" href="${p.group ? 'project.html?id=' + p.group : p.professional ? 'work.html#professional-work' : 'work.html'}">${p.group ? escapeHTML(PROJECTS.find(item => item.id === p.group).title) + ' case' : p.professional ? 'Professional work' : 'All work'}</a><span class="eyebrow">${p.hidden ? 'Archived project' : p.group ? 'Related project / ' + escapeHTML(PROJECTS.find(item => item.id === p.group).title) : (p.professional ? 'Professional work ' : 'Project ') + number(sequence.indexOf(p) + 1) + ' / ' + number(sequence.length)}</span></div>
     <header class="case-heading"><p class="eyebrow">${escapeHTML(p.category)}</p><h1>${escapeHTML(p.title.endsWith('.') ? p.title.slice(0,-1) : p.title)}<span class="name-dot">.</span></h1>
       <div class="case-summary"><p>${escapeHTML(p.summary)}</p></div>
       <div class="case-facts" aria-label="Project at a glance"><div><span class="eyebrow">Practice</span><p>${escapeHTML(p.discipline)}</p></div><div><span class="eyebrow">My role</span><p>${escapeHTML(p.role)}</p></div><div><span class="eyebrow">Context</span><p>${escapeHTML(p.context)}</p></div></div>

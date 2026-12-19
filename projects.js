@@ -584,5 +584,130 @@ const PROJECTS = [
       ]
     ],
     "note": "2021 concept and scale-prototype study. Prototype dimensions: 4.25 × 4 × 2 inches. The photographed objects are scale models, not manufactured full-size classroom furniture."
+  },
+  {
+    "id": "ardion",
+    "title": "Ardion",
+    "professional": true,
+    "category": "Graphic design",
+    "discipline": "Environmental graphics · Illustration · Editorial",
+    "context": "Design internship · 2020–2021",
+    "cover": "image",
+    "image": "assets/ardion-garden-cover.webp",
+    "alt": "Four Seasons Garden playground proposal artwork",
+    "summary": "Illustration, signage and editorial design for imaginative, child-centered playground environments.",
+    "description": "A selection of professional work created at Ardion, spanning playground proposals, promotional graphics, wayfinding and environmental illustration.",
+    "why": "My work at Ardion explored how visual communication can make physical environments more understandable and inviting for children. The challenge was to communicate each playground’s concept clearly while preserving the playful character of the spaces.",
+    "how": "I developed illustrated proposal layouts, environmental information boards and promotional banners, adapting the visual language to different audiences and settings. The designs use clear hierarchies, recognizable imagery and thematic palettes to communicate spatial information, guide young visitors and express the personality of each playground.",
+    "role": "Design intern · Editorial, graphic design and illustration",
+    "decisions": [
+      [
+        "Four Seasons Garden",
+        "Created a proposal layout for an Everland-themed playground, highlighting the play equipment, details and overall spatial concept."
+      ],
+      [
+        "Promotional banners",
+        "Designed contrasting banners for Ardion’s playgrounds and Comma Plus resting facilities: playful curves and animal imagery for the former, structured linear layouts for the latter."
+      ],
+      [
+        "Sundial and themed signage",
+        "Designed illustrations explaining the sundial and twelve guardian animals of the zodiac, alongside six child-friendly themed information boards."
+      ],
+      [
+        "Environmental illustration",
+        "Developed a yellow-and-purple constellation floor pattern and illustrated a map of Namyangju Children’s Forest Playground to clarify its different activity areas."
+      ]
+    ],
+    "gallery": [
+      [
+        "ardion-garden-study.webp",
+        "Four Seasons Garden · playground proposal and equipment layout"
+      ],
+      [
+        "ardion-banners.webp",
+        "Ardion and Comma Plus · promotional banner designs"
+      ],
+      [
+        "ardion-sundial-sign.webp",
+        "Sundial playground · illustrated information board visualization"
+      ],
+      [
+        "ardion-sundial-illustration.webp",
+        "Sundial playground · zodiac illustration artwork"
+      ],
+      [
+        "ardion-theme-signage.webp",
+        "Everland playground · six themed information boards"
+      ],
+      [
+        "ardion-constellation-playground.webp",
+        "Constellation playground · environment visualization"
+      ],
+      [
+        "ardion-constellation-pattern.webp",
+        "Constellation playground · floor pattern detail"
+      ],
+      [
+        "ardion-forest-map.webp",
+        "Namyangju Children’s Forest Playground · illustrated map"
+      ]
+    ],
+    "deliverables": [
+      "Playground proposal layouts",
+      "Promotional banners",
+      "Illustrated information boards",
+      "Environmental floor graphics and map illustration"
+    ],
+    "note": "Selected work from my Ardion internship. Playground equipment and architectural visualizations provide context for my graphic design contributions; I am not claiming authorship of the underlying playground structures."
+  },
+  {
+    "id": "givo",
+    "title": "Giv.O",
+    "professional": true,
+    "category": "Graphic design",
+    "discipline": "Illustration · Campaign design · Digital design",
+    "context": "Graphic designer · 2021",
+    "cover": "image",
+    "image": "assets/givo-bear-design.webp",
+    "alt": "Front and back artwork of the orange Giv.O fundraising bear mascot",
+    "summary": "A fundraising mascot, merchandise campaign and collaborative donation personality test designed to make giving more approachable.",
+    "description": "A selection of design work for Give Orange, featuring an illustrated fundraising T-shirt, social content and a collaborative digital experience.",
+    "why": "I wanted fundraising to feel approachable and inviting rather than distant or formal. The visual design needed to be recognizable, easy to understand and appealing to a broad audience.",
+    "how": "I created a bear holding an orange, using the organization’s signature color to connect the illustration to its identity. The mascot became the center of the fundraising T-shirt and accompanying campaign graphics. For the donation personality test, I contributed to planning, promotion and the web design as part of a team.",
+    "role": "Graphic designer · Illustration, campaign content and collaborative web design",
+    "decisions": [
+      [
+        "Giv.O Bear",
+        "Designed the front and back of a simple, friendly bear illustration for fundraising merchandise. Around 100 T-shirts were sold, as documented in my 2022 portfolio."
+      ],
+      [
+        "Campaign communication",
+        "Designed Instagram slides with a clear sequence from introduction through product details, sizing and donation information, helping viewers understand the campaign quickly."
+      ],
+      [
+        "Donation personality test",
+        "Contributed to planning, promotion and website design for a team project that invited participants to explore their donation personality through an interactive questionnaire."
+      ]
+    ],
+    "gallery": [
+      [
+        "givo-thank-you-card.webp",
+        "Fundraising campaign · thank-you card"
+      ],
+      [
+        "givo-instagram-campaign.webp",
+        "Fundraising campaign · Instagram content"
+      ],
+      [
+        "givo-donation-test.webp",
+        "Donation personality test · selected interface screens"
+      ]
+    ],
+    "deliverables": [
+      "Original fundraising T-shirt artwork",
+      "Thank-you card and promotional content",
+      "Collaborative donation personality test website"
+    ],
+    "note": "The mascot and campaign design work shown here come from my Give Orange portfolio; the donation personality test was a collaborative team project."
   }
 ];

@@ -28,13 +28,15 @@ function artwork(project, eager = false, workCard = false) {
   return `<div class="artwork art-${project.cover}" role="img" aria-label="${escapeHTML(project.alt)}">${content}</div>`;
 }
 
+const projectRank = p => p.id === 'softserif' ? -1 : p.id === 'arthregen' ? 1 : 0;
+
 function renderHome() {
   const grid = document.querySelector('#project-grid');
   const featuredGrid = document.querySelector('#featured-grid');
   const count = document.querySelector('#result-count');
   const filters = [...document.querySelectorAll('[data-filter]')];
   const views = [...document.querySelectorAll('[data-view]')];
-  const topLevel = PROJECTS.filter(p => !p.group);
+  const topLevel = PROJECTS.filter(p => !p.group).sort((a,b) => projectRank(a) - projectRank(b));
   const featured = ['arthregen','alice','softserif'].map(id => topLevel.find(p => p.id === id)).filter(Boolean);
   function card(p, index, showcase = false) {
     return `<article class="project-card ${showcase ? 'showcase-card' : ''}" data-category="${escapeHTML(p.category)}">
@@ -45,7 +47,7 @@ function renderHome() {
         <span class="view-label" aria-hidden="true">View case ↗</span></div>
       </a></article>`;
   }
-  featuredGrid.innerHTML = featured.map((p,i) => card(p,i,true)).join('');
+  if (featuredGrid) featuredGrid.innerHTML = featured.map((p,i) => card(p,i,true)).join('');
   function filter(category) {
     const list = topLevel.filter(p => category === 'All' || p.category === category);
     grid.innerHTML = list.map(p => card(p, topLevel.indexOf(p))).join('');
@@ -74,7 +76,7 @@ function renderProject() {
     return;
   }
   const p = PROJECTS[index];
-  const topLevel = PROJECTS.filter(item => !item.group);
+  const topLevel = PROJECTS.filter(item => !item.group).sort((a,b) => projectRank(a) - projectRank(b));
   const next = p.group ? PROJECTS.find(item => item.id === p.group) : topLevel[(topLevel.indexOf(p) + 1) % topLevel.length];
   const children = PROJECTS.filter(item => item.group === p.id);
   document.title = `${p.title} — Christina Wang`;

@@ -2,14 +2,14 @@
 const PROJECTS = [
   {
     "id": "corsair-cookie",
-    "title": "Corsair Cookie",
+    "title": "Cookie Run Concept",
     "category": "Character",
-    "discipline": "Character design · Visual development",
-    "context": "Independent fan concept inspired by Cookie Run",
+    "discipline": "Character design",
+    "context": "Independent fan concept",
     "cover": "image",
     "image": "assets/corsair-original.webp",
     "alt": "Original 2D illustration of Corsair Cookie, designed by Christina Wang",
-    "summary": "An original pirate character concept inspired by Pirate Cookie, with a playful silhouette and a story about the freedom to choose one's own course.",
+    "summary": "An original pirate character concept.",
     "description": "An independent character design and visual development project inspired by Cookie Run.",
     "why": "I was inspired by Pirate Cookie and the maritime adventures of Cookie Run. I wanted to interpret the familiar pirate archetype through a younger, more agile and free-spirited character. Rather than pursuing treasure, she is driven by curiosity and the possibility of discovering uncharted waters.",
     "how": "I designed and illustrated the original 2D character, using an oversized golden ponytail, emerald-green twin blades, a skull-print neckerchief and a compass buckle. The simple shapes and asymmetrical movement create a recognizable silhouette. The original design is the foundation for subsequent AI-assisted explorations of stylized 3D and a hypothetical gameplay presentation.",

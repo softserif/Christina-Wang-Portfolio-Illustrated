@@ -474,10 +474,6 @@ const PROJECTS = [
     "role": "Concept, furniture design, CAD modeling and physical prototyping · Christina Wang",
     "gallery": [
       [
-        "flowerdesk-color-study.webp",
-        "Original Photoshop color exploration · six colorful petals"
-      ],
-      [
         "flowerdesk-cad-process.jpg",
         "CAD modeling and 3D-printed prototype development"
       ],

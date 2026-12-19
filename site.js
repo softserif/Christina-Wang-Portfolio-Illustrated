@@ -4,6 +4,9 @@ const number = n => String(n).padStart(2, '0');
 function artwork(project, eager = false, workCard = false) {
   const img = (src, alt = '', extra = '') => `<img ${extra} src="assets/${src}" alt="${escapeHTML(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
   let content = '';
+  if (project.id === 'corsair-cookie') {
+    return `<div class="artwork art-image corsair-art" style="background:#fff"><img class="cover-image" src="${project.image}" alt="${escapeHTML(project.alt)}" style="object-fit:contain" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div>`;
+  }
   if (project.id === 'arthregen' && workCard) {
     return `<div class="artwork art-image"><img class="cover-image" src="assets/arthregen-selected-web.svg" alt="ArthRegen website homepage art direction" style="object-position:top" fetchpriority="high" decoding="async"></div>`;
   }
@@ -28,7 +31,7 @@ function artwork(project, eager = false, workCard = false) {
   return `<div class="artwork art-${project.cover}" role="img" aria-label="${escapeHTML(project.alt)}">${content}</div>`;
 }
 
-const projectRank = p => p.id === 'softserif' ? -1 : p.id === 'arthregen' ? 1 : 0;
+const projectRank = p => p.id === 'corsair-cookie' ? -2 : p.id === 'softserif' ? -1 : p.id === 'arthregen' ? 1 : 0;
 
 function renderHome() {
   const grid = document.querySelector('#project-grid');
@@ -37,7 +40,7 @@ function renderHome() {
   const filters = [...document.querySelectorAll('[data-filter]')];
   const views = [...document.querySelectorAll('[data-view]')];
   const topLevel = PROJECTS.filter(p => !p.group).sort((a,b) => projectRank(a) - projectRank(b));
-  const featured = ['arthregen','alice','softserif'].map(id => topLevel.find(p => p.id === id)).filter(Boolean);
+  const featured = ['corsair-cookie','softserif','alice'].map(id => topLevel.find(p => p.id === id)).filter(Boolean);
   function card(p, index, showcase = false) {
     return `<article class="project-card ${showcase ? 'showcase-card' : ''}" data-category="${escapeHTML(p.category)}">
       <a href="project.html?id=${encodeURIComponent(p.id)}" aria-label="View ${escapeHTML(p.title)}">
@@ -85,10 +88,12 @@ function renderProject() {
     <div class="case-top"><a class="back-link" href="${p.group ? 'project.html?id=' + p.group : 'work.html'}">${p.group ? escapeHTML(PROJECTS.find(item => item.id === p.group).title) + ' case' : 'All work'}</a><span class="eyebrow">${p.group ? 'Related project / ' + escapeHTML(PROJECTS.find(item => item.id === p.group).title) : 'Project ' + number(topLevel.indexOf(p) + 1) + ' / ' + number(topLevel.length)}</span></div>
     <header class="case-heading"><p class="eyebrow">${escapeHTML(p.category)}</p><h1>${escapeHTML(p.title)}<span class="name-dot">.</span></h1>
       <div class="case-summary"><p>${escapeHTML(p.summary)}</p><span>${escapeHTML(p.discipline)}</span></div></header>
-    <div class="case-cover">${artwork(p, true)}</div>
+    <div class="case-cover${p.id === 'corsair-cookie' ? ' corsair-cover' : ''}">${artwork(p, true)}</div>
+    ${p.id === 'corsair-cookie' ? '<p class="corsair-credit"><strong>Original 2D character design &amp; illustration</strong> — Christina Wang</p>' : ''}
     <section class="case-story"><div class="case-facts"><div><span class="eyebrow">Practice</span><p>${escapeHTML(p.discipline)}</p></div><div><span class="eyebrow">Role</span><p>${escapeHTML(p.role)}</p></div><div><span class="eyebrow">Context</span><p>${escapeHTML(p.context)}</p></div></div>
       <div class="case-description"><h2>Design challenge</h2><p>${escapeHTML(p.why)}</p>
       <div class="process-note"><h3>Design approach</h3><p>${escapeHTML(p.how)}</p></div>
+      ${p.lore ? p.lore.map(([heading,detail]) => `<div class="process-note"><h3>${escapeHTML(heading)}</h3><p>${escapeHTML(detail)}</p></div>`).join('') : ''}
       ${p.decisions ? `<div class="process-note"><h3>Design decisions</h3><dl class="decision-list">${p.decisions.map(([label,detail]) => `<div><dt>${escapeHTML(label)}</dt><dd>${escapeHTML(detail)}</dd></div>`).join('')}</dl></div>` : ''}
       ${p.deliverables ? `<div class="process-note"><h3>Deliverables</h3><ul class="deliverable-list">${p.deliverables.map(d => `<li>${escapeHTML(d)}</li>`).join('')}</ul></div>` : ''}${p.note ? `<p class="note">${escapeHTML(p.note)}</p>` : ''}
       <div class="case-links">
@@ -98,7 +103,7 @@ function renderProject() {
     ${p.id === 'arthregen' && children.length ? `<section class="application-section"><div class="section-line"><h2>Digital application</h2><span>Web design</span></div><div class="application-layout"><img src="${children[0].image}" alt="${escapeHTML(children[0].alt)}"><div><h3>ArthRegen Digital</h3><p>${escapeHTML(children[0].how)}</p><a class="text-link" href="project.html?id=${children[0].id}">Explore digital application ↗</a></div></div></section>` : ''}
     ${p.collection && children.length ? `<section class="collection-section"><div class="section-line"><h2>Collection</h2><span>${number(children.length)} experiences</span></div><div class="collection-grid">${children.map(child => `<article><a href="project.html?id=${child.id}">${artwork(child)}<h3>${escapeHTML(child.title)}</h3><p>${escapeHTML(child.summary)}</p></a><a class="quick-link" href="${child.demo}" target="_blank" rel="noopener noreferrer">Open experience ↗</a></article>`).join('')}</div></section>` : ''}
     ${p.guidelines ? window.arthGuidelines() : ''}
-    ${gallery.length ? `<section class="case-gallery"><div class="section-line"><h2>Project gallery</h2><span>${number(gallery.length)} images</span></div><div class="gallery-grid">${gallery.map((g,i)=>`<button class="gallery-item" type="button" data-gallery="${i}" aria-label="Enlarge ${escapeHTML(g.alt)}"><img src="${g.src}" alt="${escapeHTML(g.alt)}" loading="lazy"><span>${number(i+1)} / ${escapeHTML(g.alt)}</span></button>`).join('')}</div></section>` : ''}
+    ${gallery.length ? `<section class="case-gallery${p.id === 'corsair-cookie' ? ' corsair-gallery' : ''}"><div class="section-line"><h2>${p.id === 'corsair-cookie' ? 'AI-assisted visual development' : 'Project gallery'}</h2><span>${number(gallery.length)} images</span></div><div class="gallery-grid">${gallery.map((g,i)=>`<button class="gallery-item" type="button" data-gallery="${i}" aria-label="Enlarge ${escapeHTML(g.alt)}"><img src="${g.src}" alt="${escapeHTML(g.alt)}" loading="lazy"><span>${number(i+1)} / ${escapeHTML(g.alt)}</span></button>`).join('')}</div></section>` : ''}
     <div class="next-project"><span class="eyebrow">Next project</span><a href="project.html?id=${next.id}"><span>${escapeHTML(next.title)}</span><span class="view-label">View project</span></a></div>`;
   if (!gallery.length) return;
   const dialog = document.createElement('dialog');

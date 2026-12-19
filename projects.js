@@ -1,6 +1,79 @@
 /* Public portfolio content */
 const PROJECTS = [
   {
+    "id": "corsair-cookie",
+    "title": "Corsair Cookie",
+    "category": "Character",
+    "discipline": "Character design · Visual development",
+    "context": "Independent fan concept inspired by Cookie Run",
+    "cover": "image",
+    "image": "assets/corsair-original.webp",
+    "alt": "Original 2D illustration of Corsair Cookie, designed by Christina Wang",
+    "summary": "An original pirate character concept inspired by Pirate Cookie, with a playful silhouette and a story about the freedom to choose one's own course.",
+    "description": "An independent character design and visual development project inspired by Cookie Run.",
+    "why": "I was inspired by Pirate Cookie and the maritime adventures of Cookie Run. I wanted to interpret the familiar pirate archetype through a younger, more agile and free-spirited character. Rather than pursuing treasure, she is driven by curiosity and the possibility of discovering uncharted waters.",
+    "how": "I designed and illustrated the original 2D character, using an oversized golden ponytail, emerald-green twin blades, a skull-print neckerchief and a compass buckle. The simple shapes and asymmetrical movement create a recognizable silhouette. The original design is the foundation for subsequent AI-assisted explorations of stylized 3D, cinematic live action and a hypothetical gameplay presentation.",
+    "role": "Original character design and 2D illustration by Christina Wang",
+    "lore": [
+      [
+        "Character profile",
+        "Corsair Cookie is envisioned as an Epic, middle-position Ambush character who wields two curved emerald blades. Quick-witted, fearless and mischievous, she values freedom over gold. Her confident smile disguises a stubborn reluctance to ask for help, yet she is fiercely loyal to her crew."
+      ],
+      [
+        "Relationship with Pirate Cookie",
+        "In this original, unofficial backstory, she once served as Pirate Cookie’s apprentice, learning navigation and swordsmanship aboard his ship. His love of treasure clashes with her desire to explore, and she eventually strikes out on her own. Their mentor–student bond develops into a spirited rivalry founded on mutual respect; in a crisis, each would come to the other’s aid."
+      ],
+      [
+        "Combat concept — Emerald Tempest",
+        "A proposed signature skill sends her into a swift, spinning dash with sweeping emerald-and-gold arcs. The flowing motion echoes her crescent-shaped blades and the rhythm of ocean waves."
+      ]
+    ],
+    "decisions": [
+      [
+        "Golden ponytail",
+        "A bold swooping silhouette evokes sunlight, wind and uninhibited movement."
+      ],
+      [
+        "Emerald blades and green palette",
+        "Curves echo crescent moons and ocean waves; the contrasting yellow and green make her instantly recognizable."
+      ],
+      [
+        "Skull neckerchief and blade guards",
+        "Repeating skull motifs link her visual identity to her pirate background without replicating Pirate Cookie’s character design."
+      ],
+      [
+        "Compass buckle",
+        "A symbolic reminder that she values choosing her own course more than accumulated treasure."
+      ],
+      [
+        "Wrapped hands and practical clothing",
+        "Suggest years of sailing and training, and reinforce her agile, resourceful personality."
+      ]
+    ],
+    "gallery": [
+      [
+        "corsair-3d.png",
+        "Stylized 3D character visualization · AI-assisted"
+      ],
+      [
+        "corsair-live-action.png",
+        "Live-action character interpretation · AI-assisted"
+      ],
+      [
+        "corsair-game-concept.png",
+        "Hypothetical gameplay and skill concept mockup · AI-assisted (not an actual game screenshot)"
+      ]
+    ],
+    "deliverables": [
+      "Original 2D character illustration",
+      "Character profile and unofficial lore",
+      "AI-assisted 3D visualization",
+      "AI-assisted cinematic interpretation",
+      "AI-assisted gameplay concept mockup"
+    ],
+    "note": "Independent, unofficial fan-made concept inspired by Cookie Run. Not affiliated with or endorsed by Devsisters. The original 2D character design and illustration are by Christina Wang; the later 3D-style, live-action and gameplay concept images are AI-assisted visualizations. All character lore and proposed gameplay are fictional fan concepts, not official game content."
+  },
+  {
     "id": "arthregen",
     "title": "ArthRegen",
     "category": "Identity",

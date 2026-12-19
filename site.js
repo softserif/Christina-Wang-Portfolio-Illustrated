@@ -67,17 +67,27 @@ function renderHome() {
     count.textContent = number(list.length) + (list.length === 1 ? ' project' : ' projects');
     filters.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === category)));
   }
-  function setView(view) {
+  // Keep desktop and mobile layout preferences independent.
+  const desktopLayout = window.matchMedia('(min-width: 760px)');
+  const viewKey = () => desktopLayout.matches ? 'cw-work-layout-desktop-v3' : 'cw-work-layout-v2';
+  function savedView() {
+    const fallback = desktopLayout.matches ? 'grid' : 'list';
+    try {
+      const saved = localStorage.getItem(viewKey());
+      if (saved === 'grid' || saved === 'list') return saved;
+    } catch (_) {}
+    return fallback;
+  }
+  function setView(view, remember = false) {
     grid.classList.toggle('list-view', view === 'list');
     if (professionalGrid) professionalGrid.classList.toggle('list-view', view === 'list');
     views.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
-    try { localStorage.setItem('cw-work-layout-v2', view); } catch (_) {}
+    if (remember) { try { localStorage.setItem(viewKey(), view); } catch (_) {} }
   }
   filters.forEach(b => b.addEventListener('click', () => filter(b.dataset.filter)));
-  views.forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
-  let view = 'list';
-  try { view = localStorage.getItem('cw-work-layout-v2') || 'list'; } catch (_) {}
-  setView(view === 'grid' ? 'grid' : 'list');
+  views.forEach(b => b.addEventListener('click', () => setView(b.dataset.view, true)));
+  setView(savedView());
+  desktopLayout.addEventListener('change', () => setView(savedView()));
   filter('All');
 }
 

@@ -5,7 +5,9 @@ function artwork(project, eager = false, workCard = false) {
   const img = (src, alt = '', extra = '') => `<img ${extra} src="assets/${src}" alt="${escapeHTML(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
   let content = '';
   if (project.id === 'corsair-cookie') {
-    return `<div class="artwork art-image corsair-art" style="background:#fff"><img class="cover-image" src="${project.image}" alt="${escapeHTML(project.alt)}" style="object-fit:contain" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div>`;
+    const source = workCard ? 'assets/corsair-3d.png' : project.image;
+    const alt = workCard ? 'AI-assisted 3D visualization of Corsair Cookie, based on Christina Wang’s original design' : project.alt;
+    return `<div class="artwork art-image corsair-art" style="background:${workCard ? '#e5c19c' : '#fff'}"><img class="cover-image" src="${source}" alt="${escapeHTML(alt)}" style="object-fit:${workCard ? 'cover' : 'contain'};object-position:center 45%" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div>`;
   }
   if (project.id === 'arthregen' && workCard) {
     return `<div class="artwork art-image"><img class="cover-image" src="assets/arthregen-selected-web.svg" alt="ArthRegen website homepage art direction" style="object-position:top" fetchpriority="high" decoding="async"></div>`;

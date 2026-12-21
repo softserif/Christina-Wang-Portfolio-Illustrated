@@ -1,0 +1,77 @@
+/* Localized typography and persistent language control. */
+#cw-language-switch {
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 1200;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  border: 1px solid #424242;
+  border-radius: 999px;
+  background: #feffea;
+  box-shadow: 0 4px 18px rgba(42,42,42,.12);
+}
+#cw-language-switch button {
+  appearance: none;
+  min-width: 48px;
+  min-height: 42px;
+  border: 0;
+  border-radius: 999px;
+  padding: 6px 13px;
+  background: transparent;
+  color: #424242;
+  cursor: pointer;
+  font: 700 13px/1 "Manrope","Noto Sans KR","Apple SD Gothic Neo",Arial,sans-serif;
+  letter-spacing: 0;
+  white-space: nowrap;
+  transition: background .18s ease,color .18s ease;
+}
+#cw-language-switch button[lang=ko] {
+  font-family: "Jua","Noto Sans KR","Apple SD Gothic Neo",sans-serif;
+  font-weight: 400;
+  font-size: 15px;
+}
+#cw-language-switch button[aria-pressed=true] { background: #fcfc62; color:#252525; }
+#cw-language-switch button:hover { background:#f0f0bf; }
+#cw-language-switch button[aria-pressed=true]:hover { background:#fcfc62; }
+#cw-language-switch button:focus-visible { outline:2px solid #424242; outline-offset:2px; }
+html[lang=ko] {
+  --text-font: "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Manrope",sans-serif;
+  --display-font: "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Manrope",sans-serif;
+  --rounded-font: "Jua","Fredoka","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --sans: var(--text-font);
+}
+html[lang=ko] body { font-family: var(--text-font); word-break: keep-all; overflow-wrap: anywhere; }
+html[lang=ko] h1, html[lang=ko] h2, html[lang=ko] h3,
+html[lang=ko] nav a, html[lang=ko] .eyebrow, html[lang=ko] .count,
+html[lang=ko] .card-caption p, html[lang=ko] .pp-strip { letter-spacing: -.015em; }
+html[lang=ko] .landing-main h1, html[lang=ko] .about-page h1 {
+  font-family: var(--rounded-font);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -.035em;
+}
+html[lang=ko] .landing-main.pp-home h1 { max-width: none; white-space: nowrap; }
+html[lang=ko] .pp-home h1 em { display: inline; font: inherit; }
+html[lang=ko] .about-page h1 em { font: inherit; }
+html[lang=ko] .work-heading h1,
+html[lang=ko] .work-heading h2,
+html[lang=ko] .case-heading h1,
+html[lang=ko] .page-heading h1,
+html[lang=ko] .work-intro h1,
+html[lang=ko] .card-caption h3,
+html[lang=ko] .timeline-stop h2,
+html[lang=ko] .resume-content h2 { font-family: var(--rounded-font); font-weight: 400; }
+html[lang=ko] .case-heading h1 { line-height: 1.08; overflow-wrap:anywhere; }
+html[lang=ko] .card-caption h3 { line-height: 1.2; }
+html[lang=ko] .landing-role { line-height: 1.55; max-width: 34ch; }
+html[lang=ko] p, html[lang=ko] .decision-list dd { line-height: 1.65; }
+@media (max-width:650px) {
+  #cw-language-switch { right:max(12px,env(safe-area-inset-right)); bottom:max(12px,env(safe-area-inset-bottom)); }
+  #cw-language-switch button { min-height:40px; padding:5px 11px; }
+  html[lang=ko] .landing-main.pp-home h1 { font-size:clamp(46px,12vw,76px); }
+}
+@media print { #cw-language-switch { display:none !important; } }
+@media (prefers-reduced-motion:reduce) { #cw-language-switch button { transition:none; } }

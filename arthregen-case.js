@@ -5,9 +5,11 @@
   if (!root) return;
   // The published artwork scripts run first and supply the original guide pages.
   const homepage = root.querySelector('.website-capture img')?.src;
-  const guide = window.arthregenGuidelines || [];
+  const originalGuides = window.arthregenGuidelines || [];
+  // The source pages are identity, logo, type, color, web, merch.
+  const guide = [0, 2, 1, 3, 4, 5].map(index => originalGuides[index]);
   const guideTitles = ['Identity concept', 'Typography', 'Logo variations', 'Color palette', 'Website application', 'Merch design'];
-  if (!homepage || guide.length !== 6) return;
+  if (!homepage || originalGuides.length !== 6) return;
   const style = document.createElement('style');
   style.textContent = `
     .ar-case {--ar-ink:#1d2252;--ar-teal:#2cb1a3;--ar-mist:#e2e7f0;--ar-line:rgba(29,34,82,.22);color:var(--ar-ink)}
@@ -69,7 +71,7 @@
     .ar-case .ar-web-details {display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:22px}
     .ar-case .ar-web-details .ar-crop {aspect-ratio:1.6}
     .ar-case .ar-web-details figcaption,.ar-case .ar-guides figcaption {font-size:14px;font-weight:650;margin-top:8px}
-    .ar-case .ar-guides {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+    #case-content.ar-case #ar-guides .ar-guides {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:680px;margin-inline:auto;gap:18px 20px}
     .ar-case .ar-guide-button {padding:0;border:1px solid var(--ar-line);background:var(--ar-mist);width:100%;cursor:zoom-in;display:block}
     .ar-case .ar-guide-button img {width:100%;height:auto;display:block}
     .ar-case .ar-end {margin:clamp(60px,8vw,130px) 0 30px;border-top:1px solid var(--ar-line);padding-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -81,7 +83,7 @@
     .ar-case button:focus-visible,.ar-case a:focus-visible {outline:3px solid #287b91;outline-offset:4px}
     @media(max-width:700px) {
       .ar-case .ar-brief,.ar-case .ar-concept,.ar-case .ar-system-notes {grid-template-columns:1fr}
-      .ar-case .ar-guides {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+      #case-content.ar-case #ar-guides .ar-guides {gap:12px}
       .ar-case .ar-web-details,.ar-case .ar-type-study {grid-template-columns:1fr}
       .ar-case .ar-board img {width:68%}
       .ar-case .ar-swatch-label {padding:8px;font-size:12px}
@@ -102,19 +104,19 @@
         </dl>
     </header>
     <nav class="ar-jumps" aria-label="ArthRegen case study sections">
-      <a href="#ar-guides">Guidelines</a><a href="#ar-brief">Brief</a><a href="#ar-system">Visual system</a><a href="#ar-web">Website</a>
+      <a href="#ar-brief">Project overview</a><a href="#ar-guides">Guidelines</a><a href="#ar-system">Visual system</a><a href="#ar-web">Website</a>
     </nav>
-    <section class="ar-section" id="ar-guides">
-      <div class="ar-section-head"><h2>Brand guidelines</h2><span class="ar-num ar-kicker">01 / Reference</span></div>
-      <div class="ar-guides">
-        ${guide.map((src,i)=>`<figure><button type="button" class="ar-guide-button" data-guide="${i}" aria-label="Enlarge ${guideTitles[i]}"><img src="${src}" alt="${guideTitles[i]} brand guideline page" loading="lazy"></button><figcaption>0${i+1} / ${guideTitles[i]}</figcaption></figure>`).join('')}
-      </div>
-    </section>
     <section class="ar-section" id="ar-brief">
-      <div class="ar-section-head"><h2>The brief</h2><span class="ar-num ar-kicker">02 / Context</span></div>
+      <div class="ar-section-head"><h2>Project overview</h2><span class="ar-num ar-kicker">01 / Context</span></div>
       <div class="ar-brief ar-refined-brief">
         <p class="ar-lead">ArthRegen needed a visual language that could express scientific precision and the human promise of recovery across print and digital.</p>
 
+      </div>
+    </section>
+    <section class="ar-section" id="ar-guides">
+      <div class="ar-section-head"><h2>Brand guidelines</h2><span class="ar-num ar-kicker">02 / Reference</span></div>
+      <div class="ar-guides">
+        ${guide.map((src,i)=>`<figure><button type="button" class="ar-guide-button" data-guide="${i}" aria-label="Enlarge ${guideTitles[i]}"><img src="${src}" alt="${guideTitles[i]} brand guideline page" loading="lazy"></button><figcaption>0${i+1} / ${guideTitles[i]}</figcaption></figure>`).join('')}
       </div>
     </section>
     <section class="ar-section" id="ar-system">

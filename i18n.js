@@ -1,6 +1,18 @@
 (function () {
   'use strict';
   const KO = {
+  "Christina Wang · Designer": "왕서연 · 디자이너",
+  "Ideas into": "생각을",
+  "experiences": "경험으로",
+  "Brand identity, editorial design and interactive web.": "브랜드 아이덴티티부터 편집 디자인, 인터랙티브 웹까지.",
+  "I bring ideas to life across different media.": "다양한 매체를 넘나들며 아이디어를 구체화합니다.",
+  "View projects": "프로젝트 보기",
+  "My journey": "디자인 여정",
+  "Creative lab": "디자인 실험실",
+  "DESIGN ✳ TECHNOLOGY ✳ PLAY ✳ CREATIVE EXPLORATION ✳": "디자인 ✳ 기술 ✳ 놀이 ✳ 창작과 탐구 ✳",
+  "Project overview": "프로젝트 개요",
+  "01 / Context": "01 / 배경",
+  "02 / Reference": "02 / 참고 자료",
   "About — Christina Wang": "소개 — 왕서연",
   "Skip to content": "본문 바로가기",
   "Christina Wang, home": "왕서연, 홈",

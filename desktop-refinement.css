@@ -1,0 +1,84 @@
+/* Compact editorial type scale and ArthRegen artwork layout.
+   Desktop only; preserve the existing mobile layout and artwork zoom. */
+@media screen and (min-width: 900px) {
+  html[lang] body { font-size: 15px; }
+  html[lang] .site-header nav a { font-size: 15px; }
+  html[lang] .landing-main.pp-home h1 { font-size: clamp(48px, 6.7vw, 98px); }
+  html[lang] .pp-home .landing-role { font-size: clamp(17px, 1.65vw, 24px); }
+  html[lang] .landing-main nav a { font-size: 15px; }
+  html[lang] .intro h1,
+  html[lang] .about-page h1 { font-size: clamp(58px, 8.6vw, 144px); }
+  html[lang] .intro-bottom p { font-size: clamp(18px, 1.8vw, 28px); }
+  html[lang] .page-heading h1 { font-size: clamp(52px, 7.4vw, 118px); }
+  html[lang] .work-intro h1 { font-size: clamp(42px, 5.2vw, 80px); }
+  html[lang] .work-intro > p:not(.eyebrow) { font-size: clamp(16px, 1.35vw, 21px); }
+  html[lang] .work-page .work-heading h1 { font-size: clamp(38px, 4.2vw, 64px); }
+  html[lang] .work-heading h2,
+  html[lang] .work-page .professional-section .work-heading h2 { font-size: clamp(30px, 3.4vw, 52px); }
+  html[lang] .work-page .work-intent { font-size: clamp(14px, 1.15vw, 16px); }
+  html[lang] .work-page .card-caption h3 { font-size: clamp(22px, 1.9vw, 32px); }
+  html[lang] .work-page .list-view .card-caption h3 { font-size: clamp(25px, 2.35vw, 37px); }
+  html[lang] .work-page .list-view .card-caption h3 + p { font-size: 14px; }
+  html[lang] .work-page .list-view .card-caption .card-summary { font-size: clamp(14px, 1.1vw, 16px); }
+  html[lang] .work-page .card-caption .card-summary { font-size: clamp(14px, 1vw, 15px); }
+  html[lang] .work-page .card-caption .view-label { font-size: 16px; }
+  html[lang] .featured-caption h3 { font-size: clamp(29px, 3.2vw, 55px); }
+  html[lang] .lab-invite h2 { font-size: clamp(26px, 2.7vw, 44px); }
+  html[lang] .lab-page .play-heading h2 { font-size: clamp(29px, 3.2vw, 53px); }
+  html[lang] .contact-section h2 { font-size: clamp(35px, 4.8vw, 80px); }
+  html[lang] .contact-section p:not(.eyebrow) { font-size: 17px; }
+  html[lang] .case-heading h1 { font-size: clamp(36px, 4.8vw, 80px); }
+  html[lang] .case-summary p { font-size: clamp(17px, 1.45vw, 24px); }
+  html[lang] .case-description h2 { font-size: clamp(26px, 2.35vw, 42px); }
+  html[lang] .case-description > p,
+  html[lang] .process-note p,
+  html[lang] .application-layout p { font-size: clamp(16px, 1.2vw, 19px); }
+  html[lang] .case-description .note { font-size: 14px; }
+  html[lang] .collection-grid h3 { font-size: clamp(21px, 1.95vw, 32px); }
+  html[lang] .next-project a,
+  html[lang] .next-project a > span:first-child { font-size: clamp(28px, 4vw, 66px); }
+  html[lang] .about-copy .lead { font-size: clamp(26px, 2.75vw, 46px); }
+  html[lang] .about-copy > p { font-size: clamp(16px, 1.45vw, 24px); }
+  html[lang] .about-disciplines ul { font-size: 17px; }
+  html[lang] .journey-intro { font-size: clamp(23px, 2.6vw, 42px); }
+  html[lang] .timeline-stop h2 { font-size: clamp(34px, 4vw, 68px); }
+  html[lang] .timeline-stop > p:not(.eyebrow) { font-size: clamp(16px, 1.35vw, 22px); }
+  html[lang] .resume-content .resume-intro { font-size: clamp(18px, 1.6vw, 24px); }
+  html[lang] .resume-content h2 { font-size: clamp(22px, 1.9vw, 30px); }
+  html[lang] .resume-content h3 { font-size: clamp(18px, 1.65vw, 26px); }
+  html[lang] .post-intro h1 { font-size: clamp(46px, 6.7vw, 115px); }
+  html[lang] .post-intro > p { font-size: clamp(15px, 1.2vw, 20px); }
+  html[lang] .closing-title { font-size: clamp(32px, 4.4vw, 75px); }
+
+  /* Specificity intentionally exceeds case-study styles injected at runtime. */
+  #case-content.ar-case .ar-title { font-size: clamp(48px, 6.8vw, 112px); }
+  #case-content.ar-case .ar-deck { font-size: clamp(18px, 1.65vw, 26px); }
+  #case-content.ar-case .ar-top { margin-bottom: clamp(28px, 3.3vw, 55px); }
+  #case-content.ar-case .ar-section { margin-top: clamp(56px, 6.2vw, 100px); }
+  #case-content.ar-case .ar-section-head { margin-bottom: clamp(18px, 2vw, 32px); }
+  #case-content.ar-case .ar-section-head h2 { font-size: clamp(28px, 3.1vw, 49px); }
+  #case-content.ar-case .ar-lead { font-size: clamp(22px, 2.25vw, 35px); }
+  #case-content.ar-case .ar-concept-copy h3 { font-size: clamp(22px, 2.4vw, 35px); }
+  #case-content.ar-case .ar-concept-copy p { font-size: clamp(16px, 1.25vw, 19px); }
+  #case-content.ar-case .ar-system-notes h3 { font-size: 20px; }
+  #case-content.ar-case .ar-type-study strong { font-size: clamp(24px, 2.7vw, 43px); }
+  #case-content.ar-case .ar-guides { max-width: 920px; margin-inline: auto; gap: 18px 20px; }
+  #case-content.ar-case .ar-swatch-color { height: clamp(85px, 10vw, 150px); }
+  #case-content.ar-case .ar-gradient { height: clamp(60px, 7vw, 110px); }
+  #case-content.ar-case .ar-web-frame,
+  #case-content.ar-case .ar-web-details { max-width: 920px; margin-inline: auto; }
+}
+
+@media screen and (min-width: 1000px) {
+  #case-content.ar-case #ar-web { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; align-items: start; }
+  #case-content.ar-case #ar-web .ar-section-head { grid-column: 1 / -1; margin-bottom: 8px; }
+  #case-content.ar-case #ar-web .ar-web-frame { grid-column: 1; grid-row: 2; width: 100%; margin: 0; max-width: none; }
+  #case-content.ar-case #ar-web .ar-web-details { grid-column: 2; grid-row: 2; width: 100%; margin: 0; max-width: none; }
+  #case-content.ar-case #ar-web .ar-web-frame,
+  #case-content.ar-case #ar-web .ar-web-details > figure { min-width: 0; background: #e2e7f0; padding: clamp(12px, 1.4vw, 22px); box-sizing: border-box; }
+  #case-content.ar-case #ar-web .ar-crop { aspect-ratio: 1.65; }
+  #case-content.ar-case #ar-web .ar-web-frame figcaption,
+  #case-content.ar-case #ar-web .ar-web-details figcaption { font-size: 14px; font-weight: 650; margin-top: 8px; }
+  #case-content.ar-case #ar-web .ar-web-actions { grid-column: 1 / -1; grid-row: 3; margin-top: 0; }
+  #case-content.ar-case #ar-web > .ar-caption { grid-column: 1 / -1; grid-row: 4; margin-top: 0; }
+}

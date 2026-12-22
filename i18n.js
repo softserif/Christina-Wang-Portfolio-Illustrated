@@ -1,7 +1,8 @@
 (function () {
   'use strict';
   const KO = {
-  "Christina Wang · Designer": "왕서연 · 디자이너",
+  "Christina Wang · Designer": "디자이너",
+  "Christina Wang — Portfolio": "디자인 포트폴리오",
   "Ideas into": "생각을",
   "experiences": "경험으로",
   "Brand identity, editorial design and interactive web.": "브랜드 아이덴티티부터 편집 디자인, 인터랙티브 웹까지.",
@@ -53,7 +54,7 @@
   "Résumé": "이력서",
   "Design, technology and play": "디자인, 기술 그리고 놀이",
   "DESIGN ✳ TECHNOLOGY ✳ PLAY ✳ CREATIVE EXPLORATION ✳ DESIGN ✳ TECHNOLOGY ✳ PLAY ✳ CREATIVE EXPLORATION ✳ DESIGN ✳ TECHNOLOGY ✳ PLAY ✳ CREATIVE EXPLORATION ✳ DESIGN ✳ TECHNOLOGY ✳ PLAY ✳ CREATIVE EXPLORATION ✳": "디자인 ✳ 기술 ✳ 놀이 ✳ 창의적 탐구 ✳ 디자인 ✳ 기술 ✳ 놀이 ✳ 창의적 탐구 ✳ 디자인 ✳ 기술 ✳ 놀이 ✳ 창의적 탐구 ✳ 디자인 ✳ 기술 ✳ 놀이 ✳ 창의적 탐구 ✳",
-  "Christina Wang / Portfolio": "왕서연 / 포트폴리오",
+  "Christina Wang / Portfolio": "디자인 포트폴리오",
   "Seoul · New York · Los Angeles": "서울 · 뉴욕 · 로스앤젤레스",
   "Journey — Christina Wang": "여정 — 왕서연",
   "A journey through the ideas and disciplines that shape my design practice.": "제 디자인 활동을 형성하는 다양한 아이디어와 분야를 따라가는 여정입니다.",
@@ -500,7 +501,7 @@
   "Thank-you card and promotional content": "감사 카드 및 홍보 콘텐츠",
   "Collaborative donation personality test website": "협업 기부 성향 테스트 웹사이트",
   "Creative coding and interaction": "크리에이티브 코딩 및 인터랙션",
-  "Christina Wang — multidisciplinary designer working across brand identity, editorial storytelling and digital experiences": "왕서연 — 브랜드 아이덴티티, 편집 디자인, 디지털 경험을 아우르는 다분야 디자이너",
+  "Christina Wang — multidisciplinary designer working across brand identity, editorial storytelling and digital experiences": "브랜드 아이덴티티, 편집 디자인, 디지털 경험을 아우르는 다분야 디자이너",
   "Pause": "일시정지",
   "Play": "재생",
   "Pause moving text": "움직이는 텍스트 일시정지",

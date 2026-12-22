@@ -38,32 +38,16 @@
 #cw-language-switch button[aria-pressed=true]:hover { background:#fcfc62; }
 #cw-language-switch button:focus-visible { outline:2px solid #424242; outline-offset:2px; }
 html[lang=ko] {
-  --text-font: "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Manrope",sans-serif;
-  --display-font: "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Manrope",sans-serif;
-  --rounded-font: "Jua","Fredoka","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --text-font: "Manrope","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Avenir Next","Helvetica Neue",Arial,sans-serif;
+  --display-font: var(--text-font);
+  --rounded-font: "Fredoka","Jua","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Arial Rounded MT Bold",ui-rounded,"Avenir Next Rounded",sans-serif;
   --sans: var(--text-font);
 }
 html[lang=ko] body { font-family: var(--text-font); word-break: keep-all; overflow-wrap: anywhere; }
-html[lang=ko] h1, html[lang=ko] h2, html[lang=ko] h3,
-html[lang=ko] nav a, html[lang=ko] .eyebrow, html[lang=ko] .count,
-html[lang=ko] .card-caption p, html[lang=ko] .pp-strip { letter-spacing: -.015em; }
-html[lang=ko] .landing-main h1, html[lang=ko] .about-page h1 {
-  font-family: var(--rounded-font);
-  font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -.035em;
-}
+html[lang=ko] .landing-main h1, html[lang=ko] .about-page h1 { line-height: 1.05; }
 html[lang=ko] .landing-main.pp-home h1 { max-width: none; white-space: nowrap; }
 html[lang=ko] .pp-home h1 em { display: inline; font: inherit; }
 html[lang=ko] .about-page h1 em { font: inherit; }
-html[lang=ko] .work-heading h1,
-html[lang=ko] .work-heading h2,
-html[lang=ko] .case-heading h1,
-html[lang=ko] .page-heading h1,
-html[lang=ko] .work-intro h1,
-html[lang=ko] .card-caption h3,
-html[lang=ko] .timeline-stop h2,
-html[lang=ko] .resume-content h2 { font-family: var(--rounded-font); font-weight: 400; }
 html[lang=ko] .case-heading h1 { line-height: 1.08; overflow-wrap:anywhere; }
 html[lang=ko] .card-caption h3 { line-height: 1.2; }
 html[lang=ko] .landing-role { line-height: 1.55; max-width: 34ch; }

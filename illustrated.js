@@ -32,7 +32,7 @@ function layoutThread(){
  const hero=rect('[data-art="hero"]'),process=rect('[data-art="process"]'),work=rect('.work-section'),table=rect('.work-table'),lab=rect('[data-art="lab"]'),contact=rect('[data-art="contact"]'),footer=rect('footer'),chapter=rect('.chapter'),contactSection=rect('.contact');
  heroBounds=hero;
  const left=Math.max(9,Math.min(46,rect('.hero-copy').l-15)),right=W-left;
- const entry=at(hero,1,.025), exit=at(hero,1,.974);
+ const entry=at(hero,1,.142), exit=at(hero,1,.925);
  const f=at(process,.07,.75),g=at(process,.42,.89),h=at(process,.92,.77);
  const k=at(lab,.91,.18),l=at(lab,.93,.76),n=at(lab,.19,.86);
  const o=at(contact,.12,.80),q=at(contact,.52,.88),r=at(contact,.95,.77);
@@ -91,11 +91,19 @@ function paintThread(load){
  let pos=length;
  for(let i=1;i<samples.length;i++){if(samples[i].y>reveal&&samples[i-1].y<=reveal){const a=samples[i-1],b=samples[i];pos=a.l+(b.l-a.l)*clamp((reveal-a.y)/Math.max(1,b.y-a.y));break}}
  trace.style.strokeDashoffset=String(Math.max(0,length-pos));const point=trace.getPointAtLength(pos);
- tip.setAttribute('cx',point.x);tip.setAttribute('cy',point.y);
+ tip.setAttribute("transform","translate("+point.x+" "+point.y+")");
  let h=heroBounds;const inside=point.x>h.l&&point.x<h.r&&point.y>h.t&&point.y<h.b;tip.style.opacity=inside?'0':'1';
  const progress=clamp((reveal-h.t)/Math.max(1,h.h));
- heroArt.style.setProperty('--art-remaining',((1-progress)*100).toFixed(2)+'%');
+ heroArt.style.setProperty("--art-remaining",((1-progress)*100).toFixed(2)+"%");updateBloomProgress(max);
 }
+const progressButton=document.getElementById('bloom-progress'),petals=[...progressButton.querySelectorAll('.progress-petal')];
+function updateBloomProgress(max){const progress=max>0?clamp(scrollY/max):0,visible=scrollY>innerHeight*.55;progressButton.hidden=!visible;progressButton.classList.toggle('is-visible',visible);petals.forEach((p,i)=>p.classList.toggle('is-grown',progress*petals.length>=i+.55))}
+progressButton.addEventListener('click',()=>scrollTo({top:0,behavior:motion.matches?'instant':'smooth'}));
+const blossom=document.getElementById('hero-blossom');let bloomTimer;
+blossom.addEventListener('click',()=>{clearTimeout(bloomTimer);blossom.classList.remove('is-blooming');void blossom.offsetWidth;blossom.classList.add('is-blooming');bloomTimer=setTimeout(()=>blossom.classList.remove('is-blooming'),800)});
+const labFlower=document.getElementById('pixel-lab');
+labFlower.addEventListener('click',()=>{const lit=labFlower.getAttribute('aria-pressed')!=='true';labFlower.setAttribute('aria-pressed',String(lit));labFlower.classList.toggle('is-lit',lit)});
+if(!motion.matches&&'IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-seen');observer.unobserve(e.target)}}),{threshold:.13});cards.forEach(card=>{card.classList.add('reveal-card');observer.observe(card)})}
 layoutThread();request();
 if(document.fonts)document.fonts.ready.then(()=>{layoutThread();request()});
 const ro=new ResizeObserver(()=>{layoutThread();request()});ro.observe(document.querySelector('main'));ro.observe(document.querySelector('footer'));

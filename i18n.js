@@ -10,3 +10,5 @@
   removeSwitcher();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', removeSwitcher, {once:true});
 })();
+
+(() => {const root=document.documentElement;if(!matchMedia("(pointer:fine) and (hover:hover)").matches)return;root.classList.add("flower-cursor");let timer;document.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")return;root.classList.add("cursor-lit");clearTimeout(timer);timer=setTimeout(()=>root.classList.remove("cursor-lit"),420)},{passive:true});addEventListener("blur",()=>root.classList.remove("cursor-lit"));})();

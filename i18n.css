@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400..700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
 /* Localized typography and persistent language control. */
 #cw-language-switch {
   position: fixed;
@@ -59,3 +60,11 @@ html[lang=ko] p, html[lang=ko] .decision-list dd { line-height: 1.65; }
 }
 @media print { #cw-language-switch { display:none !important; } }
 @media (prefers-reduced-motion:reduce) { #cw-language-switch button { transition:none; } }
+/* Illustrated edition: shared case-study palette and editorial typography. */
+html:root,html[lang=ko]:root{--paper:#f8f3e7;--ink:#254539;--muted:#65786c;--line:#b9c0ad;--canary-yellow:#e5b75b;--accent:#e5b75b;--pp-yellow:#e5b75b;--pp-ink:#254539;--silver:#c2cbb7;--silver-2:#8d9f79;--text-font:'DM Sans','Noto Sans KR',sans-serif;--display-font:'Fraunces','Noto Sans KR',Georgia,serif;--rounded-font:'Fraunces','Noto Sans KR',Georgia,serif;--sans:'DM Sans','Noto Sans KR',sans-serif}
+body:not(.sketch-home){background:#f8f3e7!important;color:#254539!important;font-family:'DM Sans','Noto Sans KR',sans-serif!important;}
+body:not(.sketch-home) .site-header{background:#f8f3e7!important;color:#254539!important;border-color:#b9c0ad!important;}
+body:not(.sketch-home) main h1,body:not(.sketch-home) main h2,body:not(.sketch-home) .card-caption h3{font-family:'Fraunces','Noto Sans KR',Georgia,serif!important;color:#254539!important;font-weight:550!important;letter-spacing:-.045em!important;}
+body:not(.sketch-home) .site-header a:hover,body:not(.sketch-home) .site-header a:focus-visible{color:#ad4c2a!important;}
+body:not(.sketch-home) #cw-language-switch{background:#f8f3e7!important;border-color:#b9c0ad!important;}
+body:not(.sketch-home) #cw-language-switch button[aria-pressed=true]{background:#254539!important;color:#f8f3e7!important;}

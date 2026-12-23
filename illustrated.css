@@ -72,3 +72,32 @@ footer.wrap{padding-bottom:58px}
  #thread-tip{r:3.2}
 }
 @media(max-width:370px){.work-table{grid-template-columns:1fr}.card-meta h3{font-size:23px}.card-meta p{font-size:13px}}
+
+/* The commissioned-style illustration series, traced into real SVG contours. */
+.hero{grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:clamp(12px,2.1vw,32px);min-height:clamp(550px,75svh,740px)}
+.hero h1{font-size:clamp(57px,5.95vw,88px);letter-spacing:-.037em}
+.hero .intro{font-size:16px}
+.hero-illustration{width:100%;padding:0;max-width:none}
+.hero-artwork{position:relative;aspect-ratio:1400/788;width:100%}
+.vector-art{display:block;width:100%;height:auto;object-fit:contain;mix-blend-mode:multiply}
+.hero-artwork .vector-art,.hero-copper{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-copper-guide{opacity:.14}
+.hero-copper-active{clip-path:inset(0 0 var(--art-remaining,0%) 0)}
+.art-caption{margin:15px 0 0;padding:0;font-size:11px;max-width:none;justify-content:flex-start}
+.chapter{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-top:35px;padding-bottom:48px}
+.chapter-art{width:100%;max-width:445px;margin:0 auto}
+.lab-drawing{width:100%;max-width:435px;justify-self:center}
+.contact-drawing{width:100%;max-width:365px;justify-self:center}
+.lab,.contact{padding-block:38px}
+#story-thread svg,#story-thread path{pointer-events:none}
+@media(max-width:760px){
+ .hero{display:flex;flex-direction:column;min-height:0;gap:28px;padding-top:28px;padding-bottom:36px}
+ .hero h1{font-size:clamp(55px,12.2vw,84px)}
+ .hero-illustration{max-width:630px;margin:0}
+ .chapter{display:grid;grid-template-columns:1fr;gap:5px;padding-block:35px 42px}
+ .chapter-art{max-width:320px}
+ .lab,.contact{padding-block:38px;gap:5px}
+ .lab-drawing,.contact-drawing{max-width:300px}
+ .art-caption{font-size:10px;margin-top:12px}
+}
+@media(prefers-reduced-motion:reduce){.hero-copper-active{clip-path:none!important}}

@@ -25,7 +25,7 @@ function render(canvas,t,load){
  const a=artist(ctx),{line,curve,poly,ellipse,star,flower,book,pencil,window}=a;
  if(canvas.dataset.art==='hero'){
   // A modular flower-desk plan, book, and digital window, united by the copper thread.
-  ctx.save();ctx.translate(0,Math.sin(t*Math.PI)*-9);
+  ctx.save();
   ellipse(349,510,215,24,-.025,'#d5d2bf72',null);
   book(298,352,1.05);
   window(496,307,.88);
@@ -39,7 +39,7 @@ function render(canvas,t,load){
   }
   ellipse(0,0,30,30,0,paper,ink,2.5);star(0,0,11,accent);
   ctx.restore();
-  pencil(576,439,.85+.14*t,.75);
+  pencil(576,439,.85,.75);
   star(130,180,13,accent);star(541,100,10,soft);
   for(let i=0;i<6;i++){let x=135+i*17;line([p(x,538+i%2*5),p(x+8,538+i%2*5)],soft,1,1.6)}
   ctx.restore();
@@ -78,17 +78,18 @@ const rect=selector=>{const r=document.querySelector(selector).getBoundingClient
 const at=(r,x,y)=>[r.l+r.w*x,r.t+r.h*y];
 function layoutThread(){
  const W=document.documentElement.clientWidth,H=document.documentElement.scrollHeight,mobile=W<=760;
- const hero=rect('[data-art="hero"]'),process=rect('[data-art="process"]'),work=rect('.work-section'),table=rect('.work-table'),lab=rect('[data-art="lab"]'),contact=rect('[data-art="contact"]'),footer=rect('footer'),chapter=rect('.chapter');
+ const hero=rect('[data-art="hero"]'),process=rect('[data-art="process"]'),work=rect('.work-section'),table=rect('.work-table'),lab=rect('[data-art="lab"]'),contact=rect('[data-art="contact"]'),footer=rect('footer'),chapter=rect('.chapter'),contactSection=rect('.contact');
  const left=Math.max(9,Math.min(48,rect('.hero-copy').l-15)),right=W-left;
- const b=at(hero,.86,.08), c=at(hero,.95,.34), d=at(hero,.87,.75), e=at(hero,.59,.91);
+ const b=at(hero,.86,.08), c=at(hero,.95,.34), d=at(hero,.87,.75), pen=at(hero,.711,.762), e=at(hero,.59,.91);
  const f=at(process,.08,.67), g=at(process,.43,.87), h=at(process,.96,.70);
  const k=at(lab,.88,.17), l=at(lab,.82,.72), n=at(lab,.20,.84);
  const o=at(contact,.08,.67), q=at(contact,.45,.84), r=at(contact,.86,.70);
  const fmt=(v)=>Math.round(v*10)/10, xy=(a)=>a.map(fmt).join(' ');
  const parts=[];const M=(a)=>parts.push('M '+xy(a)),L=(a)=>parts.push('L '+xy(a)),C=(a,b,c)=>parts.push('C '+[a,b,c].map(xy).join(' '));
- M([right,0]);C([right,hero.t*.65],[right,hero.t*.8],b);
- C(at(hero,.99,.01),at(hero,1,.22),c);C(at(hero,.99,.50),at(hero,1,.63),d);
- C(at(hero,.81,.89),at(hero,.72,.96),e);
+ M([right,0]);C([right,hero.t*.65],at(hero,.96,-.015),b);
+ C(at(hero,.78,.19),at(hero,.97,.23),c);C(at(hero,.95,.48),at(hero,.99,.65),d);
+ C(at(hero,.82,.82),at(hero,.75,.84),pen);
+ C(at(hero,.68,.70),at(hero,.49,.85),e);
  // Route through the open gap between sections rather than across the copy.
  const gap=Math.max(hero.b+8,chapter.t-15);
  C([e[0]-35,gap],[right,gap-18],[right,gap]);
@@ -105,19 +106,24 @@ function layoutThread(){
  }
  // Through the project exhibition, use the gutters; keep artwork unobscured.
  const workEntry=work.t+12,workExit=work.b-15;
- C([h[0]+40,h[1]+32],[right,workEntry-16],[right,workEntry]);
- C([right+4,table.t-18],[right-6,table.t+18],[right,table.t+50]);
+ const chapterGap=chapter.b-24;
+ C([h[0]+22,h[1]+32],[h[0]+30,chapterGap],[h[0]+65,chapterGap]);
+ C([W*.74,chapterGap+1],[right,chapterGap],[right,workEntry]);
+ C([right,table.t-18],[right,table.t+18],[right,table.t+50]);
  L([right,workExit-22]);C([right,workExit],[right-10,workExit+8],[right-24,workExit+8]);
  // A flowing line wraps the code window, then crosses to the final envelope.
- C([right-4,workExit+38],[right,lab.t+7],k);
- C(at(lab,1,.33),at(lab,.96,.55),l);
+ C([right-4,workExit+38],at(lab,.98,.08),k);
+ C(at(lab,.82,.27),at(lab,1,.55),l);
  C(at(lab,.65,.91),at(lab,.34,.98),n);
  const between=rect('.contact').t-10;
  if(mobile){C([left,between-25],[left,between-16],[left,between]);L([left,contact.t+contact.h*.50]);C([left,contact.t+contact.h*.66],at(contact,.01,.70),o)}
  else{C([n[0]-25,between],[left,between-20],[left,between]);C([left,contact.t-4],[left,contact.t+contact.h*.53],o)}
  C(at(contact,.17,.91),at(contact,.32,.97),q);C(at(contact,.64,.91),at(contact,.82,.91),r);
- C([r[0]+45,r[1]+30],[right,footer.t+7],[right,footer.t+20]);
- C([right,footer.t+42],[right-16,footer.b-22],[right-38,footer.b-20]);
+ // Sweep under the contact layout, not across its text or links.
+ const contactGap=contactSection.b-17;
+ C([r[0]+30,r[1]+16],[r[0]+25,contactGap],[r[0]+65,contactGap]);
+ C([W*.72,contactGap],[right,contactGap-4],[right,contactGap+14]);
+ C([right,footer.t+28],[right,footer.b-20],[right-38,footer.b-20]);
  const finish=[right-38,footer.b-20]; // a little loop, like signing off a drawing
  C([finish[0]-19,finish[1]+2],[finish[0]-25,finish[1]-17],[finish[0]-11,finish[1]-20]);
  C([finish[0]+9,finish[1]-24],[finish[0]+18,finish[1]+1],[finish[0]+30,finish[1]+1]);

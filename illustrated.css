@@ -239,3 +239,73 @@ body.sketch-home{--paper:#f8f1e1;--accent:#a64e34;background:var(--paper)}
  .topbar nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));justify-content:start;gap:3px 9px;font-size:13px;padding-top:9px;border-top:1px solid #c6c5af}
  .topbar nav a{padding-block:5px;white-space:normal}
 }
+
+/* Gallery defaults to a lightly overlapping collection of mounted editorial prints. */
+.work-section .section-top{margin-bottom:22px}
+.work-section .table-guide{padding:10px 0 6px}
+.work-table.arrange{background:none;gap:28px 2px;padding:21px 15px 28px;isolation:isolate;overflow:visible}
+.work-section .arrange .work-card{
+ --dx:0px;--dy:0px;--offset-x:0px;--offset-y:0px;
+ border:1px solid #e1dbc9;padding:12px 12px 16px;
+ box-shadow:0 4px 8px #31453515,0 15px 28px #31453515;
+ transform:translate(calc(var(--dx) + var(--offset-x)),calc(var(--dy) + var(--offset-y))) rotate(var(--rot));
+ z-index:var(--layer,2)
+}
+.work-section .arrange .w1{--offset-x:-3px;--offset-y:0px;--layer:3}
+.work-section .arrange .w2{--offset-x:-3px;--offset-y:10px;--layer:4}
+.work-section .arrange .w3{--offset-x:-6px;--offset-y:0px;--layer:2}
+.work-section .arrange .w4{--offset-x:2px;--offset-y:3px;--layer:2}
+.work-section .arrange .w5{--offset-x:1px;--offset-y:0px;--layer:4}
+.work-section .arrange .w6{--offset-x:-4px;--offset-y:12px;--layer:3}
+.work-section .arrange .w7{--offset-x:-1px;--offset-y:0px;--layer:3}
+.work-section .arrange .w8{--offset-x:-5px;--offset-y:9px;--layer:4}
+.work-section .arrange .work-card:hover,.work-section .arrange .work-card:focus-visible{
+ transform:translate(calc(var(--dx) + var(--offset-x)),calc(var(--dy) + var(--offset-y) - 8px)) rotate(0) scale(1.02);
+ z-index:1000!important;box-shadow:0 12px 32px #32463532;color:var(--ink)
+}
+.work-section .arrange .work-card.dragging{
+ transform:translate(calc(var(--dx) + var(--offset-x)),calc(var(--dy) + var(--offset-y))) rotate(0)!important;
+ z-index:1001!important
+}
+.work-section .arrange .card-meta{padding:13px 4px 1px}
+.work-section .arrange .card-meta h3{font-size:clamp(18px,1.85vw,24px)}
+.work-section .arrange .card-meta p{font-size:12px}
+@media(max-width:760px){
+ .work-table.arrange{gap:20px 5px;padding:10px 5px 20px}
+ .work-section .arrange .work-card{padding:7px 7px 10px;transform:rotate(calc(var(--rot) * .45))!important;cursor:pointer;touch-action:auto}
+ .work-section .arrange .work-card:hover,.work-section .arrange .work-card:focus-visible{transform:rotate(0)!important}
+ .work-section .arrange .card-meta{padding:8px 2px 1px}
+ .work-section .arrange .card-meta h3{font-size:16px}
+ .work-section .arrange .card-meta p{font-size:11px}
+ .table-guide{display:none}
+}
+@media(max-width:370px){.work-table.arrange{gap:20px;padding-inline:8px}.work-section .arrange .card-meta h3{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.work-section .arrange .work-card{transition:none}}
+
+/* Mounted prints: rounded stock, fine rim, contact shadow and soft depth. */
+.work-section .arrange .work-card{
+ border-radius:15px;
+ background:linear-gradient(145deg,#fffefa 0%,#fffdf7 62%,#f6f1e5 100%);
+ border:1px solid #e0d8c5;
+ box-shadow:inset 0 1px 0 #fff,0 2px 0 #d3cbb5,0 4px 5px #31453516,0 9px 18px #31453522,0 22px 30px -16px #31453537;
+}
+.work-section .arrange .card-image{border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px #d5cdbb38}
+.work-section .arrange .work-card:hover,.work-section .arrange .work-card:focus-visible{
+ box-shadow:inset 0 1px 0 #fff,0 2px 0 #d3cbb5,0 10px 20px #32463525,0 25px 38px -12px #32463538;
+}
+@media(max-width:760px){.work-section .arrange .work-card{border-radius:11px}.work-section .arrange .card-image{border-radius:6px}}
+
+/* The ink is now an actual stroke, drawn only as the reader scrolls. */
+body.sketch-home{--paper:#f7f2e8}
+#thread-connections .thread-guide{opacity:0}
+#thread-leaves g:not(.grown){opacity:0}
+.scene-thread{fill:none;stroke:#d27c50;stroke-width:4.1;stroke-linecap:round;stroke-linejoin:round;opacity:.96;pointer-events:none}
+.hero,.chapter,.lab,.contact{grid-template-columns:minmax(0,.73fr) minmax(0,1.27fr);gap:clamp(16px,2.5vw,38px)}
+.hero{min-height:clamp(470px,71svh,680px)}
+.pixel-lab{left:79%;top:24%}
+@media(max-width:760px){
+ .hero,.chapter,.lab,.contact{grid-template-columns:1fr;gap:12px;min-height:0}
+ .hero-illustration,.chapter-art,.lab-artwork,.contact-drawing{max-width:570px}
+ .pixel-lab{left:79%;top:24%}
+}
+@media(prefers-reduced-motion:reduce){.scene-thread{stroke-dashoffset:0!important}}

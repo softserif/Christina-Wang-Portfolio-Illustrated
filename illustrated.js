@@ -7,7 +7,7 @@ function frame(now){scheduled=false;const load=motion.matches?1:clamp((now-initi
 function request(){if(!scheduled){scheduled=true;requestAnimationFrame(frame)}}
 addEventListener('scroll',request,{passive:true});
 addEventListener('resize',()=>{layoutThread();request()});
-const cards=[...document.querySelectorAll('.work-card')],table=document.getElementById('work-table');let z=10,arranging=false;
+const cards=[...document.querySelectorAll('.work-card')],table=document.getElementById('work-table');let z=10,arranging=true;
 cards.forEach(card=>{
  card.style.setProperty('--rot',card.dataset.turn+'deg');
  const offset={x:0,y:0};card._offset=offset;let start=null,dragged=false;
@@ -18,7 +18,7 @@ cards.forEach(card=>{
 });
 function reset(){z=10;cards.forEach(card=>{card._offset.x=0;card._offset.y=0;card.style.removeProperty('--dx');card.style.removeProperty('--dy');card.style.removeProperty('z-index')})}const arrangeButton=document.getElementById('arrange-table'),resetButton=document.getElementById('reset-table');
 function setArrange(next){arranging=next;table.classList.toggle('arrange',next);arrangeButton.setAttribute('aria-pressed',String(next));arrangeButton.textContent=next?'Return to grid':'Play with the cards ✳';resetButton.hidden=!next;reset();request()}
-arrangeButton.addEventListener('click',()=>setArrange(!arranging));resetButton.addEventListener('click',reset);desktop.addEventListener('change',()=>setArrange(false));
+arrangeButton.addEventListener('click',()=>setArrange(!arranging));resetButton.addEventListener('click',reset);
 // Connect exactly to the sampled pixels where the terracotta line intersects each crop.
 // Paths are only drawn in the negative space between scenes; never on top of the artwork.
 const svg=document.getElementById('story-thread'),lineLayer=document.getElementById('thread-connections'),leafLayer=document.getElementById('thread-leaves');
@@ -32,8 +32,8 @@ function layoutThread(){
  const hero=rect('[data-art="hero"]'),process=rect('[data-art="process"]'),lab=rect('[data-art="lab"]'),contact=rect('[data-art="contact"]'),work=rect('.work-section'),grid=rect('.work-table');
  const key=[W,H,...[hero,process,lab,contact,grid].flatMap(r=>[r.l,r.t,r.w,r.h])].map(v=>Math.round(v*10)).join(':');if(lastLayout===key)return;lastLayout=key;
  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.height=H+'px';lineLayer.replaceChildren();leafLayer.replaceChildren();links=[];leaves=[];
- const point=(r,x,bottom)=>[r.l+(x-145)/650*r.w,bottom?r.b:r.t];
- const A=point(hero,473.5,true),B=point(process,473.5,false),C=point(process,380,true),D=point(lab,380,false),E=point(lab,552,true),F=point(contact,552,false);
+ const point=(r,x,bottom)=>[r.l+(x-180)/650*r.w,bottom?r.b:r.t];
+ const A=point(hero,400,true),B=point(process,400,false),C=point(process,510,true),D=point(lab,510,false),E=point(lab,570,true),F=point(contact,570,false);
  const lane=Math.min(W-13,grid.r+(mobile?22:Math.max(32,(W-grid.r)*.36)));
  const sway=mobile?8:22;
  const add=(d,a,b,scale)=>{element('path',{d,class:'thread-guide','stroke-width':scale},lineLayer);const ink=element('path',{d,class:'thread-ink','stroke-width':scale,pathLength:1,'stroke-dasharray':'1 1','stroke-dashoffset':'1'},lineLayer);links.push({ink,start:a[1],end:b[1]});return ink};
@@ -64,7 +64,8 @@ function layoutThread(){
 function paintThread(load){
  if(!links.length)layoutThread();
  const max=document.documentElement.scrollHeight-innerHeight;
- const reveal=motion.matches||scrollY>=max-4?Infinity:scrollY+innerHeight*(.72+.25*load);
+ const reveal=motion.matches||scrollY>=max-4?Infinity:scrollY+innerHeight*(.45+.12*load);
+ document.querySelectorAll(".scene-thread").forEach(path=>{const art=path.ownerSVGElement,r=art.getBoundingClientRect(),vb=art.viewBox.baseVal,b=path.getBBox();const start=r.top+scrollY+(b.y-vb.y)/vb.height*r.height,end=r.top+scrollY+(b.y+b.height-vb.y)/vb.height*r.height;path.setAttribute("stroke-dashoffset",String(1-clamp((reveal-start)/Math.max(1,end-start))))});
  links.forEach(({ink,start,end})=>{ink.setAttribute('stroke-dashoffset',String(1-clamp((reveal-start)/Math.max(1,end-start))))});
  leaves.forEach(({g,y})=>g.classList.toggle('grown',reveal>=y));
  updateBloomProgress(max);

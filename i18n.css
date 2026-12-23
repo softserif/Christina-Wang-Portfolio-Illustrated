@@ -1,70 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400..700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
-/* Localized typography and persistent language control. */
-#cw-language-switch {
-  position: fixed;
-  right: max(20px, env(safe-area-inset-right));
-  bottom: max(20px, env(safe-area-inset-bottom));
-  z-index: 1200;
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  padding: 4px;
-  border: 1px solid #424242;
-  border-radius: 999px;
-  background: #feffea;
-  box-shadow: 0 4px 18px rgba(42,42,42,.12);
-}
-#cw-language-switch button {
-  appearance: none;
-  min-width: 48px;
-  min-height: 42px;
-  border: 0;
-  border-radius: 999px;
-  padding: 6px 13px;
-  background: transparent;
-  color: #424242;
-  cursor: pointer;
-  font: 700 13px/1 "Manrope","Noto Sans KR","Apple SD Gothic Neo",Arial,sans-serif;
-  letter-spacing: 0;
-  white-space: nowrap;
-  transition: background .18s ease,color .18s ease;
-}
-#cw-language-switch button[lang=ko] {
-  font-family: "Jua","Noto Sans KR","Apple SD Gothic Neo",sans-serif;
-  font-weight: 400;
-  font-size: 15px;
-}
-#cw-language-switch button[aria-pressed=true] { background: #fcfc62; color:#252525; }
-#cw-language-switch button:hover { background:#f0f0bf; }
-#cw-language-switch button[aria-pressed=true]:hover { background:#fcfc62; }
-#cw-language-switch button:focus-visible { outline:2px solid #424242; outline-offset:2px; }
-html[lang=ko] {
-  --text-font: "Manrope","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Avenir Next","Helvetica Neue",Arial,sans-serif;
-  --display-font: var(--text-font);
-  --rounded-font: "Fredoka","Jua","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Arial Rounded MT Bold",ui-rounded,"Avenir Next Rounded",sans-serif;
-  --sans: var(--text-font);
-}
-html[lang=ko] body { font-family: var(--text-font); word-break: keep-all; overflow-wrap: anywhere; }
-html[lang=ko] .landing-main h1, html[lang=ko] .about-page h1 { line-height: 1.05; }
-html[lang=ko] .landing-main.pp-home h1 { max-width: none; white-space: nowrap; }
-html[lang=ko] .pp-home h1 em { display: inline; font: inherit; }
-html[lang=ko] .about-page h1 em { font: inherit; }
-html[lang=ko] .case-heading h1 { line-height: 1.08; overflow-wrap:anywhere; }
-html[lang=ko] .card-caption h3 { line-height: 1.2; }
-html[lang=ko] .landing-role { line-height: 1.55; max-width: 34ch; }
-html[lang=ko] p, html[lang=ko] .decision-list dd { line-height: 1.65; }
-@media (max-width:650px) {
-  #cw-language-switch { right:max(12px,env(safe-area-inset-right)); bottom:max(12px,env(safe-area-inset-bottom)); }
-  #cw-language-switch button { min-height:40px; padding:5px 11px; }
-  html[lang=ko] .landing-main.pp-home h1 { font-size:clamp(46px,12vw,76px); }
-}
-@media print { #cw-language-switch { display:none !important; } }
-@media (prefers-reduced-motion:reduce) { #cw-language-switch button { transition:none; } }
-/* Illustrated edition: shared case-study palette and editorial typography. */
-html:root,html[lang=ko]:root{--paper:#f8f3e7;--ink:#254539;--muted:#65786c;--line:#b9c0ad;--canary-yellow:#e5b75b;--accent:#e5b75b;--pp-yellow:#e5b75b;--pp-ink:#254539;--silver:#c2cbb7;--silver-2:#8d9f79;--text-font:'DM Sans','Noto Sans KR',sans-serif;--display-font:'Fraunces','Noto Sans KR',Georgia,serif;--rounded-font:'Fraunces','Noto Sans KR',Georgia,serif;--sans:'DM Sans','Noto Sans KR',sans-serif}
-body:not(.sketch-home){background:#f8f3e7!important;color:#254539!important;font-family:'DM Sans','Noto Sans KR',sans-serif!important;}
-body:not(.sketch-home) .site-header{background:#f8f3e7!important;color:#254539!important;border-color:#b9c0ad!important;}
-body:not(.sketch-home) main h1,body:not(.sketch-home) main h2,body:not(.sketch-home) .card-caption h3{font-family:'Fraunces','Noto Sans KR',Georgia,serif!important;color:#254539!important;font-weight:550!important;letter-spacing:-.045em!important;}
-body:not(.sketch-home) .site-header a:hover,body:not(.sketch-home) .site-header a:focus-visible{color:#ad4c2a!important;}
-body:not(.sketch-home) #cw-language-switch{background:#f8f3e7!important;border-color:#b9c0ad!important;}
-body:not(.sketch-home) #cw-language-switch button[aria-pressed=true]{background:#254539!important;color:#f8f3e7!important;}
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wdth,wght@100,400..700&family=Manrope:wght@400..800&display=swap');
+/* The illustrated edition shares the original English typography, with its own palette. */
+html:root{--paper:#f8f3e7;--ink:#254539;--muted:#526b5d;--line:#b9c0ad;--canary-yellow:#e5b75b;--accent:#e5b75b;--pp-yellow:#e5b75b;--pp-ink:#254539;--silver:#c2cbb7;--silver-2:#8d9f79;--text-font:'Manrope','Helvetica Neue',Arial,sans-serif;--display-font:var(--text-font);--rounded-font:'Fredoka','Arial Rounded MT Bold',sans-serif;--sans:var(--text-font)}
+#cw-language-switch{display:none!important}
+body:not(.sketch-home){background:#f8f3e7!important;color:#254539!important;font-family:var(--text-font)!important}
+body:not(.sketch-home) .site-header{background:#f8f3e7!important;color:#254539!important;border-color:#b9c0ad!important}
+body:not(.sketch-home) main h1,body:not(.sketch-home) main h2,body:not(.sketch-home) .card-caption h3{font-family:var(--rounded-font)!important;color:#254539!important;font-weight:500!important;letter-spacing:-.03em!important}
+body:not(.sketch-home) .site-header a:hover,body:not(.sketch-home) .site-header a:focus-visible{color:#ad4c2a!important}

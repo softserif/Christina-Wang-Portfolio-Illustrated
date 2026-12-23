@@ -57,15 +57,23 @@ function layoutThread(){
    if(!mobile){const len=ink.getTotalLength();for(let i=1;i<=Math.min(4,n);i++){const target=y1+(span*i/(Math.min(4,n)+1));let lo=0,hi=len;for(let it=0;it<20;it++){const mid=(lo+hi)/2;if(ink.getPointAtLength(mid).y<target)lo=mid;else hi=mid}const p=ink.getPointAtLength((lo+hi)/2),side=i%2?1:-1;const g=element('g',{transform:`translate(${p.x} ${p.y}) scale(${side} 1)`},leafLayer);element('path',{d:'M0 0 Q 11 -11 15 -24 Q 29 -19 17 -9 Q 10 -5 0 0 M 4 -5 Q 13 -12 15 -21'},g);leaves.push({g,y:p.y-12})}}
  };
  const scale=Math.max(1.7,Math.min(3.6,hero.w/650*4.1));
- route(A,B,.8,.8,scale,mobile?'gutter':false);
- route(C,D,.5,.4,scale,true);
- route(E,F,.6,.6,scale,mobile?'gutter':false);
+ route(A,B,0,0,scale,mobile?'gutter':false);
+ route(C,D,-.8,-.65,scale,true);
+ route(E,F,.8,.8,scale,mobile?'gutter':false);
 }
 function paintThread(load){
  if(!links.length)layoutThread();
- const max=document.documentElement.scrollHeight-innerHeight;
- const reveal=motion.matches||scrollY>=max-4?Infinity:scrollY+innerHeight*(.45+.12*load);
- document.querySelectorAll(".scene-thread").forEach(path=>{const art=path.ownerSVGElement,r=art.getBoundingClientRect(),vb=art.viewBox.baseVal,b=path.getBBox();const start=r.top+scrollY+(b.y-vb.y)/vb.height*r.height,end=r.top+scrollY+(b.y+b.height-vb.y)/vb.height*r.height;path.setAttribute("stroke-dashoffset",String(1-clamp((reveal-start)/Math.max(1,end-start))))});
+ const max=Math.max(0,document.documentElement.scrollHeight-innerHeight);
+ // Map the whole ink journey to actual scroll position, not time or direction.
+ // At the top all strokes are hidden; scrolling backwards rewinds every segment.
+ const scenes=[...document.querySelectorAll(".scene-thread")].map(path=>{
+   const art=path.ownerSVGElement,r=art.getBoundingClientRect(),vb=art.viewBox.baseVal,b=path.getBBox();
+   return {path,start:r.top+scrollY+(b.y-vb.y)/vb.height*r.height,end:r.top+scrollY+(b.y+b.height-vb.y)/vb.height*r.height};
+ });
+ const first=scenes[0]?.start??0,last=scenes.at(-1)?.end??document.documentElement.scrollHeight;
+ const progress=max>0?clamp(scrollY/max):0;
+ const reveal=motion.matches||scrollY>=max-1?Infinity:first+(last-first)*progress;
+ scenes.forEach(({path,start,end})=>path.setAttribute("stroke-dashoffset",String(1-clamp((reveal-start)/Math.max(1,end-start)))));
  links.forEach(({ink,start,end})=>{ink.setAttribute('stroke-dashoffset',String(1-clamp((reveal-start)/Math.max(1,end-start))))});
  leaves.forEach(({g,y})=>g.classList.toggle('grown',reveal>=y));
  updateBloomProgress(max);

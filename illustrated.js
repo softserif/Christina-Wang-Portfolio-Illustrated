@@ -137,19 +137,33 @@ if(!motion.matches&&'IntersectionObserver' in window){const observer=new Interse
 layoutThread();request();
 if(document.fonts)document.fonts.ready.then(()=>{layoutThread();request()});
 const ro=new ResizeObserver(()=>{layoutThread();request()});ro.observe(document.querySelector('main'));ro.observe(document.querySelector('footer'));
-// Silent Higgsfield hero loop. Play only while visible and honor reduced motion.
-const heroVideo=document.getElementById('hero-motion');
-if(heroVideo){
- const layer=heroVideo.closest('foreignObject');
- heroVideo.muted=true;heroVideo.loop=true;heroVideo.playsInline=true;
- heroVideo.addEventListener('playing',()=>layer.classList.add('is-video-ready'));
- heroVideo.addEventListener('error',()=>layer.classList.remove('is-video-ready'));
- let visible=true;
- const refreshVideo=()=>{if(visible&&!motion.matches&&!document.hidden){heroVideo.play().catch(()=>layer.classList.remove('is-video-ready'))}else{heroVideo.pause();if(motion.matches)layer.classList.remove('is-video-ready')}};
- if('IntersectionObserver' in window){const io=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;refreshVideo()},{threshold:.15});io.observe(heroVideo.closest('svg'))}
- motion.addEventListener('change',refreshVideo);
- document.addEventListener('visibilitychange',refreshVideo);
- refreshVideo();
-}
+// The three Higgsfield loops share the illustration's coordinate system.
+document.querySelectorAll('.scene-loop').forEach(video=>{
+ const layer=video.closest('foreignObject');
+ video.muted=true;video.loop=true;video.playsInline=true;
+ video.playbackRate=Number(video.dataset.speed||1);
+ video.addEventListener('playing',()=>layer.classList.add('is-video-ready'));
+ video.addEventListener('error',()=>layer.classList.remove('is-video-ready'));
+ let visible=false;
+ const refresh=()=>{
+  if(visible&&!motion.matches&&!document.hidden)video.play().catch(()=>layer.classList.remove('is-video-ready'));
+  else{video.pause();if(motion.matches)layer.classList.remove('is-video-ready')}
+ };
+ if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;refresh()},{threshold:.12});
+  io.observe(video.closest('svg'));
+ }else{visible=true;refresh()}
+ motion.addEventListener('change',refresh);
+ document.addEventListener('visibilitychange',refresh);
+});
+// The scattered pixel flowers invite little discoveries across the story.
+document.querySelectorAll('.pixel-discovery').forEach(button=>{
+ button.addEventListener('click',()=>{
+  const lit=button.getAttribute('aria-pressed')!=='true';
+  button.setAttribute('aria-pressed',String(lit));
+  button.classList.toggle('is-lit',lit);
+  button.title=lit?'Glowing flower — click to dim':'Light me up!';
+ });
+});
 document.documentElement.lang='en';
 })();

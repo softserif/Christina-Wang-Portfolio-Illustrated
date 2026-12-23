@@ -36,3 +36,10 @@ body:not(.sketch-home) .site-header a:hover,body:not(.sketch-home) .site-header 
 @keyframes cw-ring{0%{opacity:.85;transform:translate(-50%,-50%) scale(.35)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.95)}}
 @keyframes cw-pixel-explode{0%{opacity:1;transform:translate(-50%,-50%) scale(.3)}23%{opacity:1;transform:translate(calc(-50% + var(--dx)*.45),calc(-50% + var(--dy)*.45)) scale(1.22) rotate(var(--turn))}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.2) rotate(var(--turn))}}
 @media(prefers-reduced-motion:reduce){#cw-magic-overlay{display:none!important}}
+
+/* More visible golden glints, with a higher twinkle cadence than the quiet first pass. */
+.cw-ambient-star{filter:drop-shadow(0 0 6px #de9b3c88)}
+@keyframes cw-ambient-glint{0%,10%,100%{opacity:0;transform:scale(.48)}28%{opacity:.88;transform:scale(1.15)}54%{opacity:.54;transform:scale(.85)}78%{opacity:.16;transform:scale(.56)}}
+@keyframes cw-dust{0%{opacity:.93;transform:translate(-50%,-50%) scale(1.1)}100%{opacity:0;transform:translate(-50%,7px) scale(.25) rotate(30deg)}}
+.cw-cursor-halo{width:105px;height:105px}
+.cw-cursor-ring{width:85px;height:85px;box-shadow:0 0 14px #efb539a0,inset 0 0 8px #ffe18f90}

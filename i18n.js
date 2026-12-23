@@ -22,18 +22,18 @@
  const overlay=document.createElement('div');
  overlay.id='cw-magic-overlay';overlay.setAttribute('aria-hidden','true');
  document.body.append(overlay);
- const colors=['#f4cb5b','#e5a93e','#fff0ae','#d27752','#f7df8e'];
+ const colors=['#e8ab32','#cf8c26','#f8ce56','#d27752','#e6b23c'];
  const make=(type,props,parent=overlay)=>{
   const node=document.createElement('span');node.className=type;
   Object.entries(props).forEach(([name,value])=>node.style.setProperty(name,value));
   parent.append(node);return node;
  };
  const removeSoon=(el,delay)=>setTimeout(()=>el.remove(),delay);
- const spots=[[6,14],[16,34],[28,7],[45,18],[61,10],[78,24],[91,9],[96,43],[86,70],[65,87],[46,76],[28,91],[12,69],[7,88]];
+ const spots=[[5,11],[13,23],[18,39],[26,9],[35,25],[43,14],[53,8],[61,22],[72,12],[81,27],[90,12],[96,33],[92,51],[85,67],[95,81],[75,80],[64,92],[54,73],[46,88],[37,61],[28,88],[21,73],[11,58],[5,88]];
  if(document.body.classList.contains('sketch-home')){
   spots.forEach(([x,y],i)=>make('cw-ambient-star',{
-   '--x':x+'%','--y':y+'%','--s':(5+(i%4)*2)+'px','--delay':(-i*.73)+'s',
-   '--duration':(4.7+(i%5)*.8)+'s','--color':colors[i%colors.length]
+   '--x':x+'%','--y':y+'%','--s':(8+(i%4)*2)+'px','--delay':(-i*.39)+'s',
+   '--duration':(2.6+(i%5)*.49)+'s','--color':colors[i%colors.length]
   }));
  }
  function burst(x,y){
@@ -42,12 +42,12 @@
   make('cw-cursor-halo',{},b);
   make('cw-cursor-ring',{},b);
   make('cw-cursor-ring cw-cursor-ring-second',{},b);
-  for(let i=0;i<14;i++){
-   const a=Math.PI*2*i/14+(i%2?.08:-.09),r=38+(i%4)*11;
+  for(let i=0;i<18;i++){
+   const a=Math.PI*2*i/18+(i%2?.08:-.09),r=44+(i%4)*13;
    make('cw-click-pixel',{
     '--dx':(Math.cos(a)*r).toFixed(1)+'px',
     '--dy':(Math.sin(a)*r).toFixed(1)+'px',
-    '--s':(6+(i%4)*2)+'px','--color':colors[i%colors.length],
+    '--s':(8+(i%4)*2)+'px','--color':colors[i%colors.length],
     '--delay':(i%3*32)+'ms','--turn':(i%2?45:0)+'deg'
    },b);
   }
@@ -63,9 +63,9 @@
  document.addEventListener('pointermove',e=>{
   if(e.pointerType!=='mouse'||e.buttons||noMotion.matches)return;
   const now=performance.now();
-  if(now-lastTime<100||Math.hypot(e.clientX-lastX,e.clientY-lastY)<37)return;
+  if(now-lastTime<64||Math.hypot(e.clientX-lastX,e.clientY-lastY)<26)return;
   lastX=e.clientX;lastY=e.clientY;lastTime=now;
-  const node=make('cw-trail-star',{'--x':(e.clientX+8)+'px','--y':(e.clientY+12)+'px','--s':(5+Math.round(Math.random()*4))+'px','--color':colors[Math.floor(Math.random()*colors.length)]});
+  const node=make('cw-trail-star',{'--x':(e.clientX+8)+'px','--y':(e.clientY+12)+'px','--s':(7+Math.round(Math.random()*4))+'px','--color':colors[Math.floor(Math.random()*colors.length)]});
   removeSoon(node,640);
  },{passive:true});
  noMotion.addEventListener('change',e=>{overlay.hidden=e.matches});

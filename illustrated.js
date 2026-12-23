@@ -19,88 +19,60 @@ cards.forEach(card=>{
 function reset(){z=10;cards.forEach(card=>{card._offset.x=0;card._offset.y=0;card.style.removeProperty('--dx');card.style.removeProperty('--dy');card.style.removeProperty('z-index')})}const arrangeButton=document.getElementById('arrange-table'),resetButton=document.getElementById('reset-table');
 function setArrange(next){arranging=next;table.classList.toggle('arrange',next);arrangeButton.setAttribute('aria-pressed',String(next));arrangeButton.textContent=next?'Return to grid':'Play with the cards ✳';resetButton.hidden=!next;reset();request()}
 arrangeButton.addEventListener('click',()=>setArrange(!arranging));resetButton.addEventListener('click',reset);desktop.addEventListener('change',()=>setArrange(false));
-// The hero contains the original copper vector contours. The page-wide path
-// visually meets both ends of that drawing, and then continues across each chapter.
-const svg=document.getElementById('story-thread'), guide=document.getElementById('thread-guide'),
- trace=document.getElementById('thread-ink'),tip=document.getElementById('thread-tip');
-const crop=document.getElementById('thread-mask-art'),maskBase=document.getElementById('thread-mask-base'),mask=document.getElementById('thread-art-mask'),heroArt=document.querySelector('.hero-artwork');
-let length=0,samples=[],geometry='',heroBounds=null;
-const rect=selector=>{const r=document.querySelector(selector).getBoundingClientRect();return {l:r.left,t:r.top+scrollY,r:r.right,b:r.bottom+scrollY,w:r.width,h:r.height}};
-const at=(r,x,y)=>[r.l+r.w*x,r.t+r.h*y];
+// Connect exactly to the sampled pixels where the terracotta line intersects each crop.
+// Paths are only drawn in the negative space between scenes; never on top of the artwork.
+const svg=document.getElementById('story-thread'),lineLayer=document.getElementById('thread-connections'),leafLayer=document.getElementById('thread-leaves');
+const ns='http://www.w3.org/2000/svg';
+const element=(name,attrs,parent)=>{const el=document.createElementNS(ns,name);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));parent.append(el);return el};
+const rect=sel=>{let r=document.querySelector(sel).getBoundingClientRect();return {l:r.left,t:r.top+scrollY,r:r.right,b:r.bottom+scrollY,w:r.width,h:r.height}};
+const xy=(x,y)=>[x,y].map(v=>v.toFixed(2)).join(' ');
+let links=[],leaves=[],lastLayout='';
 function layoutThread(){
  const W=document.documentElement.clientWidth,H=document.documentElement.scrollHeight,mobile=W<=760;
- const hero=rect('[data-art="hero"]'),process=rect('[data-art="process"]'),work=rect('.work-section'),table=rect('.work-table'),lab=rect('[data-art="lab"]'),contact=rect('[data-art="contact"]'),footer=rect('footer'),chapter=rect('.chapter'),contactSection=rect('.contact');
- heroBounds=hero;
- const left=Math.max(9,Math.min(46,rect('.hero-copy').l-15)),right=W-left;
- const entry=at(hero,1,.142), exit=at(hero,1,.925);
- const f=at(process,.07,.75),g=at(process,.42,.89),h=at(process,.92,.77);
- const k=at(lab,.91,.18),l=at(lab,.93,.76),n=at(lab,.19,.86);
- const o=at(contact,.12,.80),q=at(contact,.52,.88),r=at(contact,.95,.77);
- const fmt=v=>Math.round(v*10)/10,xy=a=>a.map(fmt).join(' '),parts=[];
- const M=a=>parts.push('M '+xy(a)),L=a=>parts.push('L '+xy(a)),C=(a,b,c)=>parts.push('C '+[a,b,c].map(xy).join(' '));
- M([right,0]);C([right,hero.t*.50],[entry[0]+30,entry[1]-27],entry);
- // Hide this portion underneath the illustration. Its two visible edges meet
- // the actual traced terracotta ink inside the hero.
- C(at(hero,.70,.18),at(hero,.56,.66),exit);
- const gap=chapter.t+5;
- C([exit[0]+25,exit[1]+15],[right,gap-22],[right,gap]);
- if(mobile){
-   C([right,process.t-14],[right,process.t+process.h*.60],h);
-   C(at(process,.83,.96),at(process,.2,.97),f);
-   C(at(process,.20,.93),at(process,.31,.92),g);
-   C(at(process,.65,.98),at(process,.83,.93),h);
- }else{
-   C([right,gap+15],[left,gap-8],[left,gap+24]);
-   C([left,process.t+25],[left,process.t+process.h*.65],f);
-   C(at(process,.17,.91),at(process,.28,.95),g);
-   C(at(process,.65,.94),at(process,.85,.88),h);
- }
- const workEntry=work.t+12,workExit=work.b-15,chapterGap=chapter.b-19;
- C([h[0]+22,h[1]+20],[h[0]+35,chapterGap],[h[0]+65,chapterGap]);
- C([W*.74,chapterGap],[right,chapterGap],[right,workEntry]);
- C([right,table.t-18],[right,table.t+18],[right,table.t+50]);
- L([right,workExit-22]);C([right,workExit],[right-10,workExit+8],[right-24,workExit+8]);
- C([right-4,workExit+38],at(lab,.98,.07),k);
- // The copper line curls around the cat's digital world and returns to the next illustration.
- C(at(lab,.99,.27),at(lab,1,.62),l);
- C(at(lab,.90,.89),at(lab,.43,.93),n);
- const between=contactSection.t-10;
- if(mobile){C([left,between-25],[left,between-16],[left,between]);L([left,contact.t+contact.h*.50]);C([left,contact.t+contact.h*.66],at(contact,.02,.76),o)}
- else{C([n[0]-24,between],[left,between-20],[left,between]);C([left,contact.t+2],[left,contact.t+contact.h*.64],o)}
- C(at(contact,.21,.94),at(contact,.38,.95),q);
- C(at(contact,.73,.92),at(contact,.90,.86),r);
- const contactGap=contactSection.b-17;
- C([r[0]+26,r[1]+16],[r[0]+18,contactGap],[r[0]+50,contactGap]);
- C([W*.72,contactGap],[right,contactGap-4],[right,contactGap+14]);
- C([right,footer.t+28],[right,footer.b-20],[right-38,footer.b-20]);
- const finish=[right-38,footer.b-20];
- C([finish[0]-19,finish[1]+2],[finish[0]-25,finish[1]-17],[finish[0]-11,finish[1]-20]);
- C([finish[0]+9,finish[1]-24],[finish[0]+18,finish[1]+1],[finish[0]+30,finish[1]+1]);
- const path=parts.join(' '),key=W+'x'+H+':'+path;
- if(key===geometry)return;geometry=key;
- svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.style.height=H+'px';
- const setRect=(el,x,y,w,h)=>{for(const [k,v] of Object.entries({x,y,width:w,height:h}))el.setAttribute(k,v)};
- setRect(mask,0,0,W,H);setRect(maskBase,0,0,W,H);setRect(crop,hero.l,hero.t,hero.w,hero.h);
- guide.setAttribute('d',path);trace.setAttribute('d',path);length=trace.getTotalLength();
- samples=[];for(let i=0;i<=440;i++){const point=trace.getPointAtLength(length*i/440);samples.push({l:length*i/440,y:point.y})}
- trace.style.strokeDasharray=length+' '+length;
+ const hero=rect('[data-art="hero"]'),process=rect('[data-art="process"]'),lab=rect('[data-art="lab"]'),contact=rect('[data-art="contact"]'),work=rect('.work-section'),grid=rect('.work-table');
+ const key=[W,H,...[hero,process,lab,contact,grid].flatMap(r=>[r.l,r.t,r.w,r.h])].map(v=>Math.round(v*10)).join(':');if(lastLayout===key)return;lastLayout=key;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.height=H+'px';lineLayer.replaceChildren();leafLayer.replaceChildren();links=[];leaves=[];
+ const point=(r,x,bottom)=>[r.l+(x-145)/650*r.w,bottom?r.b:r.t];
+ const A=point(hero,473.5,true),B=point(process,473.5,false),C=point(process,380,true),D=point(lab,380,false),E=point(lab,552,true),F=point(contact,552,false);
+ const lane=Math.min(W-13,grid.r+(mobile?22:Math.max(32,(W-grid.r)*.36)));
+ const sway=mobile?8:22;
+ const add=(d,a,b,scale)=>{element('path',{d,class:'thread-guide','stroke-width':scale},lineLayer);const ink=element('path',{d,class:'thread-ink','stroke-width':scale,pathLength:1,'stroke-dasharray':'1 1','stroke-dashoffset':'1'},lineLayer);links.push({ink,start:a[1],end:b[1]});return ink};
+ const route=(a,b,dx1,dx2,scale,around=false)=>{
+   const startY=a[1],endY=b[1],gap=Math.max(12,endY-startY),startX=a[0],endX=b[0];
+   if(around==='gutter'){
+   const enterY=startY+Math.min(35,gap*.16),exitY=endY-Math.min(35,gap*.16);
+   const d=`M ${xy(startX,startY-.6)} C ${xy(startX+dx1*18,startY+18)} ${xy(lane-12,enterY-10)} ${xy(lane,enterY)} C ${xy(lane+sway,(enterY+exitY)/2)} ${xy(lane-sway,(enterY+exitY)/2)} ${xy(lane,exitY)} C ${xy(lane-10,exitY+13)} ${xy(endX-dx2*18,endY-14)} ${xy(endX,endY+.6)}`;return add(d,a,b,scale);
+   }
+   if(!around){
+    const d=`M ${xy(startX,startY-.6)} C ${xy(startX+dx1*Math.min(36,gap*.28),startY+gap*.32)} ${xy(endX-dx2*Math.min(36,gap*.28),endY-gap*.29)} ${xy(endX,endY+.6)}`;
+    return add(d,a,b,scale);
+   }
+   const y1=Math.min(endY-35,work.t+22),y2=Math.max(y1+25,(mobile?endY-28:work.b-12)),span=y2-y1,n=Math.max(2,Math.round(span/200));
+   let d=`M ${xy(startX,startY-.6)} C ${xy(startX+dx1*25,startY+30)} ${xy(lane-sway,y1-25)} ${xy(lane,y1)}`;
+   let prevX=lane,prevY=y1;
+   for(let i=1;i<=n;i++){const y=y1+span*i/n,x=lane+((i%2)?sway*.55:-sway*.55);d+=` C ${xy(prevX+(i%2?1:-1)*sway,prevY+(y-prevY)*.35)} ${xy(x+(i%2?-1:1)*sway,y-(y-prevY)*.35)} ${xy(x,y)}`;prevX=x;prevY=y;}
+   d+=` C ${xy(prevX,y2+32)} ${xy(endX-dx2*30,endY-30)} ${xy(endX,endY+.6)}`;
+   const ink=add(d,a,b,scale);
+   // Small hand-drawn botanical offshoots grow from the actual connecting line.
+   if(!mobile){const len=ink.getTotalLength();for(let i=1;i<=Math.min(4,n);i++){const target=y1+(span*i/(Math.min(4,n)+1));let lo=0,hi=len;for(let it=0;it<20;it++){const mid=(lo+hi)/2;if(ink.getPointAtLength(mid).y<target)lo=mid;else hi=mid}const p=ink.getPointAtLength((lo+hi)/2),side=i%2?1:-1;const g=element('g',{transform:`translate(${p.x} ${p.y}) scale(${side} 1)`},leafLayer);element('path',{d:'M0 0 Q 11 -11 15 -24 Q 29 -19 17 -9 Q 10 -5 0 0 M 4 -5 Q 13 -12 15 -21'},g);leaves.push({g,y:p.y-12})}}
+ };
+ const scale=Math.max(1.7,Math.min(3.6,hero.w/650*4.1));
+ route(A,B,.8,.8,scale,mobile?'gutter':false);
+ route(C,D,.5,.4,scale,true);
+ route(E,F,.6,.6,scale,mobile?'gutter':false);
 }
 function paintThread(load){
- if(!length)layoutThread();const max=document.documentElement.scrollHeight-innerHeight;
- const reveal=motion.matches||scrollY>=max-4?Infinity:scrollY+innerHeight*(.58+.36*load);
- let pos=length;
- for(let i=1;i<samples.length;i++){if(samples[i].y>reveal&&samples[i-1].y<=reveal){const a=samples[i-1],b=samples[i];pos=a.l+(b.l-a.l)*clamp((reveal-a.y)/Math.max(1,b.y-a.y));break}}
- trace.style.strokeDashoffset=String(Math.max(0,length-pos));const point=trace.getPointAtLength(pos);
- tip.setAttribute("transform","translate("+point.x+" "+point.y+")");
- let h=heroBounds;const inside=point.x>h.l&&point.x<h.r&&point.y>h.t&&point.y<h.b;tip.style.opacity=inside?'0':'1';
- const progress=clamp((reveal-h.t)/Math.max(1,h.h));
- heroArt.style.setProperty("--art-remaining",((1-progress)*100).toFixed(2)+"%");updateBloomProgress(max);
+ if(!links.length)layoutThread();
+ const max=document.documentElement.scrollHeight-innerHeight;
+ const reveal=motion.matches||scrollY>=max-4?Infinity:scrollY+innerHeight*(.72+.25*load);
+ links.forEach(({ink,start,end})=>{ink.setAttribute('stroke-dashoffset',String(1-clamp((reveal-start)/Math.max(1,end-start))))});
+ leaves.forEach(({g,y})=>g.classList.toggle('grown',reveal>=y));
+ updateBloomProgress(max);
 }
 const progressButton=document.getElementById('bloom-progress'),petals=[...progressButton.querySelectorAll('.progress-petal')];
 function updateBloomProgress(max){const progress=max>0?clamp(scrollY/max):0,visible=scrollY>innerHeight*.55;progressButton.hidden=!visible;progressButton.classList.toggle('is-visible',visible);petals.forEach((p,i)=>p.classList.toggle('is-grown',progress*petals.length>=i+.55))}
 progressButton.addEventListener('click',()=>scrollTo({top:0,behavior:motion.matches?'instant':'smooth'}));
-const blossom=document.getElementById('hero-blossom');let bloomTimer;
-blossom.addEventListener('click',()=>{clearTimeout(bloomTimer);blossom.classList.remove('is-blooming');void blossom.offsetWidth;blossom.classList.add('is-blooming');bloomTimer=setTimeout(()=>blossom.classList.remove('is-blooming'),800)});
+document.querySelectorAll('.story-flower').forEach(blossom=>{let bloomTimer;blossom.addEventListener('click',()=>{clearTimeout(bloomTimer);blossom.classList.remove('is-blooming');void blossom.offsetWidth;blossom.classList.add('is-blooming');bloomTimer=setTimeout(()=>blossom.classList.remove('is-blooming'),800)})});
 const labFlower=document.getElementById('pixel-lab');
 labFlower.addEventListener('click',()=>{const lit=labFlower.getAttribute('aria-pressed')!=='true';labFlower.setAttribute('aria-pressed',String(lit));labFlower.classList.toggle('is-lit',lit)});
 if(!motion.matches&&'IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-seen');observer.unobserve(e.target)}}),{threshold:.13});cards.forEach(card=>{card.classList.add('reveal-card');observer.observe(card)})}

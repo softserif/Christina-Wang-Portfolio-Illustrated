@@ -322,3 +322,46 @@ body.sketch-home{--paper:#f7f2e8}
 @media(prefers-reduced-motion:reduce){
  #thread-connections .is-ink-hidden,.scene-thread.is-ink-hidden{visibility:visible}
 }
+
+/* Living ink: the source video shares the original pencil coordinates and the
+   scroll-reactive thread stays in the foreground. No extra load for reduced motion. */
+.hero-motion{opacity:0;pointer-events:none}
+.hero-motion.is-video-ready{opacity:1}
+.hero-loop{display:block;object-fit:fill;width:100%;height:100%;pointer-events:none}
+.animated-bloom{pointer-events:none}
+@media(prefers-reduced-motion:reduce){
+ .animated-bloom,.hero-motion{display:none!important}
+}
+/* Give illustration stages roughly 10% more width while keeping their original aspect ratios. */
+@media(min-width:761px){
+ .hero,.chapter,.lab,.contact{grid-template-columns:minmax(0,.603fr) minmax(0,1.397fr)}
+ .hero h1{font-size:clamp(54px,6.7vw,98px)}
+ .chapter h2{font-size:clamp(42px,5vw,72px)}
+}
+@media(max-width:760px){
+ .hero-illustration,.chapter-art,.lab-artwork,.contact-drawing{max-width:627px}
+}
+/* Art-directed, scattered desk of project cards; preserve the orderly grid option. */
+@media(min-width:761px){
+ .work-table.arrange{grid-template-columns:repeat(12,minmax(0,1fr));gap:15px 0;padding:33px 24px 46px}
+ .work-section .arrange .work-card{grid-column:span 4;width:100%;margin-top:0}
+ .work-section .arrange .w1{--offset-x:-7px;--offset-y:16px;--layer:3}
+ .work-section .arrange .w2{--offset-x:-21px;--offset-y:-9px;--layer:5}
+ .work-section .arrange .w3{--offset-x:-5px;--offset-y:23px;--layer:2}
+ .work-section .arrange .w4{--offset-x:13px;--offset-y:-8px;--layer:4}
+ .work-section .arrange .w5{--offset-x:7px;--offset-y:19px;--layer:3}
+ .work-section .arrange .w6{--offset-x:-14px;--offset-y:-7px;--layer:5}
+ .work-section .arrange .w7{grid-column:2/span 4;--offset-x:5px;--offset-y:12px;--layer:3}
+ .work-section .arrange .w8{grid-column:6/span 4;--offset-x:4px;--offset-y:-15px;--layer:5}
+}
+@media(min-width:1100px){
+ .work-table.arrange{gap:10px 0;padding:42px 32px 60px}
+ .work-section .arrange .w1{--offset-x:-12px;--offset-y:22px}
+ .work-section .arrange .w2{--offset-x:-32px;--offset-y:-9px}
+ .work-section .arrange .w3{--offset-x:-10px;--offset-y:40px}
+ .work-section .arrange .w4{--offset-x:21px;--offset-y:-14px}
+ .work-section .arrange .w5{--offset-x:11px;--offset-y:24px}
+ .work-section .arrange .w6{--offset-x:-28px;--offset-y:-12px}
+ .work-section .arrange .w7{--offset-x:8px;--offset-y:15px}
+ .work-section .arrange .w8{--offset-x:-5px;--offset-y:-18px}
+}

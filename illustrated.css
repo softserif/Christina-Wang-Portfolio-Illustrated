@@ -365,3 +365,10 @@ body.sketch-home{--paper:#f7f2e8}
  .work-section .arrange .w7{--offset-x:8px;--offset-y:15px}
  .work-section .arrange .w8{--offset-x:-5px;--offset-y:-18px}
 }
+
+@media(min-width:761px){.chapter h2{font-size:clamp(39px,4.3vw,65px)}}
+@media(min-width:1100px){
+ .work-table.arrange{row-gap:30px}
+ .work-section .arrange .w4{--offset-y:-7px}
+ .work-section .arrange .w6{--offset-y:-4px}
+}

@@ -11,4 +11,62 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', removeSwitcher, {once:true});
 })();
 
-(() => {const root=document.documentElement;if(!matchMedia("(pointer:fine) and (hover:hover)").matches)return;root.classList.add("flower-cursor");let timer;document.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")return;root.classList.add("cursor-lit");clearTimeout(timer);timer=setTimeout(()=>root.classList.remove("cursor-lit"),420)},{passive:true});addEventListener("blur",()=>root.classList.remove("cursor-lit"));})();
+(() => {const root=document.documentElement;if(!matchMedia("(pointer:fine) and (hover:hover)").matches)return;root.classList.add("flower-cursor");let timer;document.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")return;root.classList.add("cursor-lit");clearTimeout(timer);timer=setTimeout(()=>root.classList.remove("cursor-lit"),650)},{passive:true});addEventListener("blur",()=>root.classList.remove("cursor-lit"));})();
+
+// A tactile pixel-flower click: warm, expressive bursts and a sparse magic dust trail.
+// All effects are on a noninteractive overlay and do not alter layout or intercept clicks.
+(() => {
+ 'use strict';
+ const noMotion=matchMedia('(prefers-reduced-motion: reduce)');
+ if(noMotion.matches)return;
+ const overlay=document.createElement('div');
+ overlay.id='cw-magic-overlay';overlay.setAttribute('aria-hidden','true');
+ document.body.append(overlay);
+ const colors=['#f4cb5b','#e5a93e','#fff0ae','#d27752','#f7df8e'];
+ const make=(type,props,parent=overlay)=>{
+  const node=document.createElement('span');node.className=type;
+  Object.entries(props).forEach(([name,value])=>node.style.setProperty(name,value));
+  parent.append(node);return node;
+ };
+ const removeSoon=(el,delay)=>setTimeout(()=>el.remove(),delay);
+ const spots=[[6,14],[16,34],[28,7],[45,18],[61,10],[78,24],[91,9],[96,43],[86,70],[65,87],[46,76],[28,91],[12,69],[7,88]];
+ if(document.body.classList.contains('sketch-home')){
+  spots.forEach(([x,y],i)=>make('cw-ambient-star',{
+   '--x':x+'%','--y':y+'%','--s':(5+(i%4)*2)+'px','--delay':(-i*.73)+'s',
+   '--duration':(4.7+(i%5)*.8)+'s','--color':colors[i%colors.length]
+  }));
+ }
+ function burst(x,y){
+  // A brief halo under the native pixel cursor and crisp geometric stars.
+  const b=make('cw-click-burst',{'--x':x+'px','--y':y+'px'});
+  make('cw-cursor-halo',{},b);
+  make('cw-cursor-ring',{},b);
+  make('cw-cursor-ring cw-cursor-ring-second',{},b);
+  for(let i=0;i<14;i++){
+   const a=Math.PI*2*i/14+(i%2?.08:-.09),r=38+(i%4)*11;
+   make('cw-click-pixel',{
+    '--dx':(Math.cos(a)*r).toFixed(1)+'px',
+    '--dy':(Math.sin(a)*r).toFixed(1)+'px',
+    '--s':(6+(i%4)*2)+'px','--color':colors[i%colors.length],
+    '--delay':(i%3*32)+'ms','--turn':(i%2?45:0)+'deg'
+   },b);
+  }
+  removeSoon(b,1100);
+ }
+ let lastX=-100,lastY=-100,lastTime=0;
+ document.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='mouse'&&e.button===0&&!noMotion.matches)burst(e.clientX,e.clientY);
+ },{passive:true,capture:true});
+ document.addEventListener('click',e=>{
+  if(!matchMedia('(pointer:fine)').matches&&e.detail&& !noMotion.matches)burst(e.clientX,e.clientY);
+ },{passive:true});
+ document.addEventListener('pointermove',e=>{
+  if(e.pointerType!=='mouse'||e.buttons||noMotion.matches)return;
+  const now=performance.now();
+  if(now-lastTime<100||Math.hypot(e.clientX-lastX,e.clientY-lastY)<37)return;
+  lastX=e.clientX;lastY=e.clientY;lastTime=now;
+  const node=make('cw-trail-star',{'--x':(e.clientX+8)+'px','--y':(e.clientY+12)+'px','--s':(5+Math.round(Math.random()*4))+'px','--color':colors[Math.floor(Math.random()*colors.length)]});
+  removeSoon(node,640);
+ },{passive:true});
+ noMotion.addEventListener('change',e=>{overlay.hidden=e.matches});
+})();

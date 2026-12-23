@@ -410,3 +410,10 @@ body.sketch-home{--paper:#f7f2e8}
  .work-table>.pixel-discovery{display:none}
 }
 @media(prefers-reduced-motion:reduce){.pixel-discovery:after{animation:none!important}.pixel-discovery-icon{transition:none}}
+
+/* Botanical storybook: the chosen original art, framed as four connected scenes. */
+body.sketch-home{--paper:#f8efe0}
+.story-stage .story-image{mask-image:linear-gradient(90deg,transparent,black 5%,black 95%,transparent),linear-gradient(0deg,transparent,black 7%,black 93%,transparent);mask-composite:intersect}
+#thread-connections .thread-ink{stroke:#d06442}
+.story-stage .pixel-lab{left:46%;top:21%;width:9%}
+@media(max-width:760px){.story-stage .pixel-lab{width:12%}}

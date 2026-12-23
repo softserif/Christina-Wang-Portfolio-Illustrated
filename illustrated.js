@@ -32,8 +32,8 @@ function layoutThread(){
  const hero=rect('[data-art="hero"]'),process=rect('[data-art="process"]'),lab=rect('[data-art="lab"]'),contact=rect('[data-art="contact"]'),work=rect('.work-section'),grid=rect('.work-table');
  const key=[W,H,...[hero,process,lab,contact,grid].flatMap(r=>[r.l,r.t,r.w,r.h])].map(v=>Math.round(v*10)).join(':');if(lastLayout===key)return;lastLayout=key;
  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.height=H+'px';lineLayer.replaceChildren();leafLayer.replaceChildren();links=[];leaves=[];
- const point=(r,x,bottom)=>[r.l+(x-180)/650*r.w,bottom?r.b:r.t];
- const A=point(hero,400,true),B=point(process,400,false),C=point(process,510,true),D=point(lab,510,false),E=point(lab,570,true),F=point(contact,570,false);
+ const point=(r,x,bottom)=>[r.l+x/896*r.w,bottom?r.b:r.t];
+ const A=point(hero,421,true),B=point(process,421,false),C=point(process,403,true),D=point(lab,403,false),E=point(lab,499,true),F=point(contact,499,false);
  const lane=Math.min(W-13,grid.r+(mobile?22:Math.max(32,(W-grid.r)*.36)));
  const sway=mobile?8:22;
  // Deterministic, irregular pen pressure and hand jitter. Because the source curve
@@ -100,7 +100,7 @@ function layoutThread(){
    // Small hand-drawn botanical offshoots grow from the actual connecting line.
    if(!mobile){const len=ink.getTotalLength();for(let i=1;i<=Math.min(4,n);i++){const target=y1+(span*i/(Math.min(4,n)+1));let closest=Infinity,p=ink.getPointAtLength(0);for(let s=0;s<=len;s+=5){const q=ink.getPointAtLength(s),d=Math.abs(q.y-target);if(d<closest){p=q;closest=d}}const side=i%2?1:-1;const g=element('g',{transform:`translate(${p.x} ${p.y}) scale(${side} 1)`},leafLayer);element('path',{d:'M0 0 Q 11 -11 15 -24 Q 29 -19 17 -9 Q 10 -5 0 0 M 4 -5 Q 13 -12 15 -21'},g);leaves.push({g,y:p.y-12})}}
  };
- const scale=Math.max(1.6,Math.min(3.25,hero.w/650*3.6));
+ const scale=Math.max(1.6,Math.min(3.25,hero.w/896*6));
  route(A,B,0,0,scale,mobile?'gutter':false);
  route(C,D,-.8,-.65,scale,true);
  route(E,F,.8,.8,scale,mobile?'gutter':false);
@@ -109,12 +109,12 @@ function paintThread(load){
  if(!links.length)layoutThread();
  const max=Math.max(0,document.documentElement.scrollHeight-innerHeight);
  // Map the whole ink journey to actual scroll position, not time or direction.
- // At the top all strokes are hidden; scrolling backwards rewinds every segment.
+ // The original Midjourney thread is part of the image; the connecting ink rewinds as you scroll.
  const scenes=[...document.querySelectorAll(".scene-thread")].map(path=>{
    const art=path.ownerSVGElement,r=art.getBoundingClientRect(),vb=art.viewBox.baseVal,b=path.getBBox();
    return {path,start:r.top+scrollY+(b.y-vb.y)/vb.height*r.height,end:r.top+scrollY+(b.y+b.height-vb.y)/vb.height*r.height};
  });
- const first=scenes[0]?.start??0,last=scenes.at(-1)?.end??document.documentElement.scrollHeight;
+ const first=rect('[data-art="hero"]').t,last=rect('[data-art="contact"]').b;
  const progress=max>0?clamp(scrollY/max):0;
  const reveal=motion.matches||scrollY>=max-1?Infinity:first+(last-first)*progress;
  const inkProgress=(path,start,end)=>{

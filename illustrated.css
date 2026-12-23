@@ -230,3 +230,12 @@ body.sketch-home{--paper:#f8f1e1;--accent:#a64e34;background:var(--paper)}
  .contact-drawing{max-width:430px}
 }
 @media(prefers-reduced-motion:reduce){#thread-leaves g{opacity:.85}}
+
+/* All six portfolio destinations remain visible in the homepage navigation. */
+.topbar nav{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:clamp(12px,2vw,28px)}
+.topbar nav a{white-space:nowrap;line-height:1.4;padding-block:6px}
+@media(max-width:760px){.topbar{display:grid;grid-template-columns:1fr;gap:10px;padding-block:16px 14px}
+ .topbar .signature>span:last-child{display:inline}
+ .topbar nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));justify-content:start;gap:3px 9px;font-size:13px;padding-top:9px;border-top:1px solid #c6c5af}
+ .topbar nav a{padding-block:5px;white-space:normal}
+}

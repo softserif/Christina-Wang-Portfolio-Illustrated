@@ -12,6 +12,40 @@
 
 <script src="i18n.js?v=magic21" defer></script>
 <script src="illustrated.js?v=21" defer></script>
+
+<style id="garden-refinement">
+/* Original storybook artwork, composed as small botanical studies in the margins. */
+.sketch-home .garden-margin { position:relative; }
+.sketch-home .garden-sprig { position:absolute; width:var(--sprig-width,92px); aspect-ratio:1; pointer-events:none; z-index:1; overflow:visible; color:#254539; }
+.garden-sprig svg { display:block; width:100%; height:100%; mix-blend-mode:multiply; mask-image:radial-gradient(ellipse at center,#000 56%,transparent 79%); }
+.garden-sprig.seed { left:clamp(12px,4vw,58px); bottom:20px; --sprig-width:74px; transform:rotate(-14deg); }
+.garden-sprig.first-bloom { right:clamp(7px,4vw,58px); top:19%; --sprig-width:112px; transform:rotate(13deg); }
+.garden-sprig.wild-bloom { left:clamp(4px,3vw,44px); top:47%; --sprig-width:86px; transform:rotate(-19deg); }
+.garden-sprig.late-bloom { right:clamp(8px,5vw,75px); bottom:11%; --sprig-width:108px; transform:rotate(-9deg); }
+.garden-sprig.finale { right:14px; bottom:13px; --sprig-width:82px; transform:rotate(16deg); }
+.garden-sprig svg { transform-origin:50% 88%; }
+@supports (animation-timeline:view()) {
+  .garden-sprig svg { animation:grow-in linear both; animation-timeline:view(); animation-range:entry 0% entry 86%; }
+  @keyframes grow-in { from {opacity:0;transform:scale(.35) translateY(12px);clip-path:inset(68% 0 0 0)} to {opacity:.93;transform:scale(1);clip-path:inset(0)} }
+}
+.sketch-home .hero-actions {display:flex;flex-wrap:wrap;align-items:center;gap:12px 21px;margin-top:24px}
+.sketch-home .hero-actions .hero-link {margin:0}
+.sketch-home .hero-actions .resume-link {font-size:13px;margin:0;font-weight:700}
+.sketch-home .hero-link:hover,.sketch-home .hero-link:focus-visible {color:#fffdf4!important;background:#254539;border-color:#254539}
+.sketch-home .work-card:focus-visible {z-index:1001;outline:3px solid #94513a;outline-offset:5px}
+@media(min-width:1100px){
+ .sketch-home .work-table.arrange {column-gap:12px;row-gap:42px}
+ .sketch-home .work-section .arrange .w1 {--offset-x:-6px}
+ .sketch-home .work-section .arrange .w2 {--offset-x:-10px}
+ .sketch-home .work-section .arrange .w3 {--offset-x:0px}
+ .sketch-home .work-section .arrange .w4 {--offset-x:8px}
+ .sketch-home .work-section .arrange .w5 {--offset-x:2px}
+ .sketch-home .work-section .arrange .w6 {--offset-x:-7px}
+}
+@media(max-width:1099px){ .sketch-home .garden-sprig {display:none} .sketch-home .garden-sprig.seed,.sketch-home .garden-sprig.finale {display:block;--sprig-width:56px;position:relative;left:auto;right:auto;bottom:auto;top:auto;margin:0 auto;grid-column:1/-1;} }
+@media(max-width:760px){ .sketch-home .hero-actions {gap:11px 16px} .sketch-home nav {row-gap:10px} .sketch-home .work-card:focus-visible {outline-offset:2px} }
+@media(prefers-reduced-motion:reduce){ .garden-sprig svg{animation:none!important;opacity:.93;transform:none;clip-path:none} .sketch-home .hero-link{transition:none} }
+</style>
 </head>
 <body class="sketch-home">
 <svg id="story-thread" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g id="thread-connections"></g><g id="thread-leaves"></g></svg>
@@ -19,20 +53,21 @@
 <header class="topbar"><a class="signature" href="index.html" aria-label="Christina Wang home"><span class="monogram">cw<span>.</span></span><span>Christina Wang</span></a>
 <nav aria-label="Main navigation"><a href="work.html">Work</a><a href="resume.html">Resume</a><a href="journey.html">Journey</a><a href="lab.html">Design lab</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></header>
 <main id="main">
-<section class="hero wrap" aria-labelledby="hero-title">
+<section class="hero wrap garden-margin" aria-labelledby="hero-title">
 <div class="hero-copy">
 <div class="eyebrow"><span class="small-dot"></span><span>Seoul · New York · Los Angeles</span></div>
 <h1 id="hero-title">Ideas in<br>bloom.</h1>
 <p class="intro">I’m Christina Wang, a multidisciplinary designer bringing ideas to life through identity, editorial design, objects and interactive experiences.</p>
-<a class="text-link hero-link" href="#work">Explore my work <span aria-hidden="true">↘</span></a>
+<div class="hero-actions"><a class="text-link hero-link" href="#work">Explore my work <span aria-hidden="true">↘</span></a><a class="text-link resume-link" href="resume.html">View resume <span aria-hidden="true">↗</span></a></div>
 </div>
 <div class="hero-illustration"><div class="story-stage hero-artwork" data-art="hero" style="--stage-ratio:650/395"><svg class="story-image" viewBox="180 50 650 395" role="img" aria-label="A designer at a round desk drawing a terracotta thread that appears as you scroll" xmlns="http://www.w3.org/2000/svg"><image href="storybook-fourth-clean.png" width="1024" height="1536"/><foreignObject class="hero-motion scene-motion" x="152" y="45" width="720" height="405" aria-hidden="true"><video xmlns="http://www.w3.org/1999/xhtml" id="hero-motion" class="hero-loop scene-loop" muted="" playsinline="" loop="" preload="metadata" disablepictureinpicture="" tabindex="-1"><source src="hero-living-illustration.mp4" type="video/mp4"/></video></foreignObject><path class="scene-thread" d="M506 334 C500 346 490 350 480 357 C465 365 449 367 439 379 C427 390 414 387 406 402 C395 416 407 425 402 437 Q399 442 400 445" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" aria-hidden="true"/></svg><button class="pixel-discovery" type="button" aria-label="Light up the hero pixel flower" aria-pressed="false" title="Light me up!" style="--flower-x:8%;--flower-y:81%"><span class="pixel-discovery-icon" aria-hidden="true"></span></button><button class="hero-blossom story-flower" style="--hot-x:25%;--hot-y:44%" type="button" aria-label="Reveal a spark of inspiration" title="Reveal a spark of inspiration"><span class="bloom-spark"></span><span class="bloom-spark"></span><span class="bloom-spark"></span><span class="bloom-spark"></span><span class="bloom-spark"></span><span class="bloom-spark"></span></button></div></div>
+<span class="garden-sprig seed" aria-hidden="true"><svg viewBox="476 460 112 140" focusable="false" xmlns="http://www.w3.org/2000/svg"><image href="storybook-fourth-clean.png" width="1024" height="1536"/></svg></span>
 </section>
 <section class="chapter wrap" aria-labelledby="chapter-title">
 <div class="chapter-art"><div class="story-stage " data-art="process" style="--stage-ratio:650/325"><svg class="story-image" viewBox="180 445 650 325" role="img" aria-label="Folded paper and a branching flower growing from the same pencil line" xmlns="http://www.w3.org/2000/svg"><image href="storybook-fourth-clean.png" width="1024" height="1536"/><foreignObject class="flower-motion scene-motion" x="177" y="423" width="656" height="369" aria-hidden="true"><video xmlns="http://www.w3.org/1999/xhtml" class="scene-loop" data-speed="0.75" muted="" playsinline="" loop="" preload="metadata" disablepictureinpicture="" tabindex="-1"><source src="process-blossom-loop.mp4" type="video/mp4"/></video></foreignObject><path class="scene-thread" d="M400 445 Q397 469 410 486 C426 511 452 517 470 528 Q486 541 505 541 C523 540 544 557 555 571 Q572 589 568 620 C562 640 579 662 581 676 Q596 695 596 706 C606 722 591 743 570 750 Q539 765 510 770" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" aria-hidden="true"/></svg><button class="pixel-discovery" type="button" aria-label="Light up the process pixel flower" aria-pressed="false" title="Light me up!" style="--flower-x:88%;--flower-y:74%"><span class="pixel-discovery-icon" aria-hidden="true"></span></button><button class="hero-blossom story-flower" style="--hot-x:74%;--hot-y:29%" type="button" aria-label="Make the illustrated flower glow" title="Make the illustrated flower glow"><span class="bloom-spark"></span><span class="bloom-spark"></span><span class="bloom-spark"></span><span class="bloom-spark"></span><span class="bloom-spark"></span><span class="bloom-spark"></span></button></div></div>
 <div class="chapter-copy"><h2 id="chapter-title">One idea,<br>many forms.</h2><p>From a printed page to an interactive experience, I like discovering what happens when different disciplines meet.</p><a class="text-link" href="journey.html">My design journey <span aria-hidden="true">↗</span></a></div>
 </section>
-<section class="work-section" id="work" aria-labelledby="work-title">
+<section class="work-section garden-margin" id="work" aria-labelledby="work-title">
 <div class="wrap"><div class="section-top"><div><h2 id="work-title">Selected work.</h2></div><a class="text-link" href="work.html">View project index <span aria-hidden="true">↗</span></a></div>
 <div class="work-table arrange" id="work-table" aria-label="Interactive project gallery">
 <a class="work-card w1" data-turn="-7" href="project.html?id=arthregen"><div class="card-image brand"><img src="assets/arthregen-selected-web.svg" alt="ArthRegen visual identity and website" loading="lazy"></div><div class="card-meta"><div><h3>ArthRegen</h3><span>Brand identity</span><p>A visual identity and bilingual web experience for regenerative medicine.</p></div><span aria-hidden="true">↗</span></div></a>
@@ -45,8 +80,9 @@
 <a class="work-card w8" data-turn="4" href="project.html?id=givo"><div class="card-image brand"><img src="assets/givo-bear-design.webp" alt="Front and back artwork of the Giv.O fundraising bear mascot" loading="lazy"></div><div class="card-meta"><div><h3>Giv.O</h3><span>Campaign design · Illustration</span><p>Fundraising mascot, merchandise and collaborative digital campaign design.</p></div><span aria-hidden="true">↗</span></div></a>
 <button class="pixel-discovery" type="button" aria-label="Light up the gallery pixel flower" aria-pressed="false" title="Light me up!" style="--flower-x:91%;--flower-y:86%"><span class="pixel-discovery-icon" aria-hidden="true"></span></button></div>
 <div class="table-guide"><span>Drag a card to rearrange the collection, or open a project.</span><div class="table-actions"><button type="button" id="arrange-table" aria-pressed="true">Return to grid</button><button type="button" id="reset-table">Reset ↺</button></div></div>
-</div></section>
-<section class="lab wrap"><div><h2>Stay curious.</h2><p>A space for playful experiments, creative coding and interactive illustration. Try lighting up the pixel flower.</p><a href="lab.html" class="text-link">Open the design lab <span aria-hidden="true">↗</span></a></div><div class="story-stage lab-artwork" data-art="lab" style="--stage-ratio:650/295"><svg class="story-image" viewBox="180 770 650 295" role="img" aria-label="A leafy stem and a laptop surrounded by little green pixels" xmlns="http://www.w3.org/2000/svg"><image href="storybook-fourth-clean.png" width="1024" height="1536"/><path class="scene-thread" d="M510 770 C483 774 476 790 455 797 Q438 811 428 826 C413 841 404 855 402 872 Q388 902 403 926 C403 937 404 946 411 950 Q434 982 458 998 C482 1022 521 1045 570 1065" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" aria-hidden="true"/></svg><button id="pixel-lab" class="pixel-lab" type="button" aria-label="Light up the pixel flower" aria-pressed="false" title="Click to light up the pixel flower"><span class="pixel-lab-glow" aria-hidden="true"></span></button></div></section>
+</div>
+<span class="garden-sprig first-bloom" aria-hidden="true"><svg viewBox="486 459 233 239" focusable="false" xmlns="http://www.w3.org/2000/svg"><image href="storybook-fourth-clean.png" width="1024" height="1536"/></svg></span><span class="garden-sprig wild-bloom" aria-hidden="true"><svg viewBox="585 467 134 135" focusable="false" xmlns="http://www.w3.org/2000/svg"><image href="storybook-fourth-clean.png" width="1024" height="1536"/></svg></span><span class="garden-sprig late-bloom" aria-hidden="true"><svg viewBox="486 459 233 239" focusable="false" xmlns="http://www.w3.org/2000/svg"><image href="storybook-fourth-clean.png" width="1024" height="1536"/></svg></span></section>
+<section class="lab wrap garden-margin"><div><h2>Stay curious.</h2><p>A space for playful experiments, creative coding and interactive illustration. Try lighting up the pixel flower.</p><a href="lab.html" class="text-link">Open the design lab <span aria-hidden="true">↗</span></a></div><div class="story-stage lab-artwork" data-art="lab" style="--stage-ratio:650/295"><svg class="story-image" viewBox="180 770 650 295" role="img" aria-label="A leafy stem and a laptop surrounded by little green pixels" xmlns="http://www.w3.org/2000/svg"><image href="storybook-fourth-clean.png" width="1024" height="1536"/><path class="scene-thread" d="M510 770 C483 774 476 790 455 797 Q438 811 428 826 C413 841 404 855 402 872 Q388 902 403 926 C403 937 404 946 411 950 Q434 982 458 998 C482 1022 521 1045 570 1065" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" aria-hidden="true"/></svg><button id="pixel-lab" class="pixel-lab" type="button" aria-label="Light up the pixel flower" aria-pressed="false" title="Click to light up the pixel flower"><span class="pixel-lab-glow" aria-hidden="true"></span></button></div><span class="garden-sprig finale" aria-hidden="true"><svg viewBox="585 467 134 135" focusable="false" xmlns="http://www.w3.org/2000/svg"><image href="storybook-fourth-clean.png" width="1024" height="1536"/></svg></span></section>
 <section class="contact wrap"><div class="story-stage contact-drawing" data-art="contact" style="--stage-ratio:650/435"><svg class="story-image" viewBox="180 1065 650 435" role="img" aria-label="A fully grown flower emerging from an envelope" xmlns="http://www.w3.org/2000/svg"><image href="storybook-fourth-clean.png" width="1024" height="1536"/><foreignObject class="flower-motion scene-motion" x="105" y="1054" width="800" height="450" aria-hidden="true"><video xmlns="http://www.w3.org/1999/xhtml" class="scene-loop" data-speed="0.75" muted="" playsinline="" loop="" preload="metadata" disablepictureinpicture="" tabindex="-1"><source src="contact-blossom-loop.mp4" type="video/mp4"/></video></foreignObject><path class="scene-thread" d="M570 1065 Q598 1073 616 1095 C634 1104 641 1133 640 1147 Q652 1174 640 1205 C634 1224 620 1240 614 1252 Q595 1286 575 1302 C562 1322 542 1338 528 1350 Q511 1360 504 1372 Q499 1378 501 1385" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" aria-hidden="true"/></svg><button class="pixel-discovery" type="button" aria-label="Light up the contact pixel flower" aria-pressed="false" title="Light me up!" style="--flower-x:77%;--flower-y:57%"><span class="pixel-discovery-icon" aria-hidden="true"></span></button><button class="hero-blossom story-flower" style="--hot-x:41%;--hot-y:21%" type="button" aria-label="Make the final flower bloom" title="Make the final flower bloom"><span class="bloom-spark"></span><span class="bloom-spark"></span><span class="bloom-spark"></span><span class="bloom-spark"></span><span class="bloom-spark"></span><span class="bloom-spark"></span></button></div><div><h2>Let’s make<br>something.</h2><a class="text-link" href="contact.html">Say hello <span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/softserif">GitHub <span aria-hidden="true">↗</span></a></div></section>
 </main>
 <footer class="wrap"><span>© Christina Wang</span><a href="resume.html">Résumé</a><a href="about.html">About</a><a href="#main">Back to top ↑</a></footer>

@@ -36,27 +36,71 @@ function layoutThread(){
  const A=point(hero,400,true),B=point(process,400,false),C=point(process,510,true),D=point(lab,510,false),E=point(lab,570,true),F=point(contact,570,false);
  const lane=Math.min(W-13,grid.r+(mobile?22:Math.max(32,(W-grid.r)*.36)));
  const sway=mobile?8:22;
- const add=(d,a,b,scale)=>{element('path',{d,class:'thread-guide','stroke-width':scale},lineLayer);const ink=element('path',{d,class:'thread-ink','stroke-width':scale,pathLength:1,'stroke-dasharray':'1 1','stroke-dashoffset':'1'},lineLayer);links.push({ink,start:a[1],end:b[1]});return ink};
+ // Deterministic, irregular pen pressure and hand jitter. Because the source curve
+ // stays intact at its endpoints, the stroke always meets the original art.
+ function loosen(path,seed,amplitude,step=13){
+   const length=path.getTotalLength();if(length<2)return;
+   const n=Math.max(6,Math.ceil(length/step)),points=[];
+   for(let i=0;i<=n;i++){
+     const t=i/n,l=t*length,p=path.getPointAtLength(l),a=path.getPointAtLength(Math.max(0,l-1)),b=path.getPointAtLength(Math.min(length,l+1));
+     const dx=b.x-a.x,dy=b.y-a.y,m=Math.hypot(dx,dy)||1,taper=Math.min(1,i/2,(n-i)/2);
+     const w=(Math.sin(l*.19+seed)*.48+Math.sin(l*.072+seed*2)*.79+Math.sin(l*.033+seed*.7)*.36)*amplitude*taper;
+     points.push([p.x-dy/m*w,p.y+dx/m*w]);
+   }
+   let d='M '+xy(...points[0]);
+   for(let i=0;i<n;i++){
+     const a=points[Math.max(0,i-1)],b=points[i],c=points[i+1],e=points[Math.min(n,i+2)];
+     d+=' C '+xy(b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6)+' '+xy(c[0]-(e[0]-b[0])/6,c[1]-(e[1]-b[1])/6)+' '+xy(...c);
+   }
+   path.setAttribute('d',d);
+ }
+ // A lightly wobbly original sketch, rather than a smooth bezier ribbon.
+ // Recalculate only after layout changes, never on scrolling.
+ const add=(d,a,b,scale)=>{
+   const ink=element('path',{d,class:'thread-ink','stroke-width':scale,pathLength:1,'stroke-dasharray':'1 1','stroke-dashoffset':'1'},lineLayer);
+   loosen(ink,links.length*7+3,mobile?1.1:1.8,mobile?10:13);
+   links.push({ink,start:a[1],end:b[1]});return ink
+ };
  const route=(a,b,dx1,dx2,scale,around=false)=>{
    const startY=a[1],endY=b[1],gap=Math.max(12,endY-startY),startX=a[0],endX=b[0];
    if(around==='gutter'){
-   const enterY=startY+Math.min(35,gap*.16),exitY=endY-Math.min(35,gap*.16);
-   const d=`M ${xy(startX,startY-.6)} C ${xy(startX+dx1*18,startY+18)} ${xy(lane-12,enterY-10)} ${xy(lane,enterY)} C ${xy(lane+sway,(enterY+exitY)/2)} ${xy(lane-sway,(enterY+exitY)/2)} ${xy(lane,exitY)} C ${xy(lane-10,exitY+13)} ${xy(endX-dx2*18,endY-14)} ${xy(endX,endY+.6)}`;return add(d,a,b,scale);
+     const enterY=startY+Math.min(35,gap*.16),exitY=endY-Math.min(35,gap*.16);
+     const anchor=(enterY+exitY)/2;
+     const d=`M ${xy(startX,startY-.6)} C ${xy(startX+dx1*18,startY+18)} ${xy(lane-12,enterY-10)} ${xy(lane,enterY)} Q ${xy(lane-14,anchor-18)} ${xy(lane-3,anchor)} Q ${xy(lane+7,anchor+17)} ${xy(lane,exitY)} C ${xy(lane-10,exitY+13)} ${xy(endX-dx2*18,endY-14)} ${xy(endX,endY+.6)}`;
+     return add(d,a,b,scale);
    }
    if(!around){
-    const d=`M ${xy(startX,startY-.6)} C ${xy(startX+dx1*Math.min(36,gap*.28),startY+gap*.32)} ${xy(endX-dx2*Math.min(36,gap*.28),endY-gap*.29)} ${xy(endX,endY+.6)}`;
-    return add(d,a,b,scale);
+     const cx=(startX+endX)/2,cy=(startY+endY)/2;
+     // A single loose pencil curl only where the open space is large enough.
+     const d=gap>100
+       ? `M ${xy(startX,startY-.6)} C ${xy(startX-10,startY+gap*.17)} ${xy(cx-38,cy-28)} ${xy(cx-20,cy-8)} C ${xy(cx+11,cy+21)} ${xy(cx+38,cy-34)} ${xy(cx+7,cy-27)} C ${xy(cx-19,cy-19)} ${xy(cx-5,cy+13)} ${xy(cx+22,cy+25)} Q ${xy(endX+20,endY-20)} ${xy(endX,endY+.6)}`
+       : `M ${xy(startX,startY-.6)} Q ${xy(cx+15,cy-10)} ${xy(cx+4,cy+3)} Q ${xy(cx-16,cy+14)} ${xy(endX,endY+.6)}`;
+     return add(d,a,b,scale);
    }
-   const y1=Math.min(endY-35,work.t+22),y2=Math.max(y1+25,(mobile?endY-28:work.b-12)),span=y2-y1,n=Math.max(2,Math.round(span/200));
-   let d=`M ${xy(startX,startY-.6)} C ${xy(startX+dx1*25,startY+30)} ${xy(lane-sway,y1-25)} ${xy(lane,y1)}`;
+   const y1=Math.min(endY-35,work.t+22),y2=Math.max(y1+25,(mobile?endY-28:work.b-12)),span=y2-y1,n=Math.max(2,Math.round(span/190));
+   const gutter=Math.max(14,Math.min(41,W-lane-10,lane-grid.r-3));
+   let d=`M ${xy(startX,startY-.6)} C ${xy(startX+dx1*25,startY+30)} ${xy(lane-gutter*.6,y1-18)} ${xy(lane,y1)}`;
    let prevX=lane,prevY=y1;
-   for(let i=1;i<=n;i++){const y=y1+span*i/n,x=lane+((i%2)?sway*.55:-sway*.55);d+=` C ${xy(prevX+(i%2?1:-1)*sway,prevY+(y-prevY)*.35)} ${xy(x+(i%2?-1:1)*sway,y-(y-prevY)*.35)} ${xy(x,y)}`;prevX=x;prevY=y;}
-   d+=` C ${xy(prevX,y2+32)} ${xy(endX-dx2*30,endY-30)} ${xy(endX,endY+.6)}`;
+   const offsets=[.24,-.48,.09,.62,-.16,-.37,.32,.06],rhythm=[.82,1.18,.91,1.08,.88,1.13];
+   for(let i=1;i<=n;i++){
+     const nominal=y1+span*i/n;
+     const y=i===n?y2:nominal+(rhythm[i%rhythm.length]-1)*Math.min(54,span/n*.38);
+     const x=lane+offsets[i%offsets.length]*gutter;
+     const dy=y-prevY;
+     if(!mobile&&i%3===2&&dy>85){
+       const cy=prevY+dy*.53,rx=Math.min(25,gutter*.72),ry=Math.min(23,dy*.15);
+       d+=` Q ${xy(lane-rx,cy-ry*1.4)} ${xy(lane-2,cy)} C ${xy(lane+rx,cy+ry)} ${xy(lane+rx*1.1,cy-ry*1.6)} ${xy(lane-3,cy-ry*.8)} C ${xy(lane-rx,cy+ry*.15)} ${xy(lane+rx*.1,cy+ry*1.5)} ${xy(x,y)}`;
+     }else{
+       d+=` C ${xy(prevX+offsets[(i+2)%offsets.length]*gutter,prevY+dy*.28)} ${xy(x+offsets[(i+4)%offsets.length]*gutter,y-dy*.42)} ${xy(x,y)}`;
+     }
+     prevX=x;prevY=y;
+   }
+   d+=` C ${xy(prevX+gutter*.15,y2+32)} ${xy(endX-dx2*30,endY-30)} ${xy(endX,endY+.6)}`;
    const ink=add(d,a,b,scale);
    // Small hand-drawn botanical offshoots grow from the actual connecting line.
-   if(!mobile){const len=ink.getTotalLength();for(let i=1;i<=Math.min(4,n);i++){const target=y1+(span*i/(Math.min(4,n)+1));let lo=0,hi=len;for(let it=0;it<20;it++){const mid=(lo+hi)/2;if(ink.getPointAtLength(mid).y<target)lo=mid;else hi=mid}const p=ink.getPointAtLength((lo+hi)/2),side=i%2?1:-1;const g=element('g',{transform:`translate(${p.x} ${p.y}) scale(${side} 1)`},leafLayer);element('path',{d:'M0 0 Q 11 -11 15 -24 Q 29 -19 17 -9 Q 10 -5 0 0 M 4 -5 Q 13 -12 15 -21'},g);leaves.push({g,y:p.y-12})}}
+   if(!mobile){const len=ink.getTotalLength();for(let i=1;i<=Math.min(4,n);i++){const target=y1+(span*i/(Math.min(4,n)+1));let closest=Infinity,p=ink.getPointAtLength(0);for(let s=0;s<=len;s+=5){const q=ink.getPointAtLength(s),d=Math.abs(q.y-target);if(d<closest){p=q;closest=d}}const side=i%2?1:-1;const g=element('g',{transform:`translate(${p.x} ${p.y}) scale(${side} 1)`},leafLayer);element('path',{d:'M0 0 Q 11 -11 15 -24 Q 29 -19 17 -9 Q 10 -5 0 0 M 4 -5 Q 13 -12 15 -21'},g);leaves.push({g,y:p.y-12})}}
  };
- const scale=Math.max(1.7,Math.min(3.6,hero.w/650*4.1));
+ const scale=Math.max(1.6,Math.min(3.25,hero.w/650*3.6));
  route(A,B,0,0,scale,mobile?'gutter':false);
  route(C,D,-.8,-.65,scale,true);
  route(E,F,.8,.8,scale,mobile?'gutter':false);
@@ -73,8 +117,13 @@ function paintThread(load){
  const first=scenes[0]?.start??0,last=scenes.at(-1)?.end??document.documentElement.scrollHeight;
  const progress=max>0?clamp(scrollY/max):0;
  const reveal=motion.matches||scrollY>=max-1?Infinity:first+(last-first)*progress;
- scenes.forEach(({path,start,end})=>path.setAttribute("stroke-dashoffset",String(1-clamp((reveal-start)/Math.max(1,end-start)))));
- links.forEach(({ink,start,end})=>{ink.setAttribute('stroke-dashoffset',String(1-clamp((reveal-start)/Math.max(1,end-start))))});
+ const inkProgress=(path,start,end)=>{
+   const p=clamp((reveal-start)/Math.max(1,end-start));
+   path.setAttribute('stroke-dashoffset',String(1-p));
+   path.classList.toggle('is-ink-hidden',p<=0);
+ };
+ scenes.forEach(({path,start,end})=>inkProgress(path,start,end));
+ links.forEach(({ink,start,end})=>inkProgress(ink,start,end));
  leaves.forEach(({g,y})=>g.classList.toggle('grown',reveal>=y));
  updateBloomProgress(max);
 }

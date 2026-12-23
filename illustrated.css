@@ -309,3 +309,16 @@ body.sketch-home{--paper:#f7f2e8}
  .pixel-lab{left:79%;top:24%}
 }
 @media(prefers-reduced-motion:reduce){.scene-thread{stroke-dashoffset:0!important}}
+
+/* Hand-drawn vermilion pencil: loose and slightly uneven, never a perfect ribbon. */
+#thread-connections .thread-ink,.scene-thread{
+ stroke:#c45c42;
+ stroke-linecap:round;
+ stroke-linejoin:round;
+ opacity:.94;
+}
+.scene-thread{stroke-width:3.6}
+#thread-connections .is-ink-hidden,.scene-thread.is-ink-hidden{visibility:hidden}
+@media(prefers-reduced-motion:reduce){
+ #thread-connections .is-ink-hidden,.scene-thread.is-ink-hidden{visibility:visible}
+}

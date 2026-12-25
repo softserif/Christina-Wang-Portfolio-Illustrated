@@ -1,0 +1,52 @@
+/* Two intentional editorial pairings, hosted locally for consistent rendering. */
+@font-face{font-family:"Fraunces";src:url("assets/fonts/fraunces-normal.woff2") format("woff2");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"Fraunces";src:url("assets/fonts/fraunces-italic.woff2") format("woff2");font-weight:300;font-style:italic;font-display:swap}
+@font-face{font-family:"Hanken Grotesk";src:url("assets/fonts/hanken-grotesk-normal.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"General Sans";src:url("assets/fonts/general-sans-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"General Sans";src:url("assets/fonts/general-sans-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"General Sans";src:url("assets/fonts/general-sans-600.woff2") format("woff2");font-weight:600 900;font-style:normal;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url("assets/fonts/eb-garamond-normal.woff2") format("woff2");font-weight:400 600;font-style:normal;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url("assets/fonts/eb-garamond-italic.woff2") format("woff2");font-weight:400 600;font-style:italic;font-display:swap}
+:root{
+  --storybook:"Fraunces",Georgia,"Apple SD Gothic Neo","Malgun Gothic",serif;
+  --storybook-sans:"Hanken Grotesk","Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;
+  --editorial:"EB Garamond",Georgia,"Apple SD Gothic Neo","Malgun Gothic",serif;
+  --studio-sans:"General Sans","Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;
+}
+body{font-family:var(--studio-sans);font-weight:400}
+button,input,textarea,select{font-family:inherit}
+/* Fraunces Light + Hanken Grotesk: warm, poetic opening. */
+.wonderland{font-family:var(--storybook-sans)}
+.wonder-intro h1{font-family:var(--storybook);font-weight:300;font-optical-sizing:auto;font-size:clamp(68px,10.5vw,166px);line-height:.86;letter-spacing:-.059em}
+.wonder-intro h1 em{font-weight:300}
+.wonder-role{font-weight:500;letter-spacing:.18em}
+.wonder-end p{font-family:var(--storybook);font-weight:300;font-style:italic;letter-spacing:-.048em;line-height:.94;font-optical-sizing:auto;font-size:clamp(50px,7.2vw,112px)}
+.wonder-subtitle{font-weight:400;line-height:1.4}
+.wonder-scroll{font-family:var(--storybook-sans);font-weight:500}
+/* General Sans + EB Garamond: crisp index, bookish editorial details. */
+.work .section-heading h2,.playground .section-heading h2{font-family:var(--studio-sans);font-weight:500;font-size:clamp(44px,5.8vw,88px);letter-spacing:-.055em;line-height:1.02}
+.project-title{font-family:var(--studio-sans);letter-spacing:-.035em;font-weight:500;line-height:1.15}
+.project-desc{line-height:1.52}
+#detail-content h2{font-family:var(--editorial);font-weight:500;letter-spacing:-.035em;line-height:1.03}
+.about h2{font-family:var(--editorial);font-weight:400;letter-spacing:-.045em;line-height:.98}
+.post-caption strong,.post-back-top > span:first-child,.post-writing > p,.post-address strong,.post-stamp{font-family:var(--editorial)}
+.post-stamp small,.post-controls input,.post-controls textarea{font-family:var(--studio-sans)}
+.postcard-intro,.post-help{line-height:1.55}
+@media(max-width:900px){.wonder-intro h1{font-size:clamp(61px,11.3vw,119px)}}
+@media(max-width:680px){
+  .wonder-intro h1{font-size:clamp(49px,15.8vw,103px);line-height:.9}
+  .wonder-end p{font-size:clamp(44px,11vw,75px)}
+  .work .section-heading h2,.playground .section-heading h2{font-size:clamp(32px,8.1vw,54px)}
+  .about h2{font-size:clamp(45px,11vw,62px)}
+}
+/* The postcards are the more literary half of the second pairing. */
+.playground .section-heading h2{font-family:var(--editorial);font-weight:400;font-style:italic;letter-spacing:-.046em;line-height:1.03}
+
+@media(max-width:1024px),(pointer:coarse) and (max-width:1400px){
+  .wonder-intro h1{font-size:clamp(58px,12vw,120px);line-height:.90}
+  .wonder-end p{font-size:clamp(42px,8vw,90px);max-width:9ch}
+}
+@media(max-width:520px){.wonder-intro h1{font-size:clamp(53px,15vw,80px)}.wonder-end p{font-size:clamp(42px,11vw,64px)}}
+@media(max-height:600px) and (orientation:landscape) and (pointer:coarse){.wonder-intro h1{font-size:clamp(46px,9vw,85px)}.wonder-end p{font-size:clamp(38px,7vw,73px)}}
+/* On wider tablets, keep the text to the side of the portrait heroine. */
+@media (orientation:landscape) and (max-width:1024px), (orientation:landscape) and (pointer:coarse) and (max-width:1400px){.wonder-intro h1{font-size:clamp(48px,8.6vw,102px)}.wonder-intro{width:48%}.wonder-end p{font-size:clamp(40px,6.5vw,84px)}}

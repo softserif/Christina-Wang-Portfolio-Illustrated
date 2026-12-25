@@ -1,0 +1,7 @@
+Pixel Art Flower Pack by Karsiori
+Source: https://karsiori.itch.io/free-pixel-art-flower-pack
+License: CC0 1.0 Universal (public domain dedication)
+https://creativecommons.org/publicdomain/zero/1.0/
+Cursor uses the central pink blossom from Flower 3 - PINK.png,
+cropped and scaled with nearest-neighbor sampling. Interactive motion
+is implemented in CSS and JavaScript.

@@ -16,3 +16,7 @@ Edit these files and push changes to the `main` branch. GitHub Pages deploys fro
 - `resume.html`, `journey.html`, and `contact.html` are supporting pages.
 - `assets/` contains artwork and site screenshots.
 - `demos/` contains interactive project samples.
+
+## Creative Playground
+
+The latest Wonderland creative portfolio is available in [creative-playground/](creative-playground/). It is a self-contained static site, separate from the original Illustrated portfolio.

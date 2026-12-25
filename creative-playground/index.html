@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Christina Wang — multidisciplinary design, identity, objects and creative code.">
+<title>Christina Wang — A Little Wonderland</title>
+<link rel="icon" type="image/png" href="assets/mj-flower-cursor.png">
+<link rel="preload" href="assets/karsiori-pink-flower.png" as="image">
+<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="postcards.css?v=15">
+<link rel="stylesheet" href="flicker.css?v=1">
+<link rel="stylesheet" href="typography.css?v=14">
+<link rel="stylesheet" href="side-menu.css?v=13">
+<link rel="stylesheet" href="hero-opening.css?v=1">
+<script>
+/* Only a fresh landing or reload at the top should open the curtain. */
+(() => {
+  const nav=performance.getEntriesByType?.("navigation")?.[0];
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches &&
+     (!location.hash || location.hash==="#home") && window.scrollY<12 && nav?.type!=="back_forward"){
+    document.documentElement.classList.add("hero-opening");
+    // Fail open if the enhancement script is interrupted.
+    setTimeout(()=>{
+      if(document.documentElement.classList.contains("hero-opening")){
+        document.documentElement.classList.remove("hero-opening","hero-opening-run");
+        window.dispatchEvent(new Event("heroopeningend"));
+      }
+    },3600);
+  }
+})();
+</script>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraunces-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraunces-italic.woff2" crossorigin>
+<link rel="preload" as="image" href="assets/sequence-portrait/frame-0001.webp?v=14" media="(max-width: 1024px), (pointer: coarse) and (max-width: 1400px)">
+<link rel="preload" as="image" href="assets/mj-garden-opening.webp" fetchpriority="high" media="(min-width: 1025px) and (pointer: fine), (min-width: 1401px)">
+<link rel="preload" as="image" href="assets/sequence/frame-0001.webp?v=10" media="(min-width: 1025px) and (pointer: fine), (min-width: 1401px)">
+</head>
+<body data-sequence="true">
+
+<main class="portfolio">
+  <section class="wonderland" id="home" aria-label="Christina Wang: Wonderland portfolio introduction">
+    <div class="wonder-stage" id="wonder-stage">
+      <div class="hero-film" aria-hidden="true">
+      <div class="wonder-scene wonder-moon" id="wonder-moon" aria-hidden="true">
+        <picture class="film-picture"><source media="(max-width: 1024px), (pointer: coarse) and (max-width: 1400px)" srcset="assets/sequence-portrait/frame-0001.webp?v=14"><img src="assets/mj-garden-opening.webp" alt="" fetchpriority="high"></picture>
+        <div class="hero-scrim"></div>
+      </div>
+      <div class="wonder-scene wonder-vortex" id="wonder-vortex" aria-hidden="true">
+        <picture class="film-picture"><source media="(max-width: 1024px), (pointer: coarse) and (max-width: 1400px)" srcset="assets/portrait-middle.webp?v=14"><img src="assets/mj-rabbit-hole.png" alt=""></picture>
+      </div>
+      <div class="wonder-scene wonder-tea" id="wonder-tea" aria-hidden="true">
+        <div class="garden-arrival"><picture class="film-picture"><source media="(max-width: 1024px), (pointer: coarse) and (max-width: 1400px)" srcset="assets/sequence-portrait/frame-0243.webp?v=14"><img src="assets/sequence/frame-0217.webp?v=10" alt=""></picture></div><div class="arrival-scrim"></div>
+      </div>
+      <div class="portal-bloom" id="portal-bloom" aria-hidden="true"></div>
+      <canvas class="sequence-canvas" id="sequence-canvas" aria-hidden="true"></canvas>
+      <div class="sequence-shade" id="sequence-shade" aria-hidden="true"></div>
+      </div>
+      <div class="wonder-intro" id="wonder-intro">
+        <p class="wonder-role" data-en="Designer · Creative coder · Seoul" data-kr="디자이너 · 크리에이티브 코더 · 서울">Designer · Creative coder · Seoul</p>
+        <h1 data-highlight-flicker="heading">Christina<br><span class="hero-surname">Wang.</span></h1>
+        <p data-highlight-flicker="heading" class="wonder-subtitle" data-en="A little world of curious things." data-kr="호기심으로 가득한 작은 세계.">A little world of curious things.</p>
+      </div>
+      <div class="falling-objects" id="falling-objects" aria-hidden="true">
+        <div class="falling-object" data-depth="1.1" data-angle="-17" data-x="19" data-y="32"><img src="assets/flower.webp" alt=""></div>
+        <div class="falling-object" data-depth="1.5" data-angle="13" data-x="84" data-y="28"><img src="assets/arthregen.webp" alt=""></div>
+        <div class="falling-object" data-depth="0.8" data-angle="-10" data-x="25" data-y="74"><img src="assets/alice.png" alt=""></div>
+        <div class="falling-object" data-depth="1.8" data-angle="22" data-x="80" data-y="72"><img src="assets/corsair.png" alt=""></div>
+      </div>
+      <div class="wonder-end" id="wonder-end" aria-hidden="true"><img src="assets/mj-blossom.png" alt=""><p data-en="A garden of ideas." data-kr="아이디어의 정원.">A garden of ideas.</p></div>
+      <a class="wonder-scroll" href="#work" aria-label="Enter Wonderland"><span id="journey-label" data-en="Follow the White Rabbit" data-kr="스크롤하여 토끼를 따라가세요">Follow the White Rabbit</span><img class="scroll-flower" src="assets/mj-blossom.png" alt=""></a>
+      <div class="wonder-progress" aria-hidden="true"><i id="wonder-progress"></i></div>
+    </div>
+  </section>
+  <header class="topbar side-menu" data-ready="false">
+    <span class="menu-edge" aria-hidden="true"></span>
+    <button id="menu-handle" class="menu-handle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu-drawer" tabindex="-1"><img src="assets/karsiori-pink-flower.png" alt=""><span data-en="Menu" data-kr="메뉴">Menu</span></button>
+    <div class="menu-drawer" id="menu-drawer" inert aria-hidden="true">
+    <a class="wordmark" href="#home" aria-label="Christina Wang — home"><img src="assets/mj-blossom.png" alt=""><span>Christina Wang</span></a>
+    <nav aria-label="Main navigation"><a href="#work" data-en="Work" data-kr="작업">Work</a><a href="#playground" data-en="Playground" data-kr="실험실">Playground</a><a href="#about" data-en="Info" data-kr="소개">Info</a><a href="https://softserif.github.io/Christina-Wang-Portfolio-Pages/resume.html" target="_blank" rel="noopener" data-en="Résumé" data-kr="이력서">Résumé</a></nav>
+    <button class="language" id="language" type="button" aria-label="Switch language">KR</button>
+    </div>
+  </header>
+  <div class="portfolio-content">
+  <div class="chapter-break chapter-break--film" aria-hidden="true"></div>
+  <section id="work" class="work">
+    <div class="section-heading"><h2 data-highlight-flicker="heading" data-en="Project index" data-kr="프로젝트">Project index</h2><div class="toggle" aria-label="Project view"><button id="grid-btn" aria-pressed="true" data-en="Grid" data-kr="그리드">Grid</button><button id="list-btn" aria-pressed="false" data-en="Index" data-kr="목록">Index</button></div></div>
+    <div class="projects" id="projects"></div>
+  </section>
+  <div class="chapter-break chapter-break--paper" aria-hidden="true"></div>
+  <section id="playground" class="playground postcard-page">
+<div class="section-heading"><h2 data-highlight-flicker="heading" data-en="Wonderland Postcards" data-kr="원더랜드 엽서">Wonderland Postcards</h2></div>
+<p data-highlight-flicker="copy" class="postcard-intro" data-en="Choose a scene, flip the card, and write a little note from Wonderland." data-kr="원더랜드의 장면을 선택하고 엽서를 뒤집어 짧은 메시지를 남겨 보세요.">Choose a scene, flip the card, and write a little note from Wonderland.</p>
+<section class="post-studio" aria-label="Postcard studio">
+      <div class="post-preview">
+        <div class="post-preview-top">
+          <span id="edition">Edition 01 / 06</span>
+          <div class="post-flips" aria-label="Postcard side">
+            <button type="button" data-side="front" aria-pressed="true" data-en="Front" data-kr="앞면">Front</button>
+            <button type="button" data-side="back" aria-pressed="false" data-en="Back" data-kr="뒷면">Back</button>
+          </div>
+        </div>
+        <div class="post-card" id="post-card">
+          <div id="card-front">
+            <img id="scene-image" src="assets/wonderland-chapter-i-rabbit.png" alt="Christina and the white rabbit in the enchanted garden">
+            <div class="post-caption"><span>Wonderland</span><strong id="scene-title">The White Rabbit</strong><span id="scene-number">No. 01</span></div>
+          </div>
+          <div id="card-back" hidden>
+            <div class="post-back-top"><span>Postcard</span><span class="post-stamp" aria-hidden="true">✳<small>WONDERLAND</small></span></div>
+            <div class="post-writing"><p id="preview-message">A little hello from Wonderland!</p><div class="post-address"><span data-en="To" data-kr="받는 사람">To</span><strong id="preview-recipient">Dear friend</strong><i></i><i></i></div></div>
+            <div class="post-back-bottom">Wonderland <span>✳</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="post-controls">
+        <div class="post-control-heading"><span class="eyebrow" data-en="Choose a scene" data-kr="장면 선택">Choose a scene</span><button type="button" id="surprise" data-en="Surprise me ↗" data-kr="랜덤 선택 ↗">Surprise me ↗</button></div>
+        <div class="scene-picker" id="scene-picker" aria-label="Choose an illustrated scene"></div>
+        <div class="post-control-heading"><span class="eyebrow" data-en="Write a note" data-kr="메시지 작성">Write a note</span></div>
+        <div class="post-fields">
+          <div class="post-field"><label for="recipient" data-en="To" data-kr="받는 사람">To</label>
+          <input id="recipient" maxlength="36" value="Dear friend" autocomplete="off"></div>
+          <div class="post-field"><label for="message"><span data-en="Message" data-kr="메시지">Message</span> <small id="message-count"></small></label>
+          <textarea id="message" maxlength="180" rows="2">A little hello from Wonderland!</textarea></div>
+        </div>
+        <button class="post-save" type="button" id="save-card" data-en="Save postcard ↗" data-kr="엽서 저장 ↗">Save postcard ↗</button>
+        <p class="post-help" data-en="Saves the front and back as one PNG. Your note stays in your browser." data-kr="앞면과 뒷면을 하나의 PNG로 저장합니다. 메시지는 브라우저에만 남습니다.">Saves the front and back as one PNG. Your note stays in your browser.</p>
+        <p class="visually-hidden" id="post-status" aria-live="polite"></p>
+      </div>
+    </section></section>
+  <div class="chapter-break chapter-break--sage" aria-hidden="true"></div>
+  <section id="about" class="about"><div><p class="small" data-en="About me" data-kr="소개">About me</p><h2 data-highlight-flicker="heading" data-en="Curiosity is my starting point." data-kr="호기심에서 시작합니다.">Curiosity is my starting point.</h2></div><div class="about-copy"><p data-highlight-flicker="copy" data-en="I'm Christina, a designer working across visual identity, editorial design, objects, and creative technology. Based mostly in Seoul, my creative journey has taken me through Parsons in New York and USC in Los Angeles." data-kr="안녕하세요, 크리스티나입니다. 브랜드 아이덴티티, 편집 디자인, 오브제, 크리에이티브 테크놀로지를 넘나들며 디자인합니다. 서울을 중심으로 뉴욕 파슨스와 로스앤젤레스 USC에서의 경험을 이어가고 있습니다.">I'm Christina, a designer working across visual identity, editorial design, objects, and creative technology. Based mostly in Seoul, my creative journey has taken me through Parsons in New York and USC in Los Angeles.</p><a href="https://github.com/softserif" class="pill" target="_blank" rel="noopener">GitHub</a><a href="https://softserif.github.io/Christina-Wang-Portfolio-Pages/" class="pill" target="_blank" rel="noopener" data-en="Full portfolio" data-kr="전체 포트폴리오">Full portfolio</a></div></section>
+  <div class="chapter-break chapter-break--rose" aria-hidden="true"></div>
+  <footer><span class="footer-name"><img src="assets/mj-blossom.png" alt=""> © Christina Wang 2026</span><a href="#home" data-en="Back to top" data-kr="맨 위로">Back to top</a></footer>
+  </div>
+</main>
+<dialog id="detail"><div class="dialog-head"><span data-en="Project details" data-kr="프로젝트 정보">Project details</span><button id="close" type="button" aria-label="Close project">×</button></div><div id="detail-content"></div></dialog>
+<script src="hero-opening.js?v=3"></script>
+<script src="script.js?v=17"></script>
+<script src="postcards.js?v=14"></script>
+<script src="stripes.js?v=14" defer></script>
+<script src="ambient.js?v=9" defer></script>
+<script src="flicker.js?v=2" defer></script>
+<script src="side-menu.js?v=13"></script>
+</body>
+</html>

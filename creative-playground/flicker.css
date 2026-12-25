@@ -1,0 +1,37 @@
+/* A word-by-word shimmer, like soft lamplight moving across a book page. */
+[data-highlight-flicker] {
+  --flicker-dim: #66766d;
+  --flicker-highlight: #9d484e;
+  --flicker-glow: #f1bc83;
+}
+#about [data-highlight-flicker] {
+  --flicker-highlight: #9c543d;
+  --flicker-dim: #62716a;
+}
+.wonder-intro [data-highlight-flicker] {
+  --flicker-dim: #deceb7;
+  --flicker-highlight: #ffe2a7;
+  --flicker-glow: #fce3ba;
+}
+.flicker-word {
+  /* Inline spans preserve native wrapping, text selection and typography. */
+  display: inline;
+}
+.flicker-playing .flicker-word {
+  animation: wonderland-word-flicker 880ms linear both;
+  animation-delay: var(--flicker-delay, 0ms);
+}
+@keyframes wonderland-word-flicker {
+  0% { color: var(--flicker-dim); text-shadow: none; }
+  21% { color: var(--flicker-highlight); text-shadow: 0 0 .17em color-mix(in srgb, var(--flicker-glow) 38%, transparent); }
+  39% { color: var(--flicker-rest); text-shadow: none; }
+  60% { color: color-mix(in srgb, var(--flicker-highlight) 59%, var(--flicker-rest)); text-shadow: 0 0 .12em color-mix(in srgb, var(--flicker-glow) 25%, transparent); }
+  100% { color: var(--flicker-rest); text-shadow: inherit; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flicker-playing .flicker-word {
+    animation: none !important;
+    color: inherit;
+    text-shadow: inherit;
+  }
+}

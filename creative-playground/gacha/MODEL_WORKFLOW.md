@@ -50,3 +50,11 @@ For browsers that cannot initialize WebGL, the machine and capsule are rendered 
 ## Meshy figure rollout
 
 The Sleepy Dormouse is from the selected Meshy-generated model (the tailless sleeping mouse in a teacup). The original export remains in the owner's saved files; the GLB published here uses a simplified 60,000-triangle mesh and scaled embedded textures, preserving the sculpt and its painted surface. Its thumbnail and eight non-WebGL turntable views depict that exact model. It joins the existing six as a seventh collectible; the original collection keys are unchanged. Current per-figure draw weights are defined in `app.js` and displayed in the live odds table. Other Meshy models should follow the same import and preview pipeline; do not regenerate or substitute the approved designs.
+
+## Complete Meshy collectible series
+
+The second collection contains ten selected textured Meshy creations (including the previously published Sleepy Dormouse). Only the finished textured variants were imported; their untextured intermediate models were not used. The Meshy models retain their original design and paint treatment, with the mesh reduced to approximately 60,000 triangles and compact embedded textures. Each model has its own square product thumbnail and eight pre-rendered views for non-WebGL browsers. The new figures share the existing capsule colors and matching fallback animations.
+
+Finished Meshy figures: Blossom Bonnet Doll, Pocket Watch Bunny, Pastel Purrfection, Tiny Teacup Hatter, Sleepy Teacup Mouse (The Sleepy Dormouse), Teatime Bunny, Mushroom Meadow Caterpillar, Heartwood Princess, Petal Pals, Bunny Timekeeper.
+
+All sixteen collectible IDs (ten Meshy designs and six original prototypes) are in the single free-draw pool. The Meshy collection has a combined 68% draw probability; the original six total 32%. The saved collection storage key and previously discovered IDs are unchanged.

@@ -1,0 +1,92 @@
+/* Portfolio hierarchy and case-study presentation */
+.landing-main {max-width:1500px;margin:auto;padding:clamp(30px,7vw,115px);width:100%}
+.landing-kicker {font:700 12px/1.3 var(--text-font);letter-spacing:.12em;text-transform:uppercase;margin:0 0 22px;color:var(--muted)}
+.landing-main h1 {font-family:var(--rounded-font);font-size:clamp(45px,9vw,150px);font-weight:700;letter-spacing:-.035em;line-height:1;margin:0 0 18px}
+.landing-role {font:650 clamp(20px,2.5vw,39px)/1.22 var(--text-font);letter-spacing:-.035em;margin:0 0 28px;max-width:32ch}
+.primary-action,.outline-action {display:inline-flex;align-items:center;justify-content:center;gap:20px;padding:13px 21px;border-radius:100px;font:700 16px/1.2 var(--text-font);border:1px solid var(--ink);transition:background .2s,color .2s}
+.primary-action {background:var(--ink);color:var(--paper)}
+.primary-action:hover {background:var(--accent);color:var(--ink)}
+.outline-action:hover {background:var(--ink);color:var(--paper)}
+.landing-main nav {margin-top:30px;gap:24px}
+.landing-main nav a {font-size:16px;padding-bottom:4px}
+.work-intro {padding:clamp(27px,3.5vw,62px) 0 clamp(24px,3vw,52px)}
+.work-intro h1 {font:800 clamp(43px,6.5vw,105px)/.98 var(--display-font);letter-spacing:-.055em;margin:8px 0 12px}
+.work-intro h1 em {font-family:var(--rounded-font);font-weight:600;letter-spacing:-.035em}
+.work-intro > p:not(.eyebrow) {font:600 clamp(17px,1.7vw,27px)/1.35 var(--text-font);letter-spacing:-.025em;margin:0;max-width:55ch}
+.showcase-grid,.project-grid {min-width:0}
+.showcase-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(15px,2vw,36px)}
+.showcase-card a {height:100%}
+.showcase-card .card-caption {display:block;padding:13px 0}
+.showcase-card .list-index,.showcase-card .view-label {display:none}
+.showcase-card .card-caption h3 {font:700 clamp(22px,2.35vw,42px)/1.1 var(--display-font);letter-spacing:-.04em}
+.showcase-card .card-caption p {font-size:14px;line-height:1.35}
+.showcase-card .card-caption .card-summary {font-size:15px;color:var(--ink);font-weight:500;margin-top:9px}
+.showcase-card a:hover h3,.collection-grid a:hover h3 {text-decoration:underline;text-underline-offset:4px}
+.brand-composition {display:grid;grid-template-columns:38% 62%;background:#f4f7fc}
+.brand-mark-panel,.brand-application {display:grid;place-items:center;min-width:0;overflow:hidden}
+.brand-mark-panel {padding:12%;background:linear-gradient(145deg,#f6faff,#e0eaf4)}
+.brand-mark-panel img {width:100%;height:auto}
+.brand-application img {width:100%;height:100%;object-fit:cover}
+.work-section {margin-top:clamp(35px,5vw,90px)}
+.work-heading h2 {font-size:clamp(35px,4.8vw,76px)}
+.index-tools {margin-bottom:12px}
+.list-view .card-caption .view-label {font-size:15px}
+.lab-invite {display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:1px solid var(--ink);margin-top:clamp(45px,6vw,100px);padding:22px 0 35px}
+.lab-invite h2 {font:700 clamp(28px,3.5vw,55px)/1 var(--display-font);letter-spacing:-.04em;margin:8px 0}
+.lab-invite p:not(.eyebrow),.contact-note {color:var(--muted)}
+.site-footer nav {gap:clamp(12px,2vw,32px);flex-wrap:wrap}
+.site-footer nav a {font-size:13px}
+.case-heading {padding:clamp(20px,3vw,50px) 0 20px}
+.case-heading h1 {font-size:clamp(37px,6vw,100px);letter-spacing:-.045em;margin:8px 0 12px;line-height:1.02}
+.case-summary p {font-size:clamp(18px,1.8vw,29px);letter-spacing:-.025em}
+.case-cover .artwork {max-height:650px}
+.case-cover .brand-composition {aspect-ratio:2.02}
+.case-story {grid-template-columns:minmax(160px,.65fr) minmax(0,1.6fr);gap:clamp(25px,5vw,90px);padding:clamp(28px,4vw,70px) 0}
+.case-facts {align-content:start}
+.case-description {max-width:780px}
+.case-description h2 {font:700 clamp(25px,2.6vw,45px)/1.12 var(--display-font);letter-spacing:-.035em}
+.case-description > p,.process-note p {font-size:clamp(17px,1.45vw,23px);line-height:1.55;letter-spacing:-.015em}
+.process-note h3 {font:700 clamp(19px,1.7vw,28px)/1.15 var(--display-font);letter-spacing:-.025em;margin:0}
+.deliverable-list {display:flex;flex-wrap:wrap;gap:7px;list-style:none;padding:0;margin:12px 0 0}
+.deliverable-list li {border:1px solid var(--line);border-radius:30px;padding:6px 11px;font-size:14px}
+.application-section {margin:clamp(30px,5vw,80px) 0}
+.application-layout {display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(20px,3vw,55px);align-items:center}
+.application-layout img {width:100%;aspect-ratio:1.7;object-fit:cover}
+.application-layout h3 {font:700 clamp(23px,2.5vw,40px)/1.15 var(--display-font);letter-spacing:-.035em;margin:0}
+.application-layout p {font-size:clamp(16px,1.4vw,22px);line-height:1.5}
+.contact-page .primary-action {margin:12px 0}
+.resume-intro {font-size:clamp(18px,1.8vw,28px);max-width:65ch;line-height:1.4}
+.lab-page {padding-bottom:60px}
+.lab-page .playground {margin-top:20px}
+.lab-page .play-heading h2 {font-size:clamp(33px,4vw,70px)}
+@media(max-width:850px) {
+ .showcase-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .showcase-card:last-child {grid-column:auto}
+}
+@media(max-width:600px) {
+ .showcase-grid,.application-layout,.case-story {grid-template-columns:1fr}
+ .showcase-grid {gap:16px}
+ .case-facts {grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .case-facts p {font-size:13px}
+ .case-summary {display:block}
+ .case-summary > span {display:block;text-align:left;margin-top:8px}
+ .lab-invite {align-items:start;flex-direction:column}
+ .header-inner {height:auto;min-height:64px;gap:10px}
+ .header-inner nav {gap:11px;flex-wrap:wrap;justify-content:flex-end}
+ .header-inner nav a {font-size:14px}
+ .header-inner .brand-label {display:none}
+ .landing-main nav {gap:18px}
+}
+@media(prefers-reduced-motion:reduce) {
+ .primary-action,.outline-action {transition:none}
+}
+.brand-mark-panel {padding:clamp(12px,3vw,60px)}
+.brand-application,.brand-mark-panel {min-height:0}
+.decision-list {margin:12px 0 0}
+.decision-list > div {padding:10px 0;border-bottom:1px solid var(--line)}
+.decision-list dt {font-weight:700;font-size:16px}
+.decision-list dd {margin:4px 0 0;color:var(--muted);font-size:16px;line-height:1.5}
+@media(min-width:601px) and (max-width:850px) {
+ .showcase-card:last-child {grid-column:1 / -1}
+ .showcase-card:last-child a {display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}
+}

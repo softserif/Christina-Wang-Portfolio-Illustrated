@@ -1,0 +1,44 @@
+/* Recruiter and creative-director refinement: stronger hierarchy, clear ownership. */
+.pp-home .landing-role{max-width:32ch;font-size:clamp(18px,2.15vw,32px);line-height:1.3}
+.pp-home .landing-role strong{font-weight:800}
+.pp-home nav a{min-height:34px;display:inline-flex;align-items:center}
+.work-page .work-section{margin-top:clamp(30px,4vw,64px)}
+.work-page .work-heading{align-items:end;gap:16px}
+.work-page .work-heading h1{font-size:clamp(42px,6.2vw,90px);letter-spacing:-.045em;line-height:1;margin:10px 0}
+.work-page .work-heading .eyebrow{margin:0}
+.work-intent{font-weight:550;line-height:1.45;max-width:59ch;margin:8px 0 0;font-size:clamp(16px,1.5vw,21px)}
+.quick-paths{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin:20px 0 0;padding:13px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13px;line-height:1.4}
+.quick-paths>span{font-weight:750;margin-right:6px}
+.quick-paths a{font-weight:650;text-decoration:underline;text-underline-offset:4px}.quick-paths a:hover{background:var(--pp-yellow)}
+.work-page .index-tools{margin-top:4px}
+.work-page .project-grid:not(.list-view){gap:clamp(28px,3.3vw,58px) clamp(16px,2.5vw,38px)}
+.work-page .project-card .artwork{border-radius:2px}
+.work-page .card-caption{padding:12px 0 10px;align-items:start;gap:10px}
+.work-page .card-caption h3{font-size:clamp(24px,2.35vw,40px);line-height:1.13;letter-spacing:-.038em}
+.work-page .card-caption .card-context{font-size:11px;line-height:1.35;font-weight:750;color:var(--ink);letter-spacing:.045em;text-transform:uppercase;margin:0 0 7px}
+.work-page .card-caption .card-summary{color:var(--ink);font-size:clamp(14px,1.05vw,17px);line-height:1.48;font-weight:450;letter-spacing:0;margin:9px 0 0;max-width:57ch}
+.work-page .card-caption .card-credit{font-size:12px;font-weight:600;line-height:1.4;letter-spacing:0;margin:7px 0 0;color:#575757}
+.work-page .card-caption .view-label{font-size:19px;border:0;white-space:nowrap}
+.work-page .project-card:hover .card-caption,.work-page .project-card:focus-within .card-caption{padding-inline:10px}
+.work-page .list-view .project-card a{grid-template-columns:clamp(110px,19vw,280px) minmax(0,1fr);gap:clamp(14px,2vw,30px)}
+.work-page .list-view .card-caption{grid-template-columns:24px minmax(0,1fr) auto;align-items:start}
+.case-heading .case-summary{display:block}
+.case-heading .case-summary p{max-width:55ch;font-weight:550}
+.case-heading .case-facts{grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:clamp(12px,2vw,28px);margin:24px 0 0}
+.case-heading .case-facts>div{padding-top:10px}
+.case-heading .case-facts p{font-size:clamp(14px,1.25vw,17px);line-height:1.45;font-weight:600}
+.case-heading .case-demo{margin-top:20px;display:inline-flex;align-items:center;gap:14px}
+.case-story.refined-case-story{display:block;max-width:1000px;margin-inline:auto;padding-top:clamp(38px,6vw,85px);padding-bottom:clamp(30px,4vw,65px)}
+.refined-case-story .case-description{max-width:900px;margin-inline:auto}
+.refined-case-story .case-description>p,.refined-case-story .process-note p{max-width:65ch}
+.refined-case-story .case-description .process-note{margin-top:30px}
+.ar-case dl.ar-facts.ar-header-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,26px);margin-top:25px}
+.ar-case dl.ar-facts.ar-header-facts div{display:block;border-top:1px solid var(--ar-line);border-bottom:none;padding-top:10px}
+.ar-case dl.ar-facts.ar-header-facts dd{margin-top:5px;line-height:1.45}
+.ar-case .ar-brief.ar-refined-brief{display:block}
+.resume-content .resume-intro{font-size:clamp(21px,2vw,30px);font-weight:650;line-height:1.38;max-width:58ch}
+.resume-content .resume-row{align-items:baseline;gap:8px 18px;flex-wrap:wrap}
+.about-copy .lead{font-weight:650}
+@media(max-width:700px){.quick-paths{font-size:12px;gap:9px 13px}.work-page .work-heading{align-items:start}.work-page .card-caption h3{font-size:24px}.work-page .list-view .project-card a{grid-template-columns:90px minmax(0,1fr)}.work-page .list-view .card-caption{display:block}.work-page .list-view .card-caption .card-summary{font-size:13px}.work-page .list-view .card-caption .card-credit{font-size:11px}.work-page .list-view .card-caption .view-label{display:none}.ar-case dl.ar-facts.ar-header-facts{grid-template-columns:1fr}.pp-home .landing-role{max-width:26ch}.case-heading .case-facts{grid-template-columns:1fr 1fr}}
+@media(max-width:390px){.case-heading .case-facts{grid-template-columns:1fr}.work-page .work-heading h1{font-size:40px}.pp-home .landing-role{max-width:25ch}}
+@media print{.pp-progress,.pp-orb,.pp-strip,.quick-paths{display:none!important}.pp-enter{animation:none!important}}

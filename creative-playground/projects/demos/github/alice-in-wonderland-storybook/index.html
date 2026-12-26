@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alice's Adventures in Wonderland</title>
+<style>
+
+:root{--paper:#f3e6c8;--ink:#3b2a1c;--sage:#7d8a68;--red:#d8452b}
+html,body{margin:0;height:100%;background:#1e160f}
+body{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;color:var(--ink);overflow-x:hidden}
+:root{scrollbar-width:none}::-webkit-scrollbar{display:none}
+.blink{animation:blink 2.2s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+
+/* a plate: the picture is never cut; the stage keeps it at 16:9 and covers the window */
+.ch{position:relative;height:100vh;height:100svh;overflow:hidden;background:#1e160f}
+.stage{position:absolute;left:50%;top:50%;width:max(100vw,177.78vh);height:max(56.25vw,100vh);transform:translate(-50%,-50%);container-type:size}
+.pic{position:absolute;inset:0}
+.pic img{display:block;width:100%;height:100%}
+/* the red area: a hidden mask of it (img/chN-hit.png) decides what is clickable */
+.pic.over{cursor:pointer}
+
+/* top left: chapter number, name and a few lines from it, on a slip of the same paper */
+.card{position:absolute;left:4.5vw;top:8vh;color:#1a110a;z-index:2;width:max-content;max-width:min(36vw,520px);box-sizing:border-box;padding:1.15em 1.4em 1.25em;pointer-events:none;font-size:clamp(13px,.98vw,17px)}
+.card .num{margin:0;font-size:.78em;letter-spacing:.34em;color:#1a110a}
+.card h2{margin:.2em 0 0;font-size:2em;font-weight:normal;line-height:1.08}
+/* the chapter's lines, at the bottom centre like film subtitles */
+.sub{position:absolute;left:50%;bottom:6vh;transform:translateX(-50%);z-index:2;width:max-content;max-width:min(64vw,900px);margin:0;padding:0;box-sizing:border-box;color:#1a110a;text-align:center;font-size:clamp(15px,1.45vw,25px);line-height:1.22;pointer-events:none;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* title page */
+#cover{position:fixed;inset:0;z-index:30;background:#1e160f;overflow:hidden;cursor:pointer;transition:opacity .8s ease .45s}
+#cover .stage{transition:transform 1.3s cubic-bezier(.6,0,.2,1)}
+#cover.open{opacity:0;pointer-events:none}
+#cover.open .stage{transform:translate(-50%,-50%) scale(2.6)}
+.title{position:absolute;left:50%;top:37%;transform:translate(-50%,-50%);width:44%;text-align:center;color:var(--ink);text-decoration:none}
+.title h1{margin:0;font-size:5cqw;font-weight:normal;line-height:1.02;letter-spacing:.01em}
+.title h1 i{display:block;font-size:.42em;letter-spacing:.3em;font-style:normal;margin:.5em 0 .35em}
+.title .by{display:block;margin-top:1.1cqw;font-size:1.05cqw;letter-spacing:.42em}
+.title .rule{display:block;width:9cqw;height:1px;margin:1.6cqw auto;background:var(--ink);opacity:.5}
+.title .how{margin:0 auto;max-width:30cqw;font-size:1.12cqw;line-height:1.6;font-style:italic}
+.title .how b{font-style:normal;font-weight:normal;color:var(--red)}
+.title .go{display:inline-block;margin-top:1.7cqw;padding:.45cqw 1.5cqw;font-size:1.05cqw;letter-spacing:.4em;color:var(--ink)}
+.title:focus-visible{outline:2px solid var(--ink);outline-offset:10px}
+body.covered{overflow:hidden}
+/* home: back to the title page from any chapter */
+#home{position:fixed;right:4.5vw;top:8vh;z-index:20;color:#1a110a;text-decoration:none;font-size:clamp(12px,.85vw,15px);letter-spacing:.34em;cursor:pointer}
+#home:hover{text-decoration:underline;text-underline-offset:.35em}
+body.covered #home{display:none}
+/* a soft paper glow behind chapter-page text so it reads over the drawing (not on the title page) */
+.card,.sub,#home{text-shadow:0 0 .3em rgba(246,236,210,.85),0 0 .8em rgba(246,236,210,.5)}
+
+/* contents: its own framed page after the title page; chapters you have visited are in colour and open that chapter */
+#contents{position:fixed;inset:0;z-index:28;background:#1e160f;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .7s ease}
+#contents.show{opacity:1;pointer-events:auto}
+.toc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:62%;color:var(--ink);text-align:center}
+.toc h2{margin:0;font-size:2.6cqw;font-weight:normal;letter-spacing:.06em}
+.toc .rule{display:block;width:7cqw;height:1px;margin:1.1cqw auto 1.6cqw;background:var(--ink);opacity:.5}
+.map{display:grid;grid-template-columns:1fr 1fr;column-gap:3.2cqw;row-gap:.75cqw;margin:0;padding:0;list-style:none;text-align:left}
+.map button{all:unset;display:flex;align-items:center;gap:1cqw;width:100%;cursor:default;font-size:1.22cqw;line-height:1.15}
+.map img{flex:none;width:2.9cqw;height:2.9cqw;border-radius:50%;object-fit:cover;filter:grayscale(1) sepia(.3);opacity:.35;transition:opacity .4s,filter .4s}
+.map .r{flex:none;width:2.6cqw;font-size:.85em;letter-spacing:.12em}
+.map .t{opacity:.42}
+.map li.seen img{filter:none;opacity:1}
+.map li.seen .t{opacity:1}
+.map li.seen button{cursor:pointer}
+.map li.seen button:hover .t{text-decoration:underline;text-underline-offset:.3em}
+.map li.seen button:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+.toc .note{margin:1.6cqw 0 0;font-size:1cqw;font-style:italic;opacity:.8}
+.toc .go{all:unset;display:inline-block;margin-top:1.1cqw;font-size:1.05cqw;letter-spacing:.4em;cursor:pointer}
+.toc .go:hover{text-decoration:underline;text-underline-offset:.35em}
+.toc .go:focus-visible{outline:1px solid var(--ink);outline-offset:6px}
+
+
+/* phones and tall windows: the plate fills the height and slides so its red area is on screen */
+@media (max-aspect-ratio:6/5){
+  .stage{width:177.78vh;height:100vh;top:0;transform:none;left:clamp(calc(100vw - 177.78vh),calc(50vw - var(--fx,50) * 1.7778vh),0px)}
+  #cover .stage{left:clamp(calc(100vw - 177.78vh),calc(50vw - 50 * 1.7778vh),0px)}
+  #cover.open .stage{transform:scale(2.6)}
+  #home{top:5vh;right:5vw}
+  .card{left:5vw;right:3vw;top:5vh;width:auto;max-width:none;font-size:12.5px;padding:.85em 5.5em .9em 1.05em}
+  .card h2{font-size:1.6em}
+  .sub{max-width:92vw;width:92vw;bottom:4vh;font-size:15px}
+  .title{position:fixed;left:7vw;top:42%;width:86vw;transform:translateY(-50%);box-sizing:border-box}
+  #contents .stage{left:clamp(calc(100vw - 177.78vh),calc(50vw - 50 * 1.7778vh),0px)}
+  .toc{position:fixed;width:84vw;top:50%}
+  .toc h2{font-size:7vw}.toc .rule{width:18vw;margin:3vw auto 4vw}
+  .map{grid-template-columns:1fr;row-gap:1.6vw}
+  .map button{font-size:3.7vw;gap:3vw}.map img{width:8.5vw;height:8.5vw}.map .r{width:8vw}
+  .toc .note{font-size:3.2vw;margin-top:4vw}.toc .go{font-size:3.4vw;margin-top:3vw}
+  .title h1{font-size:9.6vw}
+  .title .by{font-size:3vw;margin-top:2.5vw}
+  .title .rule{width:20vw;margin:4vw auto}
+  .title .how{font-size:3.9vw;max-width:none}
+  .title .go{font-size:3.4vw;margin-top:4.5vw;padding:1.2vw 3.5vw}
+}
+@media (prefers-reduced-motion:reduce){#cover,#cover .stage{transition:none}}
+</style>
+</head>
+<body class="covered">
+
+<div id="cover" role="dialog" aria-label="Title page">
+ <div class="stage"><div class="pic"><img src="img/cover.webp" alt="Alice watches from beneath a tree as the White Rabbit in his red coat hurries down a garden path towards a distant castle, inside a frame of vines, roses, mushrooms, cards and a teacup"></div>
+  <a class="title" href="#ch1" id="openBook">
+   <h1>Alice&#8217;s Adventures<i>IN</i>Wonderland</h1>
+   <span class="by">LEWIS CARROLL</span>
+   <span class="rule"></span>
+   <p class="how">How to read this book: on every page one thing is painted <b>red</b>. Click it to fall into the next chapter. After the twelfth chapter, Alice wakes up.</p>
+   <span class="go">BEGIN</span>
+  </a>
+ </div>
+</div>
+<div id="contents" role="dialog" aria-label="Contents">
+ <div class="stage"><div class="pic"><img src="img/contents.webp" alt=""></div>
+  <div class="toc"><h2>Contents</h2><span class="rule"></span><ol class="map" id="map"></ol>
+   <p class="note">Chapters you have read are in colour; click one to return to it.</p>
+   <button type="button" class="go" id="beginBtn">BEGIN AT CHAPTER I</button></div>
+ </div>
+</div>
+
+<a id="home" href="#title">HOME</a>
+<main id="plates"></main>
+
+<script>
+{
+const roman=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
+const titles=['Down the Rabbit-Hole','The Pool of Tears','A Caucus-Race and a Long Tale','The Rabbit Sends in a Little Bill','Advice from a Caterpillar','Pig and Pepper','A Mad Tea-Party',"The Queen's Croquet-Ground","The Mock Turtle's Story",'The Lobster Quadrille','Who Stole the Tarts?',"Alice's Evidence"];
+// a few lines from each chapter of Lewis Carroll's book (1865, public domain)
+const excerpts=[
+ "Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do. Suddenly a White Rabbit with pink eyes ran close by her, and took a watch out of its waistcoat-pocket.",
+ "‘Curiouser and curiouser!’ cried Alice; ‘now I’m opening out like the largest telescope that ever was! Good-bye, feet!’ Then she picked up the fan and gloves the Rabbit had dropped.",
+ "When they had been running half an hour or so, the Dodo suddenly called out ‘The race is over!’ and they all crowded round it, panting, and asking, ‘But who has won?’",
+ "‘It was much pleasanter at home,’ thought poor Alice, ‘when one wasn’t always growing larger and smaller, and being ordered about by mice and rabbits.’",
+ "The Caterpillar and Alice looked at each other for some time in silence: at last the Caterpillar took the hookah out of its mouth, and addressed her in a languid, sleepy voice. ‘Who are you?’",
+ "‘But I don’t want to go among mad people,’ Alice remarked. ‘Oh, you can’t help that,’ said the Cat: ‘we’re all mad here. I’m mad. You’re mad.’",
+ "‘Take some more tea,’ the March Hare said to Alice, very earnestly. ‘I’ve had nothing yet,’ Alice replied in an offended tone, ‘so I can’t take more.’",
+ "A large rose-tree stood near the entrance of the garden: the roses growing on it were white, but there were three gardeners at it, busily painting them red.",
+ "‘Once,’ said the Mock Turtle at last, with a deep sigh, ‘I was a real Turtle.’ These words were followed by a very long silence, broken only by his constant heavy sobbing.",
+ "‘Will you walk a little faster?’ said a whiting to a snail. ‘There’s a porpoise close behind us, and he’s treading on my tail.’",
+ "In the very middle of the court was a table, with a large dish of tarts upon it: they looked so good, that it made Alice quite hungry to look at them.",
+ "‘Who cares for you?’ said Alice, (she had grown to her full size by this time.) ‘You’re nothing but a pack of cards!’ At this the whole pack rose up into the air, and came flying down upon her."];
+// what is painted red on each plate, and the centre of that red area (percent across), for phones
+const red=['The White Rabbit','The fan','The Dodo',"Alice's arm",'The Caterpillar','The baby pig','The teapot','The painted roses','The Mock Turtle','The lobster','The dish of tarts',"Alice's red dress"];
+const fx=[67.9,73.1,25.8,62.0,76.5,44.0,54.4,66.4,79.3,61.4,52.0,53.9];
+// the ending page, after XII; the story stops here
+const END={title:'Wake Up, Alice Dear',num:'THE END',red:"Her sister's book",fx:79.3,
+ text:"\u2018Wake up, Alice dear!\u2019 said her sister; \u2018Why, what a long sleep you\u2019ve had!\u2019 \u2018Oh, I\u2019ve had such a curious dream!\u2019 said Alice, and she told her sister all these strange Adventures of hers."};
+
+const plates=document.getElementById('plates');
+const page=(n,img,num,title,text,redName,f,nextName)=>`<section id="${n===13?'end':'ch'+n}" class="ch" aria-label="${num}"><div class="stage" style="--fx:${f};--m:url(img/${img}-hit.png)">
+  <div class="pic" data-n="${n}"${n===13?' data-last':''}><img src="img/${img}.webp" alt="${num}, ${title}. ${redName} is painted red." draggable="false"></div>
+  ${n===13?'':`<a class="go-next" href="#" style="position:absolute;left:${f}%;top:50%;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">${redName}: ${nextName}</a>`}
+ </div>
+ <header class="card"><p class="num">${num}</p><h2>${title}</h2></header><p class="sub">${text}</p></section>`;
+plates.innerHTML=roman.map((r,i)=>page(i+1,'ch'+(i+1),'CHAPTER '+r,titles[i],excerpts[i],red[i],fx[i],i<11?'go to chapter '+roman[i+1]:'go to the end')).join('')
+ +page(13,'end',END.num,END.title,END.text,END.red,END.fx,'the end');
+
+const secs=[...document.querySelectorAll('.ch')];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const H=()=>secs[0].offsetHeight||innerHeight;
+let cur=1;
+
+// the hidden masks: each is read once into memory; a point counts only if it falls on the red area
+const masks={};
+function loadMask(n){if(masks[n])return masks[n];
+ masks[n]=new Promise(res=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);try{res({w:c.width,h:c.height,d:x.getImageData(0,0,c.width,c.height).data})}catch(_){res(null)}};im.onerror=()=>res(null);im.src=`img/${n===13?'end':'ch'+n}-hit.png`});return masks[n]}
+async function onRed(pic,e){const m=await loadMask(+pic.dataset.n);if(!m)return true;const r=pic.getBoundingClientRect();
+ const x=Math.floor((e.clientX-r.left)/r.width*m.w),y=Math.floor((e.clientY-r.top)/r.height*m.h);if(x<0||y<0||x>=m.w||y>=m.h)return false;return m.d[(y*m.w+x)*4]>110}
+let maskSync={};
+for(let n=1;n<=13;n++)loadMask(n).then(m=>maskSync[n]=m);
+function onRedSync(pic,e){const m=maskSync[+pic.dataset.n];if(!m)return false;const r=pic.getBoundingClientRect();
+ const x=Math.floor((e.clientX-r.left)/r.width*m.w),y=Math.floor((e.clientY-r.top)/r.height*m.h);return x>=0&&y>=0&&x<m.w&&y<m.h&&m.d[(y*m.w+x)*4]>110}
+
+// a visible, eased scroll to a chapter
+let anim=0;
+function goTo(n,smooth){
+ const y=(n-1)*H();cancelAnimationFrame(anim);cur=n;history.replaceState(null,'',n===13?'#end':'#ch'+n);document.title=n===13?'The End':titles[n-1];if(n<13)visit(n);
+ if(!smooth||reduce){scrollTo(0,y);return}
+ const y0=scrollY,d=y-y0,dur=Math.min(1700,800+Math.abs(d)/innerHeight*80),t0=performance.now(),ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
+ const step=now=>{const t=Math.min(1,(now-t0)/dur);scrollTo(0,y0+d*ease(t));if(t<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step);
+}
+function advance(){clicked=true;
+ if(cur===13)return;goTo(cur+1,true)}
+// chapters visited, kept in this browser, light up on the title page's map
+const seen=new Set(JSON.parse(localStorage.getItem('alice-sb-seen')||'[]'));
+const map=document.getElementById('map');
+map.innerHTML=roman.map((r,i)=>`<li data-n="${i+1}"><button type="button" tabindex="-1"><img src="img/ch${i+1}-thumb.webp" alt=""><span class="r">${r}</span><span class="t">${titles[i]}</span></button></li>`).join('');
+function paintMap(){map.querySelectorAll('li').forEach(li=>{const on=seen.has(+li.dataset.n);li.classList.toggle('seen',on);const b=li.querySelector('button');b.tabIndex=on?0:-1;b.setAttribute('aria-disabled',!on)})}
+function visit(n){if(!seen.has(n)){seen.add(n);try{localStorage.setItem('alice-sb-seen',JSON.stringify([...seen]))}catch(_){}paintMap()}}
+paintMap();
+map.addEventListener('click',e=>{const li=e.target.closest('li.seen');if(li)startAt(+li.dataset.n)});
+
+document.addEventListener('click',async e=>{
+ const pic=e.target.closest('.pic[data-n]');if(!pic)return;
+ if(await onRed(pic,e))advance();
+});
+document.addEventListener('mousemove',e=>{const pic=e.target.closest&&e.target.closest('.pic[data-n]');if(pic)pic.classList.toggle('over',!pic.hasAttribute('data-last')&&onRedSync(pic,e))},{passive:true});
+// keyboard: the hidden link for each red object
+document.addEventListener('click',e=>{const a=e.target.closest('a.go-next');if(!a)return;e.preventDefault();advance()});
+
+// only the red areas move the story: no free scrolling
+addEventListener('wheel',e=>e.preventDefault(),{passive:false});
+addEventListener('touchmove',e=>{e.preventDefault()},{passive:false});
+addEventListener('keydown',e=>{if(['ArrowDown','ArrowUp','PageDown','PageUp',' ','Home','End'].includes(e.key)&&!(e.key===' '&&e.target.closest('a,button')))e.preventDefault()});
+addEventListener('resize',()=>goTo(cur,false));
+
+let clicked=false;
+
+
+// title page: shown on every fresh visit; a click anywhere opens the book
+const cover=document.getElementById('cover');
+const contents=document.getElementById('contents');
+// title page -> contents page
+function openBook(e){if(e){e.preventDefault();e.stopPropagation()}paintMap();contents.classList.add('show');cover.classList.add('open')}
+// contents -> the book, at chapter n
+function startAt(n){goTo(n,false);document.body.classList.remove('covered');contents.classList.remove('show')}
+document.getElementById('beginBtn').addEventListener('click',()=>startAt(1));
+cover.addEventListener('click',openBook);
+// HOME: the title page returns; the book underneath goes back to chapter I
+document.getElementById('home').addEventListener('click',e=>{e.preventDefault();document.body.classList.add('covered');contents.classList.remove('show');cover.classList.remove('open');history.replaceState(null,'',location.pathname+location.search);document.title="Alice's Adventures in Wonderland";setTimeout(()=>goTo(1,false),reduce?0:900)});
+if(/^#ch([1-9]|1[0-2])$/.test(location.hash)){const t=cover.style.transition;cover.style.transition='none';cover.classList.add('open');document.body.classList.remove('covered');requestAnimationFrame(()=>{goTo(+location.hash.slice(3),false);cover.style.transition=t})}
+else requestAnimationFrame(()=>goTo(1,false))
+
+// warm the pictures
+for(let n=2;n<=12;n++){const a=new Image();a.src=`img/ch${n}.webp`}{const a=new Image();a.src='img/end.webp'}
+}
+</script>
+</body>
+</html>

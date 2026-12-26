@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e3e8d5">
+  <title>Project — Christina Wang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wdth,wght@100,400..700&amp;family=Manrope:wght@400..800&amp;display=swap">
+  <link rel="icon" href="../assets/karsiori-pink-flower.png" type="image/png">
+  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="editorial.css?v=14">
+  <script src="guidelines.js?v=16" defer></script><script src="projects.js?v=39" defer></script><script src="site.js?v=41" defer></script>
+<link rel="stylesheet" href="guidelines.css?v=16"><link rel="stylesheet" href="recruiter.css?v=15">
+  <script src="arthregen-artwork.js?v=1" defer></script>
+  <script src="arthregen-homepage.js?v=1" defer></script>
+  <script src="arthregen-guidelines.js?v=1" defer></script>
+  <script src="arthregen-case.js?v=7" defer></script>
+  <style>
+    .corsair-comparison { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(12px,2vw,24px); align-items:start; width:100%; max-width:800px; margin-inline:auto; }
+    .corsair-panel { margin:0; min-width:0; }
+    .corsair-image { display:block; padding:0; width:100%; aspect-ratio:1; border:0; background:#fff; cursor:zoom-in; }
+    .corsair-image img { display:block; width:100%; height:100%; object-fit:contain; }
+    .corsair-image:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+    .corsair-panel figcaption { display:flex; flex-direction:column; gap:4px; margin:12px 0 0; line-height:1.45; }
+    .corsair-panel figcaption strong { font-size:clamp(16px,1.4vw,21px); }
+    .corsair-panel figcaption span { font-size:14px; color:var(--muted); }
+    @media(max-width:600px) { .corsair-comparison { grid-template-columns:1fr; max-width:340px; gap:24px; } }
+    .corsair-gallery { max-width:800px; margin-inline:auto; }
+    .corsair-gallery .gallery-grid { align-items:start; }
+    .corsair-gallery .gallery-item:last-child { grid-column:1 / -1; }
+    .corsair-gallery .gallery-item img { max-height:none; }
+    .corsair-gallery .gallery-item > span { line-height:1.5; }
+    .alice-editions .collection-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .alice-editions .edition-intro { max-width: 680px; margin: 0 0 24px; line-height: 1.65; }
+    @media (max-width: 650px) { .alice-editions .collection-grid { grid-template-columns: 1fr; } }
+    .alice-flipthrough { margin: 0 0 28px; }
+    @media (min-width: 900px) { .alice-flipthrough { max-width: 720px; margin-inline: auto; } }
+    .alice-flipthrough img { display: block; width: 100%; height: auto; object-fit: contain; }
+    .alice-flipthrough figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; font-size: .9rem; }
+    .alice-flipthrough .alice-controls { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+    .alice-flipthrough button { font: inherit; color: inherit; background: transparent; border: 1px solid currentColor; padding: 6px 12px; cursor: pointer; }
+  </style>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const bookId = new URLSearchParams(location.search).get('id');
+      if (!['alice-book','home-book'].includes(bookId)) return;
+      const isHome = bookId === 'home-book';
+      const root = document.querySelector('#case-content');
+      const cover = root.querySelector('.case-cover');
+      if (!cover) return;
+      const gif = isHome ? 'assets/home-book-full.gif' : 'assets/alice-book-full.gif';
+      const poster = isHome ? 'assets/home-book-cover.webp' : 'assets/alice-book-cover.jpg';
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      cover.outerHTML = '<figure class="alice-flipthrough"><img width="1200" height="' + (isHome ? 764 : 960) + '" alt="Complete photographic flip-through of ' + (isHome ? 'Home.' : 'Alice’s Adventures in Wonderland') + '"><figcaption><span>Complete book flip-through · ' + (isHome ? 11 : 37) + ' photographs</span><span class="alice-controls"><button type="button" aria-pressed="false">Stop animation</button><a class="text-link" href="' + gif + '" download>Download GIF</a></span></figcaption></figure>';
+      const figure = root.querySelector('.alice-flipthrough');
+      const photo = figure.querySelector('img');
+      const control = figure.querySelector('button');
+      let playing = !reduced;
+      function updateAnimation() {
+        photo.src = playing ? gif : poster;
+        control.textContent = playing ? 'Stop animation' : 'Play animation';
+        control.setAttribute('aria-pressed', String(playing));
+      }
+      control.addEventListener('click', () => { playing = !playing; updateAnimation(); });
+      updateAnimation();
+      if (isHome) return;
+      const facts = root.querySelector('.case-facts');
+      if (facts) facts.insertAdjacentHTML('beforeend', '<div><span class="eyebrow">Typeface</span><p>Bilo</p></div>');
+      const description = root.querySelector('.case-description');
+      if (description) {
+        const links = description.querySelector('.case-links');
+        const rationale = '<div class="process-note"><h3>Typography — Bilo</h3><p>I chose Bilo for its clean, approachable sans-serif letterforms. Its clear shapes keep the story readable, while their playful character complements the curiosity and absurdity of Wonderland. A consistent typeface gives the experimental compositions a visual anchor: changes in scale, spacing and direction can express the story’s movement without sacrificing cohesion.</p></div>';
+        if (links) { links.insertAdjacentHTML('beforebegin', rationale); links.querySelector('a[href="alice-book.html"]')?.remove(); }
+        else description.insertAdjacentHTML('beforeend', rationale);
+      }
+    });
+  </script>
+<link rel="stylesheet" href="playful-precision.css?v=1">
+<script src="playful-precision.js?v=1" defer></script>
+<link rel="stylesheet" href="portfolio-review.css?v=1">
+<link rel="stylesheet" href="i18n.css?v=2">
+<script src="i18n.js?v=4" defer></script>
+<link rel="stylesheet" href="desktop-refinement.css?v=1">
+<link rel="stylesheet" href="wonderland-case.css?v=1">
+</head>
+<body data-page="project">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header wonder-case-header"><div class="header-inner">
+    <a class="wonder-case-brand" href="../index.html#home" aria-label="Christina Wang, home"><img src="../assets/mj-blossom.png" width="28" height="28" alt=""><span>Christina Wang</span></a>
+    <nav aria-label="Main navigation"><a href="../index.html#work">All work</a><a href="../index.html#playground">Playground</a><a href="../index.html#about">About</a></nav>
+  </div></header>
+  <main id="main" class="page-wrap case-page"><div id="case-content"></div></main>
+
+
+
+
+</body>
+</html>

@@ -17,6 +17,8 @@ html{scroll-padding-top:0}
 }
 .menu-handle img{width:20px;height:20px;object-fit:contain;image-rendering:pixelated}
 .menu-handle span{writing-mode:vertical-rl;transform:rotate(180deg)}
+/* Latin reads upwards on the edge; Hangul is stacked upright, top to bottom. */
+:lang(ko) .menu-handle span{writing-mode:vertical-rl;text-orientation:upright;transform:none;letter-spacing:.08em}
 .menu-handle:hover,.menu-handle:focus-visible{background:#f7dfd5}
 .menu-drawer{
   position:absolute;right:0;top:0;bottom:0;width:var(--drawer-width);min-height:0;
@@ -28,10 +30,10 @@ html{scroll-padding-top:0}
 }
 .side-menu.is-open .menu-drawer{transform:translateX(0);visibility:visible;pointer-events:auto;transition:transform .42s cubic-bezier(.22,.68,.22,1)}
 .side-menu.is-open .menu-handle{right:var(--drawer-width)}
-.side-menu .wordmark{font-family:var(--storybook);font-weight:300;font-size:23px;letter-spacing:-.055em;gap:9px;white-space:normal}
+.side-menu .wordmark{font-family:var(--storybook);font-weight:300;font-size:21px;letter-spacing:-.055em;gap:9px;white-space:normal}
 .side-menu .wordmark img{width:25px;height:25px;flex:none}
 .side-menu .wordmark span{font-size:inherit}
-.side-menu nav{display:flex;flex-direction:column;align-items:stretch;gap:0;font-family:var(--studio-sans);font-size:clamp(23px,2.2vw,32px)}
+.side-menu nav{display:flex;flex-direction:column;align-items:stretch;gap:0;font-family:var(--studio-sans);font-size:clamp(19px,1.8vw,27px)}
 .side-menu nav a,.side-menu nav a:nth-child(2),.side-menu nav a:nth-child(4){
   display:block;font-size:inherit;font-weight:400;letter-spacing:-.045em;line-height:1.3;padding:14px 0;border-bottom:1px solid #9ba58f65;transition:color .2s,transform .2s
 }
@@ -45,5 +47,6 @@ html{scroll-padding-top:0}
   .menu-handle{width:44px;min-height:92px}
   .menu-drawer{padding:28px 24px}
 }
-@media(max-height:480px){.menu-drawer{padding:18px 25px;gap:15px}.side-menu nav a{padding:8px 0}.side-menu nav{font-size:24px}}
+@media(max-width:700px){.side-menu .wordmark{font-size:19px}.side-menu nav{font-size:18px}.side-menu nav a{padding:12px 0}}
+@media(max-height:480px){.menu-drawer{padding:18px 25px;gap:15px}.side-menu nav a{padding:8px 0}.side-menu nav{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.topbar.side-menu,.menu-drawer,.menu-handle,.side-menu nav a{transition:none!important}}

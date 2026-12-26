@@ -142,7 +142,8 @@
 }
 /* Phone: the six illustrated chapter choices are all visible at once. */
 @media(max-width:700px){
-  .playground.postcard-page{padding:clamp(10px,1.7svh,20px) max(44px,4vw) clamp(10px,1.7svh,20px) max(12px,3vw)}
+  /* Reserve equal gutters for the fixed menu handle without shifting the studio. */
+  .playground.postcard-page{padding-block:clamp(10px,1.7svh,20px);padding-inline:max(44px,4vw)}
   .playground.postcard-page .section-heading h2{font-size:clamp(29px,7.45vw,42px);line-height:1.06}
   .playground.postcard-page > .postcard-intro{font-size:14px;line-height:1.3;margin-bottom:10px}
   .post-studio{grid-template-columns:minmax(0,1fr);border-radius:5px 20px 5px 5px}

@@ -1,6 +1,10 @@
 (function () {
   'use strict';
   const KO = {
+  "Little Wonders": "리틀 원더스",
+  "Interactive 3D experience": "인터랙티브 3D 경험",
+  "Discover six collectible Wonderland miniatures in a free, interactive capsule machine.": "무료 인터랙티브 캡슐 머신에서 원더랜드 미니어처 여섯 가지를 수집해 보세요.",
+  "Explore Wonderland gacha ↗": "원더랜드 가챠 체험 ↗",
   "Educational furniture concept · 2021–2026": "교육용 가구 콘셉트 · 2021–2026",
   "A flower-inspired modular learning desk, developed from original scale prototypes into Petal Wrap for children aged 6–9.": "꽃에서 영감을 얻은 모듈형 학습 책상. 오리지널 축척 모형에서 6–9세 어린이를 위한 Petal Wrap 콘셉트로 발전시켰습니다.",
   "A modular desk and chair system inspired by the geometry of flower petals, revisited as a children’s library and learning-centre concept.": "꽃잎의 기하학적 형태에서 영감을 받은 모듈형 책상과 의자 시스템으로, 어린이 도서관 및 학습 공간을 위한 콘셉트로 발전시켰습니다.",

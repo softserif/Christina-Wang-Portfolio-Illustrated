@@ -1,51 +1,52 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f4ead6">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5f1e7">
 <title>Little Wonders — Wonderland Capsule Collection</title>
-<meta name="description" content="Turn a little enchanted capsule machine and collect six original Wonderland miniatures.">
-<link rel="icon" href="../assets/karsiori-pink-flower.png"><link rel="stylesheet" href="style.css?v=4">
+<meta name="description" content="A free interactive capsule-toy collection inspired by Alice’s Adventures in Wonderland.">
+<link rel="icon" href="../assets/karsiori-pink-flower.png"><link rel="stylesheet" href="style.css?v=5">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body>
 <header class="site-header">
-  <a class="brand" href="./" aria-label="Little Wonders home"><img src="../assets/mj-blossom.png" alt=""><span>little <i>wonders.</i></span></a>
-  <nav aria-label="Main navigation"><a href="#machine" class="nav-link">The machine</a><a href="#collection" class="nav-link">Collection <span id="nav-count" class="nav-count">0/6</span></a><a href="../index.html#playground" class="back-link">← Portfolio</a></nav>
+  <a class="brand" href="./" aria-label="Little Wonders home"><img src="../assets/mj-blossom.png" alt=""><span>little wonders<span class="brand-period">.</span></span></a>
+  <nav aria-label="Main navigation"><a href="#machine" class="nav-link">Machine</a><a href="#collection" class="nav-link">Collection <span id="nav-count" class="nav-count">0/6</span></a><a href="../index.html#playground" class="back-link">Portfolio</a></nav>
 </header>
 <main>
   <section class="hero" id="machine" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <p class="eyebrow"><span class="sparkle">✳</span> WONDERLAND · SERIES 01</p>
-      <h1 id="hero-title">A little<br><i>wonder</i><br> awaits.</h1>
-      <p class="intro">Somewhere beyond the rabbit hole, six curious little treasures are waiting to be found. Turn the crank and see which one is yours.</p>
-      <button type="button" class="draw-button" id="draw-btn"><span class="draw-icon" aria-hidden="true">✿</span><span>Turn the crank</span><span class="draw-arrow">↗</span></button>
-      <div class="free-line"><span>✦</span> Free digital collectibles. No purchase necessary.</div>
-      <button type="button" id="odds-btn" class="text-button">View collection &amp; odds <span>↓</span></button>
+      <p class="eyebrow">Little Wonders &nbsp;/&nbsp; Series 01</p>
+      <h1 id="hero-title">Wonderland<br><em>capsules.</em></h1>
+      <p class="intro">A miniature collection inspired by <cite>Alice’s Adventures in Wonderland</cite>. Turn the crank to discover one of six figures.</p>
     </div>
     <div class="machine-panel" id="machine-panel">
-      <div class="panel-halo" aria-hidden="true"></div><div class="stage-ring stage-ring-one" aria-hidden="true"></div><div class="stage-ring stage-ring-two" aria-hidden="true"></div>
-      <div class="stage-top"><span>Capsule Atelier</span><span class="stage-top-right">✦<br>01</span></div>
       <div class="machine-art" id="machine-art"><canvas id="machine-canvas" aria-label="Interactive three-dimensional Wonderland capsule machine"></canvas><button type="button" id="webgl-fallback" class="webgl-fallback" aria-label="Turn the capsule machine" hidden><img src="assets/machine/machine-v2.webp" alt="3D-rendered Japanese Wonderland capsule machine"></button></div>
-      <div class="machine-caption"><span class="live-dot"></span><span id="machine-status" aria-live="polite">Ready for a little magic</span><span class="drag-tip">Drag to look around</span></div>
-      <div class="figure-preview"><img src="assets/figures/white-rabbit.webp" alt="Original clay-style White Rabbit chapter figure"><div><span>FIRST EDITION</span><strong>The White Rabbit</strong></div></div>
+      <div class="machine-caption"><span id="machine-status" aria-live="polite">Ready to draw</span><span class="drag-tip">Drag to look around</span></div>
+    </div>
+    <div class="hero-controls">
+      <button type="button" class="draw-button" id="draw-btn"><span>Turn the crank</span><span class="button-crank" aria-hidden="true">✳</span></button>
+      <p class="free-line">Free digital collectibles. No purchase necessary.</p>
+      <button type="button" id="odds-btn" class="text-button">Collection details &amp; odds</button>
     </div>
   </section>
   <section class="collection" id="collection" aria-labelledby="collection-title">
-    <div class="collection-head"><div><p class="eyebrow">THE STORYBOOK COLLECTION</p><h2 id="collection-title">Your little cabinet.</h2><p>Find each chapter's figure and revisit your discoveries.</p></div><div class="collection-progress"><span id="collection-count">0 <small>/ 6 found</small></span><div class="progress-track"><div id="progress-fill"></div></div><p id="draw-count">0 capsules opened</p></div></div>
+    <div class="collection-head"><div><h2 id="collection-title">The collection</h2><p>Discover all six figures and revisit the ones you’ve collected.</p></div><div class="collection-progress"><span id="collection-count">0 <small>/ 6 found</small></span><div class="progress-track"><div id="progress-fill"></div></div><p id="draw-count">0 capsules opened</p></div></div>
     <div id="figure-grid" class="figure-grid" aria-label="Wonderland figure collection"></div>
-    <details class="odds-details" id="odds"><summary>Figure odds &amp; collection details <span>+</span></summary><div class="odds-inner"><p>Each free draw uses the same probability table; duplicates are possible. Your collection is saved on this device only.</p><div id="odds-grid" class="odds-grid"></div><button type="button" id="reset-btn" class="text-button reset-btn">Reset my collection</button></div></details>
+    <details class="odds-details" id="odds"><summary>Figure odds &amp; collection details <span aria-hidden="true">+</span></summary><div class="odds-inner"><p>Each free draw uses the same probability table; duplicates are possible. Your collection is saved on this device only.</p><div id="odds-grid" class="odds-grid"></div><button type="button" id="reset-btn" class="text-button reset-btn">Reset my collection</button></div></details>
   </section>
-  <section class="credits"><img src="../assets/mj-blossom.png" alt=""><div><h2>A story, made tangible.</h2><p>An original collectible design experiment by Christina Wang, inspired by the world of Lewis Carroll. These six early 3D clay-toy prototypes are designed for future Midjourney character exploration and Tripo AI sculpt refinement.</p></div><a href="../projects/project.html?id=alice-book">Explore the editorial project ↗</a></section>
+  <section class="credits">
+    <div><h2>Behind Little Wonders</h2><p>An interactive collectible design experiment by Christina Wang, inspired by Lewis Carroll’s Wonderland. Explore the original editorial project to see how the story first took shape.</p></div><a href="../projects/project.html?id=alice-book">View editorial project</a>
+  </section>
 </main>
-<footer><span>© Christina Wang · Little Wonders</span><a href="#machine">Back to the machine ↑</a></footer>
+<footer><span>© Christina Wang · Little Wonders</span><a href="#machine">Back to the machine</a></footer>
 <dialog id="reveal-dialog" class="reveal-dialog" aria-labelledby="reveal-title">
   <button type="button" id="close-reveal" class="close-dialog" aria-label="Close reveal">×</button>
   <div class="reveal-inner">
-    <div class="reveal-stage" id="reveal-stage"><div class="reveal-halo" aria-hidden="true"></div><span class="reveal-star star-a" aria-hidden="true">✦</span><span class="reveal-star star-b" aria-hidden="true">✳</span><canvas id="reveal-canvas" aria-label="Rotatable three-dimensional capsule or collectible figurine"></canvas><img id="reveal-fallback" class="reveal-fallback" alt="Collectible figure preview" draggable="false" tabindex="0" hidden><p id="view-tip" class="view-tip">Your capsule is waiting</p></div>
-    <div class="reveal-copy"><span class="eyebrow" id="reveal-category">A CAPSULE FOR YOU</span><div id="rarity-line" class="rarity-line" hidden></div><h2 id="reveal-title">What’s inside?</h2><p id="reveal-description">Open your capsule to discover a little piece of Wonderland.</p><p class="discovery-note" id="discovery-note" hidden></p><button id="open-capsule" class="draw-button" type="button"><span>Open capsule</span><span>✿</span></button><div class="reveal-actions" id="reveal-actions" hidden><button type="button" class="draw-button" id="again-btn"><span>Draw another</span><span>↗</span></button><button id="collection-btn" class="secondary-button" type="button">View collection</button></div></div>
+    <div class="reveal-stage" id="reveal-stage"><canvas id="reveal-canvas" aria-label="Rotatable three-dimensional capsule or collectible figurine"></canvas><img id="reveal-fallback" class="reveal-fallback" alt="Collectible figure preview" draggable="false" tabindex="0" hidden><p id="view-tip" class="view-tip">Your capsule is waiting</p></div>
+    <div class="reveal-copy"><span class="eyebrow" id="reveal-category">A capsule for you</span><div id="rarity-line" class="rarity-line" hidden></div><h2 id="reveal-title">What’s inside?</h2><p id="reveal-description">Open your capsule to see which figure you found.</p><p class="discovery-note" id="discovery-note" hidden></p><button id="open-capsule" class="draw-button" type="button"><span>Open capsule</span></button><div class="reveal-actions" id="reveal-actions" hidden><button type="button" class="draw-button" id="again-btn"><span>Draw another</span></button><button id="collection-btn" class="secondary-button" type="button">View collection</button></div></div>
   </div>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script type="module" src="app.js?v=3"></script>
+<script type="module" src="app.js?v=4"></script>
 </body>
 </html>

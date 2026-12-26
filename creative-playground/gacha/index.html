@@ -10,14 +10,14 @@
 <body>
 <header class="site-header">
   <a class="brand" href="./" aria-label="Little Wonders home"><img src="../assets/mj-blossom.png" alt=""><span>little wonders<span class="brand-period">.</span></span></a>
-  <nav aria-label="Main navigation"><a href="#machine" class="nav-link">Machine</a><a href="#collection" class="nav-link">Collection <span id="nav-count" class="nav-count">0/16</span></a><a href="../index.html#playground" class="back-link">Portfolio</a></nav>
+  <nav aria-label="Main navigation"><a href="#machine" class="nav-link">Machine</a><a href="#collection" class="nav-link">Collection <span id="nav-count" class="nav-count">0/11</span></a><a href="../index.html#playground" class="back-link">Portfolio</a></nav>
 </header>
 <main>
   <section class="hero" id="machine" aria-labelledby="hero-title">
     <div class="hero-copy">
       <p class="eyebrow">Little Wonders &nbsp;/&nbsp; Series 01–02</p>
       <h1 id="hero-title">Wonderland<br><em>capsules.</em></h1>
-      <p class="intro">A miniature collection inspired by <cite>Alice’s Adventures in Wonderland</cite>. Turn the crank to discover one of <span id="intro-count">16</span> figures.</p>
+      <p class="intro">A miniature collection inspired by <cite>Alice’s Adventures in Wonderland</cite>. Turn the crank to discover one of <span id="intro-count">11</span> figures.</p>
     </div>
     <div class="machine-panel" id="machine-panel">
       <div class="machine-art" id="machine-art"><canvas id="machine-canvas" aria-label="Interactive three-dimensional Wonderland capsule machine"></canvas><button type="button" id="webgl-fallback" class="webgl-fallback" aria-label="Turn the capsule machine" hidden><img src="assets/machine/machine-v2.webp" alt="3D-rendered Japanese Wonderland capsule machine"></button></div>
@@ -30,7 +30,7 @@
     </div>
   </section>
   <section class="collection" id="collection" aria-labelledby="collection-title">
-    <div class="collection-head"><div><h2 id="collection-title">The collection</h2><p>Discover all <span id="collection-total">16</span> figures and revisit the ones you’ve collected.</p></div><div class="collection-progress"><span id="collection-count">0 <small>/ 16 found</small></span><div class="progress-track"><div id="progress-fill"></div></div><p id="draw-count">0 capsules opened</p></div></div>
+    <div class="collection-head"><div><h2 id="collection-title">The collection</h2><p>Discover all <span id="collection-total">11</span> figures and revisit the ones you’ve collected.</p></div><div class="collection-progress"><span id="collection-count">0 <small>/ 11 found</small></span><div class="progress-track"><div id="progress-fill"></div></div><p id="draw-count">0 capsules opened</p></div></div>
     <div id="figure-grid" class="figure-grid" aria-label="Wonderland figure collection"></div>
     <details class="odds-details" id="odds"><summary>Figure odds &amp; collection details <span aria-hidden="true">+</span></summary><div class="odds-inner"><p>Each free draw uses the same probability table; duplicates are possible. Your collection is saved on this device only.</p><div id="odds-grid" class="odds-grid"></div><button type="button" id="reset-btn" class="text-button reset-btn">Reset my collection</button></div></details>
   </section>
@@ -47,6 +47,6 @@
   </div>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script type="module" src="app.js?v=6"></script>
+<script type="module" src="app.js?v=7"></script>
 </body>
 </html>

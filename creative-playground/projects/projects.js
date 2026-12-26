@@ -1,4 +1,4 @@
-/* Public portfolio content */
+/* Imported from Christina-Wang-Portfolio-Pages; case-study content preserved. */
 const PROJECTS = [
   {
     "id": "corsair-cookie",
@@ -311,63 +311,6 @@ const PROJECTS = [
     "group": "alice-book"
   },
   {
-    "id": "tideglass",
-    "title": "Tideglass Market",
-    "category": "Character",
-    "discipline": "Character design · Worldbuilding",
-    "context": "Game concept",
-    "cover": "image",
-    "image": "assets/tideglass-map.jpg",
-    "alt": "Tideglass Market environment concept",
-    "summary": "A coastal game-world concept and character cast.",
-    "description": "A coastal game-world concept and character cast.",
-    "why": "The concept explores how a lively coastal market could support a readable competitive arena and a distinctive cast.",
-    "how": "Environment studies establish routes, bridges and a central plaza. Character sheets develop individual silhouettes, color palettes and equipment. The work remains a concept in development.",
-    "role": "Character and visual development",
-    "gallery": [
-      [
-        "tideglass-riff.jpg",
-        "Riff character study"
-      ],
-      [
-        "tideglass-sola.jpg",
-        "Sola character study"
-      ],
-      [
-        "tideglass-tavi.jpg",
-        "Tavi character study"
-      ],
-      [
-        "tideglass-nix.jpg",
-        "Nix character study"
-      ],
-      [
-        "tideglass-map-2.jpg",
-        "Environment study"
-      ],
-      [
-        "tideglass-select.jpg",
-        "Character selection study"
-      ]
-    ],
-    "deliverables": [
-      "Environment concept studies",
-      "Character sheets",
-      "Character selection study"
-    ],
-    "decisions": [
-      [
-        "Readable routes",
-        "The central plaza, bridges and flanking paths establish a clear spatial structure."
-      ],
-      [
-        "Distinct silhouettes",
-        "Character studies use separate palettes and equipment to distinguish the cast."
-      ]
-    ],
-    "hidden": true
-  },
-  {
     "id": "ascii-bloom",
     "title": "ASCII Bloom",
     "category": "Digital",
@@ -386,8 +329,8 @@ const PROJECTS = [
     "demo": "demos/github/ascii-bloom/index.html",
     "demoLabel": "Open project",
     "github": "https://github.com/softserif/ascii-bloom",
-    "link": "https://softserif.github.io/ascii-bloom/",
-    "linkLabel": "Visit published site",
+    "link": "demos/github/ascii-bloom/index.html",
+    "linkLabel": "Open local experience",
     "group": "softserif",
     "deliverables": [
       "Canvas flower rendering",
@@ -426,8 +369,8 @@ const PROJECTS = [
     "demoLabel": "Open project",
     "github": "https://github.com/softserif/cozy-night",
     "shotRatio": "629 / 398",
-    "link": "https://softserif.github.io/cozy-night/",
-    "linkLabel": "Visit published site",
+    "link": "demos/github/cozy-night/index.html",
+    "linkLabel": "Open local experience",
     "group": "softserif",
     "deliverables": [
       "Animated pixel environment",
@@ -464,8 +407,8 @@ const PROJECTS = [
     "demo": "demos/github/little-koi-pond/index.html",
     "demoLabel": "Open project",
     "github": "https://github.com/softserif/little-koi-pond",
-    "link": "https://softserif.github.io/little-koi-pond/",
-    "linkLabel": "Visit published site",
+    "link": "demos/github/little-koi-pond/index.html",
+    "linkLabel": "Open local experience",
     "group": "softserif",
     "deliverables": [
       "ASCII pond scene",
@@ -503,8 +446,8 @@ const PROJECTS = [
     "demo": "demos/github/softserif.github.io/index.html",
     "demoLabel": "Open project",
     "github": "https://github.com/softserif/softserif.github.io",
-    "link": "https://softserif.github.io/",
-    "linkLabel": "Visit published site",
+    "link": "demos/github/softserif.github.io/index.html",
+    "linkLabel": "Open local experience",
     "collection": true,
     "deliverables": [
       "Pixel-inspired project hub",

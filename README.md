@@ -20,3 +20,5 @@ Edit these files and push changes to the `main` branch. GitHub Pages deploys fro
 ## Creative Playground
 
 The latest Wonderland creative portfolio is available in [creative-playground/](creative-playground/). It is a self-contained static site, separate from the original Illustrated portfolio.
+
+Each work card opens a full, local case study in `creative-playground/projects/project.html?id=…`. The original case content, media and six interactive demos were imported from Christina-Wang-Portfolio-Pages at `3d6da8e`. The Wonderland homepage and case studies share the same language preference.

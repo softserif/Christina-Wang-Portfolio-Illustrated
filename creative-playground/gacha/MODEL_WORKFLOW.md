@@ -46,3 +46,7 @@ For browsers that cannot initialize WebGL, the machine and capsule are rendered 
 ## Approved Japanese machine (Version 2)
 
 [Selected Midjourney design](https://www.midjourney.com/jobs/57823435-3311-4a7b-b9eb-12ea11119c71?index=1). Original selected concept is retained at `assets/machine/approved-v2.webp`; the display artwork is rectified to a texture in `display-card.jpg`. `source/build_machine_v2.py` builds actual geometry and exports `machine-v2.glb` plus its transparent render. The machine has independently named `CrankAssembly`, `HatchAssembly`, and `ReservoirCapsule_XX` nodes. This model is Blender-built, not generated in Tripo; the selected Midjourney image is its visual reference.
+
+## Meshy figure rollout
+
+The Sleepy Dormouse is from the selected Meshy-generated model (the tailless sleeping mouse in a teacup). The original export remains in the owner's saved files; the GLB published here uses a simplified 60,000-triangle mesh and scaled embedded textures, preserving the sculpt and its painted surface. Its thumbnail and eight non-WebGL turntable views depict that exact model. It joins the existing six as a seventh collectible; the original collection keys are unchanged. Current per-figure draw weights are defined in `app.js` and displayed in the live odds table. Other Meshy models should follow the same import and preview pipeline; do not regenerate or substitute the approved designs.

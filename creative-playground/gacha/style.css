@@ -73,7 +73,7 @@ img{display:block;max-width:100%}
 .progress-track{height:4px;background:#d4d9c9;margin:10px 0 7px;overflow:hidden}
 .progress-track>div{width:0;height:100%;background:var(--red);transition:width .4s ease}
 .collection-progress p{font-size:12px}
-.figure-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,1.5vw,24px)}
+.figure-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.5vw,24px)}
 .figure-card{display:flex;flex-direction:column;align-items:stretch;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);padding:0 0 12px;min-width:0;position:relative}
 .figure-art{aspect-ratio:1;position:relative;overflow:hidden;background:#e6e8dd;display:grid;place-items:center;border:1px solid #d1d7c8}
 .figure-card:nth-child(3n+2) .figure-art{background:#eae1d7;border-color:#d9d0c4}

@@ -49,37 +49,44 @@ return {group,lower,upper};}
 function labelTexture(text,sub){const c=document.createElement('canvas');c.width=512;c.height=208;const g=c.getContext('2d');g.fillStyle='#f9e9c4';g.fillRect(0,0,512,208);g.strokeStyle='#b59a69';g.lineWidth=5;g.strokeRect(9,9,494,190);g.strokeStyle='#90a18b';g.lineWidth=2;g.strokeRect(18,18,476,172);g.fillStyle='#365a47';g.textAlign='center';g.font='italic 54px Georgia';g.fillText(text,256,91);g.font='600 22px Arial';g.fillText(sub,256,138);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
 
 let machineView=null,revealView=null;
-function initMachine(){try{
- const canvas=$('#machine-canvas'),renderer=makeRenderer(canvas),scene=new THREE.Scene();cameraSetup(scene);const camera=new THREE.PerspectiveCamera(35,1,.1,100);camera.position.set(3.7,3.25,7.9);const controls=new OrbitControls(camera,canvas);controls.target.set(0,2.14,0);controls.enableDamping=true;controls.enablePan=false;controls.enableZoom=false;controls.minPolarAngle=Math.PI*.34;controls.maxPolarAngle=Math.PI*.54;controls.minAzimuthAngle=-.57;controls.maxAzimuthAngle=.64;controls.rotateSpeed=.58;controls.update();
- const root=new THREE.Group();scene.add(root);shadowPlane(scene,0,-.10,0,4.3,3.8,.33);
- // Footed, botanical-inspired body: entirely modeled in WebGL.
- lathe(root,[[0,.05],[.89,.05],[1.06,.09],[1.11,.16],[1.10,.25],[.96,.33],[.93,.43]],mat.deep);lathe(root,[[.02,.29],[.97,.29],[1.04,.37],[1.02,.56],[.93,1.14],[.90,1.47],[.94,1.54]],mat.sage);ring(root,1.015,.037,0,.34,0,mat.gold);ring(root,.92,.048,0,1.45,0,mat.gold);
- // Sculpted plaque on front with inset card, brass screws, turn handle and dispenser.
- const frontZ=.89;softbox(root,1.21,.85,.19,.13,0,.91,frontZ,mat.cream);softbox(root,1.075,.70,.09,.09,0,.91,frontZ+.11,mat.deep);softbox(root,.99,.61,.05,.08,0,.91,frontZ+.165,mat.cream);
- const plate=mesh(new THREE.PlaneGeometry(.88,.36),new THREE.MeshBasicMaterial({map:labelTexture('little wonders','CAPSULE ATELIER')}),0,1.115,frontZ+.194,root); // decorative maker label
- const knob=new THREE.Group();knob.position.set(0,.76,frontZ+.21);root.add(knob);const knobBack=cylinder(knob,.169,.169,.115,0,0,0,mat.gold,40);knobBack.rotation.x=Math.PI/2;const knobFace=cylinder(knob,.118,.136,.08,0,0,.065,mat.rose,40);knobFace.rotation.x=Math.PI/2;softbox(knob,.35,.115,.096,.042,0,0,.12,mat.gold);ball(knob,0,0,.18,.047,.047,.025,mat.cream);ring(knob,.16,.014,0,0,.04,mat.gold,false);
- softbox(root,.54,.27,.10,.08,0,.44,1.006,mat.deep);softbox(root,.44,.18,.055,.065,0,.447,1.067,mat.slot);softbox(root,.55,.06,.16,.026,0,.345,1.035,mat.gold);
- for(const x of [-.66,.66]){ball(root,x,.68,.73,.11,.11,.045,mat.cream);flower3D(root,x,.68,.78,.13,mat.rose);}
- cylinder(root,1.04,.93,.15,0,1.54,0,mat.cream);ring(root,1.03,.037,0,1.63,0,mat.gold);
- // Glass reservoir, clear enough to show the actual miniature capsules inside.
- const globe=new THREE.Group();root.add(globe);globe.position.y=2.64;
- const glass=new THREE.MeshPhysicalMaterial({color:'#e2efd7',transparent:true,opacity:.14,depthWrite:false,roughness:.19,clearcoat:1,metalness:.03,side:THREE.FrontSide});
- const g=mesh(new THREE.SphereGeometry(1.145,56,40),glass,0,0,0,globe);g.scale.set(.96,1.04,.96);g.renderOrder=4;
- const caps=[];const palette=['#d8a1a4','#acc0a1','#d6b175','#abc4d5','#c09ec6','#d2a28b'];const placements=[[-.58,-.51,.00],[-.22,-.60,.54],[.48,-.51,.33],[.52,-.55,-.4],[-.12,-.56,-.48],[-.53,-.08,.35],[.12,-.03,.53],[.53,.02,.03],[-.32,.04,-.50],[.17,.09,-.43],[-.14,.48,.10],[.28,.39,.09]];placements.forEach((p,i)=>{const c=capsule(palette[i%palette.length],.30);c.group.position.set(...p);c.group.rotation.set((i%4-1.5)*.45,i*.9,(i%5-2)*.38);globe.add(c.group);caps.push({c:c.group,pos:c.group.position.clone(),rot:c.group.rotation.clone()});});
- // Clear, hand-painted highlights projected onto the globe surface.
- const glintMat=new THREE.MeshBasicMaterial({color:'#fff9e5',transparent:true,opacity:.34,depthWrite:false});const glint=ball(globe,-.63,.46,.72,.09,.35,.03,glintMat);glint.rotation.z=-.42;glint.renderOrder=5;const small=ball(globe,-.81,.15,.63,.055,.11,.023,glintMat);small.rotation.z=-.5;small.renderOrder=5;
- // Sculpted top and crown finial.
- const top=new THREE.Group();top.position.y=3.66;root.add(top);lathe(top,[[.90,0],[.94,.055],[.94,.13],[.83,.20],[.60,.29],[.35,.34],[.16,.40],[0,.43]],mat.deep);ring(top,.89,.045,0,.073,0,mat.gold);ring(top,.57,.017,0,.297,0,mat.cream);ball(top,0,.45,0,.19,.15,.19,mat.gold);flower3D(top,0,.18,.84,.18,mat.rose);
- const outgoing=capsule('#d8a1a4',.275,true);root.add(outgoing.group);outgoing.group.visible=false;outgoing.group.position.set(0,.45,1.12);
- let start=null,drawColor=null,raf=0,disposed=false,down=null;const raycaster=new THREE.Raycaster(),point=new THREE.Vector2();
- canvas.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY};});canvas.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down.x,e.clientY-down.y)>7)return;const r=canvas.getBoundingClientRect();point.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);raycaster.setFromCamera(point,camera);if(raycaster.intersectObjects(knob.children,true).length)startDraw();});
- function resize(){const r=canvas.getBoundingClientRect();if(r.width<1||r.height<1)return;renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix();const portrait=camera.aspect<.95;camera.position.setLength(portrait?9.3:8.9);controls.update();}
- const ro=new ResizeObserver(resize);ro.observe(canvas);resize();
- function tick(now){if(disposed)return;raf=requestAnimationFrame(tick);controls.update();if(start!==null){const elapsed=(now-start)/1000,t=Math.min(1,elapsed/(reduced?.24:1.32));const turn=t<.78?t/.78:1;knob.rotation.z=-Math.PI*2*turn;for(let i=0;i<caps.length;i++){const v=caps[i];const b=Math.sin(Math.PI*t)*.065;v.c.position.x=v.pos.x+Math.sin(i*2+t*15)*b;v.c.position.y=v.pos.y+Math.abs(Math.sin(i+t*21))*b;v.c.rotation.z=v.rot.z+Math.sin(t*16+i)*b*3;}root.rotation.z=Math.sin(t*18)*.019*Math.sin(t*Math.PI);if(t>.53){outgoing.group.visible=true;const w=(t-.53)/.47;outgoing.group.position.set(0,.44+Math.sin(w*Math.PI)*.08-w*.34,1.10+w*.72);outgoing.group.rotation.z=-w*2.3;}
- if(t>=1){start=null;root.rotation.z=0;for(const v of caps){v.c.position.copy(v.pos);v.c.rotation.copy(v.rot);}outgoing.group.visible=false;window.setTimeout(showCapsule, reduced?0:100);}}
- renderer.render(scene,camera);}raf=requestAnimationFrame(tick);
- machineView={dispense(f){drawColor=f.capsule;outgoing.lower.children[0].material=painted(drawColor,.54);start=performance.now();},isWebGL:true};
- }catch(error){console.warn('3D machine unavailable',error);$('#machine-canvas').hidden=true;const fallback=$('#webgl-fallback');fallback.hidden=false;fallback.addEventListener('click',startDraw);$('.drag-tip').textContent='Rendered 3D view';machineView={dispense(){fallback.disabled=true;fallback.classList.add('is-dispensing');setTimeout(()=>{fallback.classList.remove('is-dispensing');fallback.disabled=false;showCapsule();},reduced?0:650);},isWebGL:false};}}
+function initMachine(){
+ const canvas=$('#machine-canvas'),fallback=$('#webgl-fallback'),tip=$('.drag-tip');
+ // The exact same authored model is rendered for non-WebGL devices; the software fallback
+ // is usable immediately while the small GLB is downloading.
+ const renderedView={isWebGL:false,dispense(){fallback.disabled=true;fallback.classList.add('is-dispensing');setTimeout(()=>{fallback.classList.remove('is-dispensing');fallback.disabled=false;showCapsule();},reduced?0:650);}};
+ machineView=renderedView;canvas.hidden=true;fallback.hidden=false;tip.textContent='Rendered 3D view';
+ fallback.addEventListener('click',startDraw);
+ try{
+  const renderer=makeRenderer(canvas),scene=new THREE.Scene();cameraSetup(scene);
+  const camera=new THREE.PerspectiveCamera(35,1,.1,100);camera.position.set(2.8,3.38,7.45);
+  const controls=new OrbitControls(camera,canvas);controls.target.set(0,1.95,0);controls.enableDamping=true;controls.enablePan=false;controls.enableZoom=false;controls.minPolarAngle=Math.PI*.34;controls.maxPolarAngle=Math.PI*.54;controls.minAzimuthAngle=-.52;controls.maxAzimuthAngle=.64;controls.rotateSpeed=.58;controls.update();
+  const root=new THREE.Group();scene.add(root);shadowPlane(scene,0,-.05,0,4.0,3.4,.25);
+  const outgoing=capsule('#d8a1a4',.175,true);root.add(outgoing.group);outgoing.group.visible=false;
+  const loader=new GLTFLoader();
+  loader.load('assets/machine/machine-v2.glb',gltf=>{
+   const model=gltf.scene;root.add(model);
+   const knob=model.getObjectByName('CrankAssembly'),hatch=model.getObjectByName('HatchAssembly'),caps=[];
+   model.traverse(o=>{if(o.name.startsWith('ReservoirCapsule_'))caps.push({c:o,pos:o.position.clone(),rot:o.rotation.clone()});});
+   if(!knob||!hatch||caps.length<10){console.warn('Machine animation groups missing');return;}
+   const knobBase=knob.rotation.clone(),hatchBase=hatch.rotation.clone();
+   let start=null,down=null;const raycaster=new THREE.Raycaster(),point=new THREE.Vector2();
+   canvas.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY};});
+   canvas.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down.x,e.clientY-down.y)>7)return;const r=canvas.getBoundingClientRect();point.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);raycaster.setFromCamera(point,camera);if(raycaster.intersectObject(knob,true).length||raycaster.intersectObject(hatch,true).length)startDraw();});
+   function resize(){const r=canvas.getBoundingClientRect();if(r.width<1||r.height<1)return;renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix();const d=camera.aspect<.8?8.4:7.6;camera.position.sub(controls.target).normalize().multiplyScalar(d).add(controls.target);controls.update();}
+   new ResizeObserver(resize).observe(canvas);
+   function activate(){if(phase==='dispensing'){setTimeout(activate,120);return;}canvas.hidden=false;fallback.hidden=true;tip.textContent='Drag to look around';machineView={isWebGL:true,dispense(f){outgoing.lower.children[0].material=painted(f.capsule,.54);start=performance.now();}};resize();}
+   activate();
+   function tick(now){requestAnimationFrame(tick);if(canvas.hidden)return;controls.update();if(start!==null){
+    const t=Math.min(1,(now-start)/(reduced?260:1500)),turn=Math.min(1,t/.64);knob.rotation.z=knobBase.z-Math.PI*2*turn;
+    for(let i=0;i<caps.length;i++){const v=caps[i],b=Math.sin(Math.PI*t)*.045;v.c.position.x=v.pos.x+Math.sin(i*2+t*16)*b;v.c.position.y=v.pos.y+Math.abs(Math.sin(i+t*21))*b;v.c.rotation.z=v.rot.z+Math.sin(t*16+i)*b*3;}
+    const flap=Math.sin(Math.PI*Math.max(0,Math.min(1,(t-.48)/.52)));hatch.rotation.x=hatchBase.x+Math.max(0,flap)*1.02;
+    if(t>.60){outgoing.group.visible=true;const w=(t-.60)/.40;outgoing.group.position.set(.55,.70+Math.sin(w*Math.PI)*.07-w*.47,.89+w*.64);outgoing.group.rotation.z=-w*3;}
+    if(t>=1){start=null;knob.rotation.copy(knobBase);hatch.rotation.copy(hatchBase);for(const v of caps){v.c.position.copy(v.pos);v.c.rotation.copy(v.rot);}outgoing.group.visible=false;setTimeout(showCapsule,reduced?0:80);}
+   }renderer.render(scene,camera);}
+   requestAnimationFrame(tick);
+  },undefined,error=>console.warn('Machine model unavailable, keeping rendered version',error));
+ }catch(error){console.warn('3D preview unavailable, using model render',error);}
+}
 
 function initReveal(){if(revealView)return revealView;try{const canvas=$('#reveal-canvas'),renderer=makeRenderer(canvas),scene=new THREE.Scene();cameraSetup(scene);const camera=new THREE.PerspectiveCamera(35,1,.1,100);camera.position.set(2.9,2.1,6.1);const controls=new OrbitControls(camera,canvas);controls.target.set(0,1.18,0);controls.enableDamping=true;controls.enablePan=false;controls.minDistance=3.5;controls.maxDistance=10;controls.minPolarAngle=.26;controls.maxPolarAngle=Math.PI*.79;controls.update();const stage=new THREE.Group();scene.add(stage);shadowPlane(scene,0,-.025,0,3.2,2.8,.22);const loader=new GLTFLoader();let active=null,opening=false,openAt=0,complete=null,mode='capsule',raf=0,gen=0;const remove=()=>{if(active?.group){stage.remove(active.group);active=null;}};
  function resize(){const r=canvas.getBoundingClientRect();if(r.width<1||r.height<1)return;renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix();}

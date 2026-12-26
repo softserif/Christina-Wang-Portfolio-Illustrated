@@ -37,8 +37,12 @@ Use matching lighting and scale across the selected views. Avoid overly busy bac
 
 ## 3. Current working prototype
 
-The current six GLBs are original procedural Blender-modelled clay-toy prototypes, not Midjourney or Tripo outputs. The source script is at `source/build_figures.py`. The capsule machine and opening animation are built from real Three.js geometry. The GLB viewer uses Three.js and is entirely local, so the website has no third-party model-loading network dependency. The collection uses localStorage with transparent fixed odds and no purchase or currency. Duplicate pulls are counted.
+The current six GLBs are original procedural Blender-modelled clay-toy prototypes, not Midjourney or Tripo outputs. The source script is at `source/build_figures.py`. The capsule machine is an original Blender-built, actual GLB model of the approved Version 2 Midjourney concept. Three.js animates its separate crank, hatch and capsule nodes, and handles the capsule opening. The GLB viewer uses Three.js and is entirely local, so the website has no third-party model-loading network dependency. The collection uses localStorage with transparent fixed odds and no purchase or currency. Duplicate pulls are counted.
 
 The public site route is `creative-playground/gacha/`. The existing Wonderland menu and editorial project both link to it. The prototype's models can be replaced together or one at a time without changing the rest of the interaction.
 
 For browsers that cannot initialize WebGL, the machine and capsule are rendered from actual 3D geometry in Blender using `source/render_fallbacks.py`. The figure inspector instead uses eight pre-rendered angles of each exact GLB (45-degree intervals), with drag and keyboard rotation. Run `source/render_turntables.py` and re-export WebP images after changing any model to keep the rendered fallback synchronized. This alternative is not a realtime 3D viewer.
+
+## Approved Japanese machine (Version 2)
+
+[Selected Midjourney design](https://www.midjourney.com/jobs/57823435-3311-4a7b-b9eb-12ea11119c71?index=1). Original selected concept is retained at `assets/machine/approved-v2.webp`; the display artwork is rectified to a texture in `display-card.jpg`. `source/build_machine_v2.py` builds actual geometry and exports `machine-v2.glb` plus its transparent render. The machine has independently named `CrankAssembly`, `HatchAssembly`, and `ReservoirCapsule_XX` nodes. This model is Blender-built, not generated in Tripo; the selected Midjourney image is its visual reference.

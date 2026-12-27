@@ -25,8 +25,28 @@ const saveCollection=()=>{try{localStorage.setItem(STORAGE,JSON.stringify(collec
 const totalCount=()=>figures.reduce((n,f)=>n+collection[f.id],0);
 function randomFigure(){const random=new Uint32Array(1);crypto.getRandomValues(random);let val=random[0]/4294967296*figures.reduce((sum,f)=>sum+f.weight,0);for(const f of figures){val-=f.weight;if(val<0)return f;}return figures.at(-1);}
 function showToast(message){clearTimeout(toastTimer);$('#toast').textContent=message;$('#toast').classList.add('is-visible');toastTimer=setTimeout(()=>$('#toast').classList.remove('is-visible'),2500);}
-function updateCollection(){const found=figures.filter(f=>collection[f.id]>0).length;$('#nav-count').textContent=`${found}/${figures.length}`;$('#collection-count').innerHTML=`${found} <small>/ ${figures.length} found</small>`;$('#progress-fill').style.width=`${found/figures.length*100}%`;const total=totalCount();$('#draw-count').textContent=`${total} capsule${total===1?'':'s'} opened`;$('#figure-grid').replaceChildren(...figures.map((f,i)=>{const n=collection[f.id],secret=f.rarity==='Secret',b=document.createElement('button');b.type='button';b.className=`figure-card ${n?'unlocked':'locked'} ${secret?'secret':''}`;b.style.setProperty('--card-color',f.color);b.disabled=!n;b.setAttribute('aria-label',n?`Inspect ${f.name}, ${n} collected`:`${secret?'Mystery figure':f.name}, not discovered`);b.innerHTML=`<div class="figure-art"><img src="assets/figures/${f.id}.webp" alt="${secret&&!n?'Mystery collectible silhouette':f.name+' 3D figure'}" loading="lazy"></div><div class="figure-info"><span class="figure-name">${secret&&!n?'Mystery chapter':f.name}</span><span class="figure-rarity">${f.rarity} · ${secret&&!n?'?':f.chapter}</span><span class="card-state">${n?n+' collected':'Not yet found'}</span></div>`;if(n)b.onclick=()=>inspectFigure(f);return b;}));if(found===figures.length)$('#collection-count').setAttribute('aria-label','Complete collection');}
-$('#odds-grid').innerHTML=figures.map(f=>`<div><span>${f.rarity==='Secret'?'Mystery chapter':f.name}</span><strong>${f.weight}%</strong></div>`).join('');
+function updateCollection(){
+ const discovered=figures.filter(f=>collection[f.id]>0),found=discovered.length,total=totalCount();
+ $('#nav-count').textContent=`${found}/${figures.length}`;
+ $('#collection-count').innerHTML=`${found} <small>/ ${figures.length} found</small>`;
+ $('#collection-count').setAttribute('aria-label',found===figures.length?'Complete collection':`${found} of ${figures.length} found`);
+ $('#progress-fill').style.width=`${found/figures.length*100}%`;
+ $('#draw-count').textContent=`${total} capsule${total===1?'':'s'} opened`;
+ $('#collection-empty').hidden=found>0;
+ $('#figure-grid').hidden=found===0;
+ $('#figure-grid').replaceChildren(...discovered.map(f=>{
+  const n=collection[f.id],b=document.createElement('button');
+  b.type='button';b.className=`figure-card unlocked ${f.rarity==='Secret'?'secret':''}`;
+  b.style.setProperty('--card-color',f.color);
+  b.setAttribute('aria-label',`Inspect ${f.name}, ${n} collected`);
+  b.innerHTML=`<div class="figure-art"><img src="assets/figures/${f.id}.webp" alt="${f.name} 3D figure" loading="lazy"></div><div class="figure-info"><span class="figure-name">${f.name}</span><span class="figure-rarity">${f.rarity} · ${f.chapter}</span><span class="card-state">${n} collected</span></div>`;
+  b.onclick=()=>inspectFigure(f);return b;
+ }));
+}
+// Aggregate by rarity to keep the identities of undiscovered collectibles a surprise.
+const rarityOdds=['Common','Uncommon','Rare','Secret'].map(rarity=>({rarity,weight:figures.filter(f=>f.rarity===rarity).reduce((sum,f)=>sum+f.weight,0)}));
+const poolWeight=figures.reduce((sum,f)=>sum+f.weight,0);
+$('#odds-grid').innerHTML=rarityOdds.filter(r=>r.weight>0).map(r=>`<div><span>${r.rarity}</span><strong>${Number((r.weight/poolWeight*100).toFixed(2))}%</strong></div>`).join('');
 $('#odds-btn').onclick=()=>{$('#odds').open=true;$('#odds').scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});};
 $('#reset-btn').onclick=()=>{if(totalCount()===0)return showToast('Your collection is already empty.');if(confirm('Clear this device’s Wonderland collection?')){collection=Object.fromEntries(figures.map(f=>[f.id,0]));saveCollection();updateCollection();showToast('Collection reset.');}};
 $('#intro-count').textContent=figures.length;
